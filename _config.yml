@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) settings.
+# README.md describes this repository on GitHub; it is not part of the site,
+# so keep it from being served at https://laxei.app/README.md.
+exclude:
+  - README.md

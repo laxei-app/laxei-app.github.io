@@ -52,13 +52,13 @@ th { width: 11em; font-weight: 600; }
 </header>
 
 <h1>Privacy Policy for TwyLapse</h1>
-<p class="date">Effective date: <span class="todo">TODO: date of publication</span> (first published September 28, 2026)</p>
+<p class="date">Effective date: February 2, 2027 (first published September 28, 2026)</p>
 
 <p>laxei.app (&ldquo;we&rdquo;) provides the Android application <strong>TwyLapse</strong> (the &ldquo;App&rdquo;), which controls cameras to record time-lapse sequences. This policy explains what information the App handles, what reaches us, what reaches other services, and how you can control it.</p>
 
 <h2>1. Summary</h2>
 <ul>
-  <li>Collection of usage and crash information is <strong>optional</strong>, and <strong>nothing is collected until you agree to it</strong>. Declining limits no feature.</li>
+  <li>Collection of usage and crash information is <strong>optional</strong>, and <strong>none of it is collected until you agree to it</strong> (except the QR code diagnostic information in section 5). Declining limits no feature.</li>
   <li>We never receive your photographs, the dates on which you shoot, your coordinates, or any text you enter.</li>
   <li>The free version shows advertisements delivered by Google AdMob. Where the law requires it, you are asked before personalized advertising is used, and you can change your choice at any time. The paid add-ons remove advertisements.</li>
   <li>Some features contact other services directly from your phone: displaying the map, and downloading the camera catalog and device software. Section 5 lists exactly what they receive.</li>
@@ -95,16 +95,17 @@ th { width: 11em; font-weight: 600; }
   <li>Google acts as an independent controller of that information. Its handling is described at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</li>
   <li><strong>In the European Economic Area, the United Kingdom and Switzerland</strong>, the App asks for your consent before advertising cookies or identifiers are used, through a consent form provided by Google. If you do not consent, only non-personalized or limited advertising is shown.</li>
   <li><strong>In US states with privacy laws</strong>, you can opt out of the use of your information for targeted advertising.</li>
-  <li>Wherever you are, you can review or change your choice at any time under <strong>Menu &rarr; Permissions and settings &rarr; &ldquo;Ad personalization&rdquo;</strong> <span class="todo">TODO: confirm the menu label once implemented</span>. You can also reset or delete your advertising identifier in your device settings.</li>
+  <li>In these regions, you can review or change your choice at any time under <strong>Menu &rarr; Permissions and settings &rarr; &ldquo;Ad privacy settings&rdquo;</strong>. This item appears only where consent or an opt-out is required.</li>
+  <li>Wherever you are, you can reset or delete your advertising identifier in your device settings.</li>
 </ul>
 <p>Information collected for advertising is separate from the quality-improvement information in section 3; agreeing to one is not agreeing to the other.</p>
 
 <h2>5. Information sent to other services when you use certain features</h2>
 <p>The following connections are made <strong>directly from your phone</strong> to the services named. We do not receive the information. Each service handles it under its own privacy policy.</p>
 <ul>
-  <li><strong>Map and your location</strong> &mdash; when you pick a location on the map, map images are loaded from a map service, currently the <strong>OpenStreetMap Foundation</strong>&rsquo;s tile servers. The map opens around the shooting location already set, so the map service receives <strong>the area around that location &mdash; in effect, its approximate position</strong> &mdash; as well as the areas you move to and your IP address. If you would rather not share this, set the location by typing or pasting coordinates instead of using the map. If we change the map service, we will update this policy. (<a href="https://osmfoundation.org/wiki/Privacy_Policy">OSMF privacy policy</a>)</li>
+  <li><strong>Map and your location</strong> &mdash; when you pick a location on the map, map images are loaded from a map service, currently the <strong>OpenStreetMap Foundation</strong>&rsquo;s tile servers. The map opens around the shooting location already set, so the map service receives <strong>the area around that location &mdash; in effect, its approximate position</strong> &mdash; as well as the areas you move to and your IP address. <strong>When you zoom in, the area shown can reveal the precise position of the shooting location</strong> (your current position, if you created the location from it). If you would rather not share this, set the location by typing or pasting coordinates instead of using the map. If we change the map service, we will update this policy. (<a href="https://osmfoundation.org/wiki/Privacy_Policy">OSMF privacy policy</a>)</li>
   <li><strong>Camera catalog and device software</strong> &mdash; the list of cameras and lenses, and the software written to external devices, are downloaded from <strong>GitHub</strong>, which receives your IP address. (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>)</li>
-  <li><strong>QR codes</strong> &mdash; the setup code of an external device is read with Google&rsquo;s code scanner in Google Play services. The image is processed on the phone and is not given to the App or to us; Google may collect diagnostic information about the scanner.</li>
+  <li><strong>QR codes</strong> &mdash; the setup code of an external device is read on the phone using Google&rsquo;s <strong>ML Kit</strong>, which is built into the App. Neither the image nor the content of the code is sent to Google or to us. Google may collect diagnostic information about how ML Kit runs (device and app information, a per-installation identifier, processing times, errors and the like). This is separate from the consent in section 3.</li>
   <li><strong>Purchases</strong> &mdash; add-ons are sold through <strong>Google Play</strong>, which handles payment. We receive only whether you own an add-on and the order details Google Play provides to developers; we never see your payment details.</li>
 </ul>
 
@@ -118,9 +119,9 @@ th { width: 11em; font-weight: 600; }
 <p>Dates and coordinates are excluded deliberately. The App&rsquo;s schedule follows sunrise, sunset and twilight, which means that <strong>the latitude of a shooting location can be inferred from the times of twilight across the seasons</strong>. Reporting only the time of day tells us what we need without revealing where you were.</p>
 
 <h2>7. Information kept on your device (not sent to us)</h2>
-<p>The following is required for the App to work. It is stored on your device, or exchanged only with your own camera and external device over your local network or Bluetooth, and is <strong>not transmitted to us</strong>. When you use the map, however, the map service described in section 5 learns the approximate area of the shooting place.</p>
+<p>The following is required for the App to work. It is stored on your device, or exchanged only with your digital camera and external device over your local network or Bluetooth, and is <strong>not transmitted to us</strong>. When you use the map, however, the map service described in section 5 learns the area around the shooting place (its precise position when you zoom in).</p>
 <ul>
-  <li>the coordinates of your shooting locations, obtained from your device&rsquo;s location services or entered by you (never sent to us; only the map service in section 5 learns the approximate area when you use the map)</li>
+  <li>the coordinates of your shooting locations, obtained from your device&rsquo;s location services or entered by you (never sent to us; only the map service in section 5 learns the area you display when you use the map)</li>
   <li>the photographs and videos the App records, saved to <code>Pictures/TwyLapse</code> and <code>Movies/TwyLapse</code> on your device</li>
   <li>shooting plans, your registered equipment, external device settings, and Wi&#8209;Fi and camera credentials (credentials are stored in encrypted form)</li>
   <li>a random identifier the App creates so that your external devices can recognize your phone</li>
@@ -140,7 +141,7 @@ th { width: 11em; font-weight: 600; }
 
 <h2>9. Your choices</h2>
 <ul>
-  <li><strong>Quality-improvement information</strong>: change it at any time under <strong>Menu &rarr; Permissions and settings &rarr; &ldquo;Send quality-improvement information&rdquo;</strong> (in the Japanese interface: メニュー &rarr; スマホ権限、設定 &rarr; 品質向上のための情報を送る).</li>
+  <li><strong>Quality-improvement information</strong>: change it at any time under <strong>Menu &rarr; Permissions and settings &rarr; &ldquo;Send information to improve the app&rdquo;</strong> (in the Japanese interface: メニュー &rarr; スマホ権限、設定 &rarr; 品質向上のための情報を送る).</li>
   <li><strong>Advertising</strong>: see section 4.</li>
   <li><strong>Location</strong>: you can refuse the location permission and enter locations by hand or pick them on the map.</li>
 </ul>
@@ -159,8 +160,9 @@ th { width: 11em; font-weight: 600; }
 <p>After that period the information is deleted automatically.</p>
 
 <h2 id="delete">12. Requesting deletion</h2>
-<p>If you would like the information collected from your device to be deleted, please write to <a href="mailto:support@laxei.app">support@laxei.app</a>. So that we can find the right records, please include the identifier shown under <strong>Menu &rarr; Permissions and settings</strong> <span class="todo">TODO: show the Firebase installation ID in the app, and name the item here</span>. We will delete the corresponding records within 30 days and let you know.</p>
-<p>To stop further collection, turn off &ldquo;Send quality-improvement information&rdquo; or uninstall the App. Information held by Google for advertising can be managed in your Google account and device settings.</p>
+<p>If you would like the information collected from your device to be deleted, please write to <a href="mailto:support@laxei.app">support@laxei.app</a>. We do not know whose records we receive, so we need an identifier to find the right ones. Open <strong>Menu &rarr; Permissions and settings &rarr; &ldquo;ID for deletion requests&rdquo;</strong>, tap <strong>Copy</strong>, and paste the ID into your email. The ID is a random string created by the App and does not identify you. It stays visible after you turn sending off, so you can also ask us to delete earlier records. We will delete the records linked to that ID within 30 days and let you know. Any crash information that cannot be deleted individually is deleted automatically when the period in section 11 ends.</p>
+<p>If you reinstall the App or clear its data, a new ID is created. To have earlier records deleted, send us the earlier ID; if you do not have it, those records are still deleted automatically when the period in section 11 ends.</p>
+<p>To stop further collection, turn off &ldquo;Send information to improve the app&rdquo; or uninstall the App. Information held by Google for advertising can be managed in your Google account and device settings.</p>
 
 <h2>13. Your rights</h2>
 <p>Depending on where you live, you have the right to ask us for access to, correction of, or deletion of your information, to restrict or object to its use, to receive it in a portable form, and to withdraw consent at any time (which does not affect what was done before). Under Japanese law you may request disclosure, correction, suspension of use or deletion of retained personal data. To use any of these rights, write to <a href="mailto:support@laxei.app">support@laxei.app</a>; we will answer within one month.</p>
@@ -171,7 +173,7 @@ th { width: 11em; font-weight: 600; }
 <p>If you contact us, the e&#8209;mail address, name and any other details you provide (including logs you choose to attach) are used <strong>solely to respond to you</strong>. They are kept only as long as is necessary for that purpose, and are not provided to third parties.</p>
 
 <h2>15. Security</h2>
-<p>Information sent to Firebase and Google is encrypted in transit. Communication with your own camera on your local network uses the protocol the camera supports, which may not be encrypted. We keep the information we receive to a minimum.</p>
+<p>Information sent to Firebase and Google is encrypted in transit. Communication with your digital camera on your local network uses the protocol the camera supports, which may not be encrypted. We keep the information we receive to a minimum.</p>
 
 <h2>16. Children</h2>
 <p>The App is not directed at children under 13 (or the minimum age for consenting to online services in your country), and we do not knowingly collect information from them.</p>
@@ -181,7 +183,7 @@ th { width: 11em; font-weight: 600; }
 
 <h2>18. Contact</h2>
 <p>laxei.app<br>
-Postal address: disclosed without delay on request<br>
+Operator&rsquo;s name and postal address: disclosed without delay on request<br>
 <a href="mailto:support@laxei.app">support@laxei.app</a></p>
 
 <footer>

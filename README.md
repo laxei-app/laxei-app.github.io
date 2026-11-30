@@ -23,6 +23,9 @@ the source code of any app.
 | `twylapse/index.jp.html` | same in Japanese |
 | `twylapse/manual.html` | TwyLapse manual (English) |
 | `twylapse/manual.jp.html` | same in Japanese |
+| `twylapse/technical.html` | TwyLapse technical notes (English) |
+| `twylapse/technical.jp.html` | same in Japanese |
+| `twylapse/images/` | diagrams of the manual and the technical notes |
 | `assets/site.css` | shared style of the product pages |
 
 `privacy.html#delete` is the anchor registered in the Play Console as the way
@@ -32,10 +35,11 @@ declaration, and they have to keep working for as long as the apps are listed.
 
 ## Editing
 
-**Do not edit this repository directly.** The pages are written in the private
-repository `laxei-app.github.io.draft` (`site/`) and copied here by its
-`tools/publish.py`, which refuses to copy pages that still carry draft markers
-(or, with `--hold-drafts`, holds those pages back and publishes the rest).
+**Do not edit this repository directly.** The pages are written in a private
+working repository and copied here by a script that refuses to copy pages that
+still carry draft markers.
+
+`_config.yml` keeps this README out of the site; it is shown on GitHub only.
 
 
 Plain HTML. Nothing is loaded from another site — **no external stylesheet,

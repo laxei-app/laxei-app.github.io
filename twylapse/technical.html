@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwyLapse technical notes</title>
+<meta name="description" content="How TwyLapse works inside: the idea behind the templates, metering and exposure compensation, schedules from sun altitude, and video generation.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="technical.html">
+<link rel="alternate" hreflang="ja" href="technical.jp.html">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.html">TwyLapse</a>
+      <a href="manual.html">Manual</a>
+      <a href="technical.html" aria-current="page">Technical notes</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+    <a class="lang" href="technical.jp.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<details class="toc" open>
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#camera-settings">Digital camera settings</a></li>
+    <li><a href="#templates">The idea behind the templates</a></li>
+    <li><a href="#convergence">Initial convergence</a></li>
+    <li><a href="#metering">Metering and exposure compensation</a></li>
+    <li><a href="#sun">Working with sun altitude</a></li>
+    <li><a href="#video">Video generation</a></li>
+    <li><a href="#timing">Keeping the interval</a></li>
+    <li><a href="#wb">White balance changes</a></li>
+    <li><a href="#stack">Long exposures on a phone</a></li>
+    <li><a href="#quality">Measuring image quality</a></li>
+  </ol>
+</details>
+
+<main>
+
+<h1>TwyLapse technical notes</h1>
+<p class="lead">What goes on inside TwyLapse.</p>
+<p>You trust this app with your camera for a whole night, so we want you to know how it works. If you know photography well, use these notes to choose your own settings. For how to use the app, see the <a href="manual.html">manual</a>.</p>
+<p>The numbers here are the current ones. We may change them as we learn from real shoots.</p>
+
+<!-- ============================================================ -->
+<h2 id="camera-settings">1. Digital camera settings</h2>
+<p>TwyLapse changes the following camera settings for the shoot. It changes only what the shoot needs.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setting</th><th>During the shoot</th><th>After the shoot</th></tr></thead>
+  <tbody>
+    <tr><td>Shooting mode</td><td>M (manual). On cameras where the app cannot switch it, the app asks you to set M</td><td>Restored</td></tr>
+    <tr><td>ISO, shutter speed, aperture</td><td>The values set by the capture control</td><td><strong>Not restored</strong> (they are the result of the shoot)</td></tr>
+    <tr><td>White balance</td><td>Changed only when the plan sets it</td><td>Restored</td></tr>
+    <tr><td>Auto power off</td><td>Off (cameras where the app can change it)</td><td>Restored</td></tr>
+    <tr><td>Focus mode</td><td>MF (cameras that need it)</td><td>Restored</td></tr>
+    <tr><td>Still image save destination</td><td>Both the card and the app (cameras that need it to deliver the image for metering)</td><td>Restored</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The earlier values are kept in a file. If the power fails during a shoot, they are still restored when the shoot resumes and ends.</p>
+<p>The settings you prepare on the camera are in <a href="manual.html#camera">chapter 7</a> of the manual. Two of them matter for how the app works:</p>
+<ul>
+  <li><strong>Use a fixed Picture Style (not Auto).</strong> With Auto, the camera’s tone curve changes from frame to frame. Metering works back from the picture to the original brightness, so a changing curve shifts the reading for the same scene and makes the exposure go back and forth.</li>
+  <li><strong>Turn the picture display after shooting off, or keep it short.</strong> The camera cannot take the next frame while it shows the picture.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="templates">2. The idea behind the templates</h2>
+<p>The standard templates aim to shoot a whole night without any changes. They are built for your camera and lens from three choices:</p>
+<ul>
+  <li><strong>What to shoot at night</strong>: a starscape or a nightscape.</li>
+  <li><strong>Which way to face</strong>: east, from the stars through sunrise, or west, from sunset to the stars.</li>
+  <li><strong>How to shoot the sun</strong>: normally, or stopped down for a sunstar.</li>
+</ul>
+
+<h3>Starscape and nightscape</h3>
+<p>A <strong>starscape</strong> is for dark places where the stars show well. It uses the longest shutter speed that keeps the stars as points.</p>
+<p>A <strong>nightscape</strong> is for towns at night. Its shutter speed is half that of the starscape, so that the city lights do not blow out.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>Shutter speed</th><th>ISO</th><th>Aperture</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Starscape</strong></td><td>The longest value within NPF (up to 30 s)</td><td>1600</td><td>Wide open</td></tr>
+    <tr><td><strong>Nightscape</strong></td><td>The longest value within half the starscape’s</td><td>1600</td><td>Wide open</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="npf">Calculating NPF</h3>
+<p>The earth turns, so a long shutter speed draws stars as lines. The NPF rule calculates the longest shutter speed that still shows them as points, from the lens and the sensor. TwyLapse uses the simple form:</p>
+<p class="formula">NPF [s] = (35 × f-number + 30 × pixel pitch [µm]) ÷ focal length [mm]</p>
+<p class="formula">pixel pitch [µm] = sensor width [mm] ÷ horizontal pixels × 1000</p>
+<p>For example, a camera with a 22.5 mm wide sensor and 6000 horizontal pixels, with a 12 mm f/1.4 lens:</p>
+<ul>
+  <li>Pixel pitch = 22.5 ÷ 6000 × 1000 = 3.75 µm</li>
+  <li>NPF = (35 × 1.4 + 30 × 3.75) ÷ 12 = (49 + 112.5) ÷ 12 ≈ 13.5 s</li>
+  <li>The template uses the longest shutter speed within that, 13 s. The nightscape uses the longest within half of it, 6 s.</li>
+</ul>
+<p>NPF is a guide. It plays no part in exposure control. Change the shutter speed freely if you want star trails, or a shorter exposure for a town.</p>
+
+<h3 id="phone">Phone cameras</h3>
+<p>On a phone camera too, the starscape shutter speed comes from NPF, and the nightscape uses half of it. There is no 30-second limit as on a digital camera; up to 48 seconds is used (on models that cannot output RAW, up to the sensor’s limit).</p>
+<p>A phone sensor has a limit on the length of a single exposure. Depending on the model, it ranges from under a second to more than ten seconds. When the shutter speed exceeds this limit, the app takes short exposures one after another and adds them up as RAW to make one image (<a href="#stack">Long exposures on a phone</a>).</p>
+<p class="formula">length of one exposure = sensor limit × 0.95<br>number of exposures = shutter speed ÷ length of one exposure (rounded up)</p>
+<p>The app uses 95% rather than the full limit because some models drop exposures that are exactly at the limit.</p>
+<p>Between the exposures there is a readout gap (measured at 0.05 to 0.09 s). After the last one, the app adds the exposures up, develops the image, saves the JPEG and writes the video (measured at 1.5 to 4.9 s). The interval allows for all of this:</p>
+<p class="formula">interval [s] = shutter speed × k + 5 (rounded up)<br>k = 1 + 0.1 ÷ length of one exposure<br>but at least 30 s</p>
+<p>The 0.1 s is the readout gap, and the 5 s is the margin for the work after the shot. The shorter the single-exposure limit, the more exposures are needed and the more gaps add up, so k grows.</p>
+<ul>
+  <li>A model with an 8.3 s limit, shutter speed 19 s: 3 exposures of 7.9 s. k ≈ 1.013, 19 × 1.013 + 5 ≈ 24.2 → 25 s. That is under 30 s, so the interval is 30 s.</li>
+  <li>A model with a 0.69 s limit, shutter speed 40 s: 62 exposures of 0.66 s. k ≈ 1.153, 40 × 1.153 + 5 ≈ 51.1 → the interval is 52 s.</li>
+</ul>
+<p><strong>Why the interval is longer than on a digital camera.</strong> On a digital camera the interval is just the shutter speed plus the <a href="manual.html#wait">Wait time</a> (2 to 3 seconds). A phone adds up and develops every shot and keeps making the video as well, so without a break it heats up. A warmer sensor gives more noise, and if the phone gets too hot it may stop the camera. To avoid this, the interval is at least 30 seconds.</p>
+
+<h3>The rest of the day</h3>
+<p>The night exposure decides the other periods too.</p>
+<ul>
+  <li><strong>Dark limit and reference</strong>: the night exposure.</li>
+  <li><strong>Bright limit</strong>: ISO 100, 1/8000 s, f/16 (or as far as the camera and lens can go).</li>
+  <li><strong>Order of movement</strong>: ISO → shutter speed → aperture. As it gets lighter, noise goes down first.</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Capture control</th><th>Exposure compensation</th><th>Hysteresis</th></tr></thead>
+  <tbody>
+    <tr><td>Sunset, Sunrise</td><td>-3.0</td><td>0.5 stop</td></tr>
+    <tr><td>Into the night</td><td>-0.7</td><td>Global setting</td></tr>
+    <tr><td>Out of the night</td><td>-1.5</td><td>Global setting</td></tr>
+    <tr><td>Daytime</td><td>0</td><td>Global setting</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Sunstars</h3>
+<p>The sunstar types set the aperture of Sunrise, Sunset and Daytime to f/11–f/16. Stopping down makes rays of light come from the sun. Cameras with a fixed aperture and phone cameras do not have these types.</p>
+
+<h3>The templates</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Plan template</th><th>Direction</th><th>Time</th><th>Sun control used</th></tr></thead>
+  <tbody>
+    <tr><td>Starscape (with sunrise), Nightscape (with sunrise)</td><td>East (90°)</td><td>21:00 to 09:00</td><td>Sunrise</td></tr>
+    <tr><td>Starscape (sunrise sunstar), Nightscape (sunrise sunstar)</td><td>East (90°)</td><td>21:00 to 09:00</td><td>Sunrise (f/11–f/16)</td></tr>
+    <tr><td>Starscape (with sunset), Nightscape (with sunset)</td><td>West (270°)</td><td>15:00 to 03:00</td><td>Sunset</td></tr>
+    <tr><td>Starscape (sunset sunstar), Nightscape (sunset sunstar)</td><td>West (270°)</td><td>15:00 to 03:00</td><td>Sunset (f/11–f/16)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The elevation is 25° in all of them. The interval is the shutter speed plus the <a href="manual.html#wait">Wait time</a>. Phone cameras use <a href="#phone">the formula above</a>, with 30 seconds or more. The video frame rate is 15 fps for intervals up to 40 seconds, and 7.5 fps for longer ones.</p>
+<p>The capture controls inside a template are also added to <strong>Control templates</strong>, so you can combine them, for example a starscape night with a nightscape morning.</p>
+
+<!-- ============================================================ -->
+<h2 id="convergence">3. Initial convergence</h2>
+<p>A shoot that starts in an automatic period has no exposure for its first frame yet. So the app finds it, starting 30 seconds before the shoot. We call this initial convergence (<strong>Settling the exposure before the shoot</strong> in the manual). A shoot that starts in Night does not need it, because the exposure is already fixed.</p>
+
+<h3>Shooting in order to measure</h3>
+<p>Metering uses test shots. Test shots stay on the card, so the app keeps them few:</p>
+<ol>
+  <li><strong>The shutter speed stays at 0.5 s or shorter.</strong> ISO makes up the difference, so the brightness is the same and there is no long exposure to wait for. Only when it is so dark that ISO cannot make it up does the app go up to 2 s.</li>
+  <li><strong>If it is far off, the app estimates and jumps.</strong> When the median brightness of the picture is 0.01 or below, or 0.99 or above, crushed shadows or blown highlights hide the true value. The app then estimates from the mean of the whole picture how many stops it is off, and jumps there instead of trying one step at a time. One measurement takes at most 4 shots.</li>
+  <li><strong>Once it has a reading, it calculates the exposure in one go.</strong> A reading gives the brightness of the scene independent of the exposure (<a href="#metering">chapter 4</a>), so the exposure that reaches the target can be calculated.</li>
+  <li><strong>No confirmation shot.</strong> When we measured the same scene twice, the two results differed by less than 0.001 stop. A confirmation shot added nothing, so we dropped it. The app does measure again if the picture was saturated, or if an exposure limit kept it from moving as far as calculated.</li>
+</ol>
+<p>Shooting starts when the brightness is within ⅓ stop of the target or an exposure limit is reached. The time limit is 25 seconds; after that the app starts with the exposure closest to the target. You can check the result in the <a href="manual.html#report">capture report</a>. Test shots from phone cameras are not saved.</p>
+
+<h3>Why not live view?</h3>
+<ul>
+  <li><strong>The darker it gets, the further off it is.</strong> Live view cannot reproduce long exposures. On real cameras its brightness leveled off at about 1.6 seconds’ worth and came out more than 4 stops darker than the picture itself. The app would have to measure again from a picture anyway.</li>
+  <li><strong>It takes time.</strong> After an exposure change, we had to wait about 2 seconds for the live view brightness to catch up.</li>
+  <li><strong>It ties up the camera.</strong> While live view is open, the camera’s own menus cannot be used.</li>
+</ul>
+
+<h3>Why not the camera’s exposure meter?</h3>
+<p>Reading the camera’s meter would avoid the shutter altogether, so we tried that first. We gave it up for these reasons:</p>
+<ul>
+  <li><strong>The reading lags after an exposure change.</strong> When we moved the exposure by about 2 stops, the reading moved by only 1.0 to 1.7 stops.</li>
+  <li><strong>“Not measured yet” looks the same as “spot on”.</strong> Both can read 0, and in one case the brightness of the scene was mistaken by more than 12 stops.</li>
+  <li><strong>It is too coarse.</strong> The reading comes in ⅓ stop steps, the same as the pass mark of initial convergence.</li>
+</ul>
+<p>Test shots left on the card are a drawback, but mistaking the brightness is the greater risk.</p>
+
+<!-- ============================================================ -->
+<h2 id="metering">4. Metering and exposure compensation</h2>
+<p>During the shoot, the app looks at each picture to set the exposure of the next frame. It does not use the camera’s auto exposure (AE), and it takes no test shots for metering during the shoot. During Night the exposure is fixed, so it does not meter at all.</p>
+
+<h3>One frame, step by step</h3>
+<ol>
+  <li>Receive a reduced copy (thumbnail) of the picture.</li>
+  <li>Make a luminance histogram and take its <strong>median</strong>.</li>
+  <li>Undo the sRGB tone curve to get the <strong>linear luminance</strong>.</li>
+  <li>Divide out the exposure to get the <strong>scene brightness</strong>, independent of the exposure.</li>
+  <li>Set the <strong>target brightness</strong> from the ambient light.</li>
+  <li>Compare the target with what the current exposure would give, and move the next exposure only by the amount outside the band.</li>
+</ol>
+<p>Because it uses the median, small bright things such as the sun or a street lamp do not pull it around. The whole picture counts equally; there is no spot or area selection.</p>
+
+<h3>Linear luminance</h3>
+<p>The median x of the histogram (0 to 1) carries the sRGB tone curve. This takes it back to the original brightness L:</p>
+<p class="formula">If x ≤ 0.04045: L = x ÷ 12.92<br>If x &gt; 0.04045: L = ((x + 0.055) ÷ 1.055)<sup>2.4</sup></p>
+
+<h3>The target brightness</h3>
+<p>18% gray is right for a daytime landscape, but dusk and dawn at that brightness look like daytime. So TwyLapse lowers the target as it gets darker. First it finds the ambient light Bv from the picture and its exposure:</p>
+<p class="formula">Bv = Av + Tv - Sv + log<sub>2</sub>(L ÷ 0.18)<br>Av = log<sub>2</sub>(f-number<sup>2</sup>)　Tv = log<sub>2</sub>(1 ÷ shutter speed [s])　Sv = log<sub>2</sub>(ISO ÷ 100)</p>
+<p>Then an S-shaped curve between 18% and 6% gives L0, the linear luminance for an exposure compensation of 0:</p>
+<p class="formula">L0 = 0.06 + (0.18 - 0.06) ÷ (1 + e<sup>-(Bv - Bm)</sup>)<br>Bm = -0.5 × sun altitude [°] (kept between -2 and +3)</p>
+<p>Bm is the center of the curve. The lower the sun, the larger Bm, and the darker the target for the same ambient light. This keeps twilight looking like twilight. The target works out like this:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Sun altitude</th><th>Bv = -6</th><th>Bv = -3</th><th>Bv = 0</th><th>Bv = 3</th><th>Bv = 6</th></tr></thead>
+  <tbody>
+    <tr><td>+4° or more (Bm = -2)</td><td>6.2%</td><td>9.2%</td><td>16.6%</td><td>17.9%</td><td>18.0%</td></tr>
+    <tr><td>0° (Bm = 0)</td><td>6.0%</td><td>6.6%</td><td>12.0%</td><td>17.4%</td><td>18.0%</td></tr>
+    <tr><td>-6° or less (Bm = +3)</td><td>6.0%</td><td>6.0%</td><td>6.6%</td><td>12.0%</td><td>17.4%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The <strong>Exposure compensation (EV)</strong> of a capture control is the offset from this L0:</p>
+<p class="formula">target linear luminance = L0 × 2<sup>compensation</sup></p>
+<p>So a compensation of 0 does not always mean 18%. A compensation of -1 at dusk is one stop darker than what suits that time of day.</p>
+
+<h3>Hysteresis and smoothness</h3>
+<p>Moving the exposure at every reading would make the video flicker. Three things hold it back:</p>
+<ul>
+  <li><strong>Hysteresis</strong>: a band of the given width around the target. Inside the band the exposure does not move. A width of 1 stop means 0.5 stop on each side. The default is 1 stop.</li>
+  <li><strong>Smoothness</strong>: outside the band, the exposure moves to close the gap to the edge of the band, and its speed changes gradually. This value is how long it takes to reach full speed. The default is 4 minutes.</li>
+  <li><strong>Speed limit</strong>: ⅓ stop per 15 seconds (about 0.022 stop per second). The speed does not depend on the interval, so a frame can move up to ⅓ stop at a 15-second interval and 1.33 stops at 60 seconds. The value matches how fast clouds and the sun change light, and it cannot be changed.</li>
+</ul>
+<p>Movements finer than the camera’s steps build up until they reach a step. Phone cameras have no steps, so they move finely.</p>
+
+<h3>Which setting moves</h3>
+<p>Moving away from the <strong>Reference</strong>, the app moves ISO, shutter speed and aperture in the order you set. Coming back, it reverses that order. This way, getting darker and getting lighter go through the same combinations.</p>
+
+<h3>When the capture control changes</h3>
+<ul>
+  <li><strong>The target compensation</strong> does not jump. Going from Sunrise at -3 to Daytime at 0, it moves at the speed above.</li>
+  <li><strong>The balance of ISO, shutter speed and aperture</strong> does not swap in one frame either. That would change noise and depth of field at that point.</li>
+</ul>
+
+<h3>The edges of the night</h3>
+<ul>
+  <li><strong>Into the night</strong>: the app follows the brightness by metering, raising the exposure without passing the night exposure. Metering alone would not land exactly on it, so once the remaining frames are just enough, metering stops and the exposure moves to arrive exactly when Night begins.</li>
+  <li><strong>Night</strong>: the same exposure all night. There is no reason to move it for the stars, and it is too dark to measure anyway.</li>
+  <li><strong>Out of the night</strong>: starts from the night exposure and lowers it only as the sky brightens. While it is dark, the night exposure stays.</li>
+</ul>
+<p>If a frame cannot be measured, the exposure stays where it is. Moving it on crushed or blown readings would throw it far off.</p>
+
+<!-- ============================================================ -->
+<h2 id="sun">5. Working with sun altitude</h2>
+<p>The brightness of the sky depends on the altitude of the sun more than on the time. 6 p.m. looks different by season and place, but the sky is about as bright whenever the sun is the same distance below the horizon. So TwyLapse sets the changes between capture controls by sun altitude.</p>
+
+<h3>Sun altitude and twilight</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Sun altitude</th><th>Name</th><th>The sky</th></tr></thead>
+  <tbody>
+    <tr><td>0° to -6°</td><td>Civil twilight</td><td>You can see outdoors without lights</td></tr>
+    <tr><td>-6° to -12°</td><td>Nautical twilight</td><td>The horizon and bright stars are visible</td></tr>
+    <tr><td>-12° to -18°</td><td>Astronomical twilight</td><td>Faint stars begin to show, with a little light left in the sky</td></tr>
+    <tr><td>Below -18°</td><td>Night</td><td>No sunlight is left in the sky</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>From altitude to time</h3>
+<ol>
+  <li>From the date, time and place of the shoot, the app calculates the altitude of the sun. It uses Astronomy Engine.</li>
+  <li>It finds when the sun passes each altitude. These are the boundaries between capture controls.</li>
+  <li>It lines up the boundaries to make the schedule.</li>
+</ol>
+<p>Boundaries are saved as altitudes, not times. If you change the date or the place, the change still comes at the same brightness of sky. The same goes for boundaries you move in the schedule.</p>
+<p>Sunrise and sunset times include atmospheric refraction. Elevation is not used (see <a href="manual.html#plan">chapter 4</a> of the manual).</p>
+
+<h3>The standard boundaries</h3>
+<figure class="diagram"><img src="images/sun-altitude.en.svg" width="740" height="400" loading="lazy" alt="Schematic of the sun altitude and the capture controls, which change at +3, -3 and -12 degrees"><figcaption>Sun altitude and capture controls. The standard templates change at +3°, -3° and -12°. On the side where the sun is not shot, Daytime and the transition change at -3°.</figcaption></figure>
+<p>The Night boundary is -12°. Waiting for the end of astronomical twilight at -18° would make the transition so long that twilight would end before the exposure reached the night exposure.</p>
+
+<!-- ============================================================ -->
+<h2 id="video">6. Video generation</h2>
+<p>The app makes a video when you shoot with the phone’s camera. It does so on the phone, so that you have a video as soon as you finish. Pictures from a digital camera stay on its card; make them into a video with the software you like.</p>
+
+<h3>Built up bit by bit</h3>
+<p>An MP4 cannot be played until it is closed. Closing it once at the end of the shoot would mean losing the whole night if the battery ran out. So the app works like this:</p>
+<ol>
+  <li>Each time a frame is taken, it encodes that frame to H.264.</li>
+  <li>Every 10 minutes it closes the piece and joins it to the video so far. Joining does not re-encode, so no quality is lost.</li>
+  <li>It replaces the video in the gallery with the joined one. The new one is made under another name first, so the old one survives a crash.</li>
+</ol>
+<p>If the shoot stops halfway, you lose at most the last 10 minutes.</p>
+
+<h3>Quality</h3>
+<ul>
+  <li><strong>Every frame is a key frame</strong>, so the quality does not rise and fall in cycles.</li>
+  <li><strong>Each frame gets a fixed number of bits.</strong> Low, Standard and High mean 0.20, 0.50 and 1.20 bits per pixel. Night frames are noisy and compress poorly, so they need plenty of bits.</li>
+  <li><strong>Constant bit rate (CBR) comes first.</strong> With variable bit rate (VBR), frame size and quality rose and fell widely on some phones. Phones that cannot use CBR use VBR.</li>
+</ul>
+
+<h3>Star trails</h3>
+<p>This feature leaves the trails of stars and car lights in the video. It is a lighten composite in which past frames slowly fade. It affects only the video, not the saved JPEG and DNG files or the metering.</p>
+<p class="formula">trail = max(current frame, previous trail × d)<br>d = 255<sup>-(interval ÷ length)</sup></p>
+<p>The <strong>length</strong> is the shooting time for the brightness to fall to 1/255. Because it is shooting time, changing the interval does not change the length of the tails, with the same lens.</p>
+<p>Intermediate values are held in 16 bits per color. With 8 bits, rounding keeps dark values from falling, and the tails never disappear.</p>
+
+<!-- ============================================================ -->
+<h2 id="timing">7. Keeping the interval</h2>
+<p>A time-lapse needs evenly spaced frames. TwyLapse works like this:</p>
+<ol>
+  <li>The shutter fires at “previous shutter + interval”.</li>
+  <li>When the exposure ends, the app meters the picture and calculates the next exposure.</li>
+  <li>Cameras refuse setting changes while recording, so the app sets the exposure once the camera is free.</li>
+  <li>It waits for the time of the next shutter.</li>
+</ol>
+<p>If this preparation runs late, the shutter fires as soon as it is done. No frame is dropped. The next frame counts from the late shutter, so delays do not add up. The <strong>Interval</strong> items of the capture report show how large they were.</p>
+
+<!-- ============================================================ -->
+<h2 id="wb">8. White balance changes</h2>
+<p>The white balance of each capture control changes gradually at the boundaries.</p>
+<ul>
+  <li>Color temperature is interpolated in mireds (1,000,000 ÷ K), not in K, because the change then looks even.</li>
+  <li>The change follows an S curve (t<sup>2</sup>(3 - 2t)), so it does not start or stop abruptly.</li>
+</ul>
+<p>The values in the standard templates are under <a href="manual.html#wb">White balance</a> in the manual.</p>
+
+<!-- ============================================================ -->
+<h2 id="stack">9. Long exposures on a phone</h2>
+<p>Phone sensors have an upper limit on the length of one exposure. The night sky wants 20 seconds or more, so TwyLapse takes short exposures in a row and adds them up as RAW.</p>
+<ul>
+  <li><strong>It adds RAW.</strong> RAW values are proportional to the light, so adding them gathers light as one long exposure would. JPEG has its dark tones squeezed together, so adding JPEGs adds no information.</li>
+  <li><strong>On a tripod, the stars move just as in one long exposure.</strong> Only the read noise grows, with the square root of the number of shots.</li>
+  <li><strong>Development bins 2×2 pixels.</strong> Width and height are halved, which is plenty for video, and noise goes down.</li>
+  <li><strong>A single shot takes the same path.</strong> Changing the processing with the number of shots would leave a step in color and tone where it changes.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="quality">10. Measuring image quality</h2>
+<p>The <strong>Camera behavior and image quality</strong> part of the capture report is calculated from pictures taken with the phone’s camera. The spread of values in one picture mixes the subject’s pattern with noise and cannot separate them. Taking the difference between two frames A and B in a row removes the pattern and leaves only the noise that changes from frame to frame.</p>
+<p class="formula">temporal noise = σ(A - B) ÷ √2<br>fixed pattern noise = √(spatial σ<sup>2</sup> - temporal noise σ<sup>2</sup>)</p>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.html">TwyLapse</a>
+    <a href="../privacy.html">Privacy policy</a>
+    <a href="../terms.html">Terms of use</a>
+    <a href="../legal.html">Legal notice</a>
+    <a href="../support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>

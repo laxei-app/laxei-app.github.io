@@ -67,6 +67,7 @@ main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
 h1 { font-size: 1.9rem; line-height: 1.35; margin: 0 0 .5rem; }
 h2 { font-size: 1.35rem; margin: 3rem 0 .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
 h3 { font-size: 1.08rem; margin: 2rem 0 .5rem; }
+h4 { font-size: 1rem; margin: 1.5rem 0 .4rem; }
 li { margin: .3rem 0; }
 .lead { font-size: 1.1rem; color: var(--muted); }
 
@@ -112,6 +113,8 @@ th { background: var(--bg-soft); }
 /* ---------- screenshots ---------- */
 figure { margin: 1.25rem 0; }
 figcaption { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
+.formula { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92rem; background: var(--bg-soft); padding: .6rem .8rem; border-radius: 8px; overflow-x: auto; }
+.diagram img { display: block; width: 100%; max-width: 740px; height: auto; border-radius: 12px; }
 .shot img { max-width: 300px; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
 /* Placeholder until the real screenshot exists */
 .shot .ph {

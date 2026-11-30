@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwyLapse manual</title>
+<meta name="description" content="How to plan and shoot a dusk-to-dawn time-lapse with TwyLapse: shoot plans, capture control, phone camera, Canon and Sony cameras, and external devices.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual.html">
+<link rel="alternate" hreflang="ja" href="manual.jp.html">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.html">TwyLapse</a>
+      <a href="manual.html" aria-current="page">Manual</a>
+      <a href="technical.html">Technical notes</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+    <a class="lang" href="manual.jp.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<details class="toc" open>
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#start">Before you start</a></li>
+    <li><a href="#permissions">First launch and permissions</a></li>
+    <li><a href="#concepts">How TwyLapse plans a night</a></li>
+    <li><a href="#plan">Making a shoot plan</a></li>
+    <li><a href="#exposure">Adjusting the exposure</a></li>
+    <li><a href="#phone">Shooting with the phone camera</a></li>
+    <li><a href="#camera">Shooting with a digital camera (Canon, Sony)</a></li>
+    <li><a href="#edge">Using an external device</a></li>
+    <li><a href="#after">After the shoot</a></li>
+    <li><a href="#trouble">Messages and troubleshooting</a></li>
+    <li><a href="#addons">Add-ons (free early-access period)</a></li>
+    <li><a href="#other">Other settings</a></li>
+  </ol>
+</details>
+
+<main>
+
+<h1>TwyLapse manual</h1>
+<p class="lead">How to plan a night, set the exposure, and shoot a time-lapse from dusk to dawn.</p>
+<p>Names in <strong>bold</strong> are what you see on the screen. This manual is for app version 0.7.0.</p>
+
+<!-- ============================================================ -->
+<h2 id="start">1. Before you start</h2>
+
+<h3>What you need</h3>
+<ul>
+  <li>An Android phone running Android 8.0 or later.</li>
+  <li>A sturdy tripod. A time-lapse shows every bump.</li>
+  <li>Power for the whole night: a power bank for the phone, and spare batteries or a mains adapter for the camera.</li>
+  <li>To shoot with a digital camera (a Canon or Sony mirrorless camera, for example): a Canon camera that supports CCAPI or a Sony camera that supports PC Remote (<a href="#camera">chapter 7</a>), and the <strong>Shoot with a digital camera</strong> add-on (see <a href="#addons">chapter 11</a>).</li>
+  <li>To shoot without leaving your phone by the camera: an M5Stack CoreS3 or M5StickS3, and the <strong>Control the camera from an external device</strong> add-on.</li>
+</ul>
+
+<h3>Which way to shoot?</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setup</th><th>Good for</th><th>Chapter</th></tr></thead>
+  <tbody>
+    <tr><td>Phone camera only</td><td>Trying it out; phones that are good in the dark</td><td><a href="#phone">6</a></td></tr>
+    <tr><td>Phone controls a Canon or Sony camera</td><td>Best image quality; you stay near the camera</td><td><a href="#camera">7</a></td></tr>
+    <tr><td>External device controls the camera</td><td>Leaving the camera alone all night; several cameras</td><td><a href="#edge">8</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="permissions">2. First launch and permissions</h2>
+
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Permissions and settings</div></figure>
+  <div>
+    <p>On first launch the app asks whether it may send crash records and usage statistics. Your photographs, the dates you shot, your coordinates and anything you type are never sent. Saying no changes nothing in the app, and you can change it later under <strong>Menu → Permissions and settings</strong>.</p>
+    <p><strong>Permissions and settings</strong> lists everything the app needs. Items in red still need setting; tap one to fix it.</p>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it is for</th><th>Needed?</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Camera permission</strong></td><td>Shooting with the phone camera; reading the setup QR code of an external device</td><td>Not if you only use a digital camera</td></tr>
+    <tr><td><strong>Location permission</strong></td><td>Making a location from where you are. The app asks at launch; if you allow it, your current location becomes the default shooting location. If you do not, the default is the capital of your phone’s time zone. Locations are never sent to us.</td><td>Optional — you can pick on a map or paste coordinates instead</td></tr>
+    <tr><td><strong>Nearby devices permission (Bluetooth)</strong></td><td>Finding, registering and configuring external devices</td><td>Only with an external device</td></tr>
+    <tr><td><strong>Notification permission</strong></td><td>The “Shooting” notification, so you can watch progress and stop a shoot after closing the app</td><td>Recommended</td></tr>
+    <tr><td><strong>Exempt from battery optimization</strong></td><td>Stops the phone from ending a long shoot partway through</td><td><strong>Yes, for long shoots</strong></td></tr>
+    <tr><td><strong>Set date, time and time zone automatically</strong></td><td>The schedule is calculated from the phone clock and time zone</td><td>Strongly recommended</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="warn">
+  <p><strong>Phone power saving.</strong> Some phones add their own power saving on top of Android’s. It can stop a shoot even when the app is exempt from battery optimization. If a shoot ends with “Something outside the app stopped it”, look in your phone’s settings for battery or app-sleep options and allow TwyLapse to run in the background.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="concepts">3. How TwyLapse plans a night</h2>
+
+<p>Three ideas are enough to use the app.</p>
+
+<h3>Shoot plan</h3>
+<p>One shoot: when, where, which way the camera points, which camera and lens, and the interval. From the time and place the app works out the sun’s altitude and builds a <strong>schedule</strong>.</p>
+
+<h3>Capture control</h3>
+<p>The schedule is a chain of time slots. Each slot has a <strong>capture control</strong> — the rule for its exposure.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Capture control</th><th>Exposure</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Daytime</strong></td><td>Auto (metered)</td><td>While it is light</td></tr>
+    <tr><td><strong>Sunset</strong></td><td>Auto, usually darker (negative EV) to keep the color of the sun</td><td>When shooting the sun directly around sunset</td></tr>
+    <tr><td><strong>Into the night</strong></td><td>Auto, gradually approaching the night exposure</td><td>Evening twilight (inserted automatically)</td></tr>
+    <tr><td><strong>Night</strong></td><td>Fixed — the same all night</td><td>When the sun is far enough below the horizon</td></tr>
+    <tr><td><strong>Out of the night</strong></td><td>Auto, starting from the night exposure and lowering it as the sky brightens</td><td>Morning twilight (inserted automatically)</td></tr>
+    <tr><td><strong>Sunrise</strong></td><td>Auto, usually darker</td><td>When shooting the sun directly around sunrise</td></tr>
+  </tbody>
+</table>
+</div>
+<p>You decide for each plan whether to use Sunset and Sunrise (<strong>Used</strong> / <strong>Not used</strong> in the schedule). If not used, that stretch is Daytime. The app does not change the exposure based on the direction, or on whether the sun or the moon is in the frame.</p>
+<p>For example, to capture the rising sun itself, check the sunrise direction in the shoot simulation on the <strong>Framing</strong> page, point the camera that way, and set Sunrise to <strong>Used</strong> in the plan. That stretch is then shot with its own exposure settings (such as darker compensation to keep the color of the sun) instead of Daytime’s. Sunsets work the same way.</p>
+
+<h3>Templates</h3>
+<ul>
+  <li><strong>Plan templates</strong> (Menu → <strong>Plan templates</strong>): a saved plan to start from, such as “Starscape (with sunrise)”. Make your own with <strong>Save as template</strong> in a plan’s ⋮ menu.</li>
+  <li><strong>Control templates</strong> (Menu → <strong>Control templates</strong>): templates of the Night, Sunset, Sunrise and Daytime capture controls. New plans use the ones marked <strong>Use as the preferred template</strong>. Changing a plan does not change the templates.</li>
+</ul>
+
+<figure class="shot"><div class="ph wide">Diagram: plan templates → shoot plan → capture controls</div></figure>
+
+<!-- ============================================================ -->
+<h2 id="plan">4. Making a shoot plan</h2>
+
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Shoot plan (overview)</div></figure>
+  <div>
+    <p>Open <strong>Menu → Shoot plan</strong> and tap <strong>+ New shoot plan</strong>, or start from <strong>Plan templates</strong> with <strong>Create a plan from this template</strong>.</p>
+    <p>The plan screen is divided into pages; swipe left and right between them: the overview, the <strong>Schedule</strong>, <strong>White balance</strong> and <strong>Framing</strong> (plus <strong>Output</strong> for the phone camera).</p>
+  </div>
+</div>
+
+<h3>Start and End</h3>
+<p>Tap the date or the time to change it. A whole night usually runs from before sunset to after sunrise.</p>
+
+<h3>Location</h3>
+<p>The sun and moon times depend on where you are. At first the location is where you are if you allowed location permission, or otherwise the capital of your phone’s time zone (Tokyo in Japan). Set it to where you will shoot in any of these ways:</p>
+<ul>
+  <li><strong>+ Use my location</strong> — the phone’s current position.</li>
+  <li><strong>📍 Pick on the map</strong> — tap the place on the map.</li>
+  <li><strong>Paste coordinates</strong> — paste “latitude, longitude”. Coordinates copied from Google Maps work as they are.</li>
+  <li><strong>Import a saved location</strong> — from <strong>Menu → Locations</strong>.</li>
+</ul>
+<p>TwyLapse does not use the altitude. It calculates sunrise and sunset as if the horizon were at the same height as the shooting location; <strong>About the height of the horizon</strong> on the location screen explains how much the times shift when you look down over the sea or a plain, and how to adjust for it.</p>
+<p><strong>📍 Pick on the map</strong> needs the internet: the map is loaded from OpenStreetMap, which sees the area you are viewing. Locations are never sent to us. Details: <a href="../privacy.html">Privacy policy</a>.</p>
+
+<h3>Camera and lens</h3>
+<p>Pick from <strong>My gear</strong>. For the phone camera the lenses are the phone’s own cameras. For a zoom lens, set the focal length you will actually use — it affects the field of view and the NPF value.</p>
+
+<h3>Interval</h3>
+<p>The time from one shot to the next. Below it the app shows the <strong>NPF</strong> shutter speed (the longest exposure before stars start to trail) and the <strong>minimum interval</strong>. NPF is only a guide; it does not change the exposure.</p>
+<ul>
+  <li>The interval cannot be shorter than the longest shutter speed in the plan plus the camera’s <strong>Wait time</strong>. That length is also the default interval. If you try a shorter one, the app says so — shorten the shutter speed first.</li>
+  <li id="wait"><strong>Wait time</strong> is a guide to how long the camera needs after an exposure ends before the next shutter can be released — the time it takes to process and record the picture. <strong>It differs between camera models.</strong> Each model has its own default, and you can change it for each camera in the camera’s settings in <strong>My gear</strong>. The <strong>Suggested minimum interval</strong> in the <a href="#report">capture report</a> shows whether it was enough.</li>
+  <li id="review"><strong>If the camera shows each picture right after taking it (Sony “Auto Review”, Canon “Image review”), it cannot take the next one while the picture is shown.</strong> Each frame then takes the shutter speed plus the wait time plus the display time, and that affects the interval. Turn the display off or make it short. If you use it, allow for the display time and make the interval longer. Adding the display time to the camera’s <strong>Wait time</strong> builds it into the shortest and the default interval.</li>
+</ul>
+
+<h3>Direction and elevation</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Framing (image and compass)</div></figure>
+  <div>
+    <p>On the <a href="#simulation">Framing</a> page, slide the shoot simulation image up, down, left or right. Moving the image to the right turns the direction to the left, and moving it down raises the elevation. The compass and the camera picture show the current angles. Turn on <strong>Shoot in landscape</strong> if the camera is horizontal.</p>
+    <p>The direction and elevation are used for the <a href="#simulation">shoot simulation</a>. They do not affect how the exposure is set (the capture controls).</p>
+  </div>
+</div>
+
+<h3>Schedule</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Schedule page</div></figure>
+  <div>
+    <p>The left band shows the sun altitude and the twilight (civil, nautical, astronomical). The right band shows the capture controls in order, with the times and sun altitudes of each boundary, and moonrise and moonset.</p>
+    <p>Drag a boundary up or down to move it. Tap a capture control to edit it for this plan (<a href="#exposure">chapter 5</a>).</p>
+  </div>
+</div>
+
+<h3 id="wb">White balance</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: White balance page</div></figure>
+  <div>
+    <p>Set the color temperature and tint for each capture control. On the <strong>White balance</strong> page, check <strong>Set white balance</strong>. There is one check box for the whole plan. Left unchecked, the camera’s white balance is not touched.</p>
+    <p>The rectangle shows the six capture controls as marks. Choose a capture control in the list below it, then move your finger on the rectangle to move that mark. You can also pick a preset from the drop-down in the list.</p>
+  </div>
+</div>
+<ul>
+  <li><strong>Color temperature</strong> (horizontal): 2500–10000 K in steps of 100 K. Further left is bluer, further right is warmer. The highest value confirmed on a Sony camera is 9900 K.</li>
+  <li><strong>Tint</strong> (vertical): M+9 to G+9. Up is green, down is magenta.</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Preset</th><th>Color temperature</th><th>Tint</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Daylight</strong></td><td>5200 K</td><td>0</td></tr>
+    <tr><td><strong>Shade</strong></td><td>7000 K</td><td>0</td></tr>
+    <tr><td><strong>Cloudy</strong></td><td>6000 K</td><td>0</td></tr>
+    <tr><td><strong>Fluorescent</strong></td><td>4000 K</td><td>M+2</td></tr>
+    <tr><td><strong>Tungsten</strong></td><td>3200 K</td><td>0</td></tr>
+    <tr><td><strong>Flash</strong></td><td>5500 K</td><td>0</td></tr>
+    <tr><td><strong>Color temp.</strong></td><td>The value you set</td><td>The value you set</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>The presets are TwyLapse’s own values.</strong> They are not the digital camera’s settings of the same name.</p>
+
+<h4>Values in the templates</h4>
+<p>The standard templates come with these values. Starscape makes the starry sky look blue, Nightscape keeps the warmth of city lights, and sunrise and sunset keep their red. The sunstar templates use the same values.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Capture control</th><th>Starscape</th><th>Nightscape</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Night</strong></td><td>3900 K, M+1</td><td>4500 K, 0</td></tr>
+    <tr><td><strong>Into the night, Out of the night</strong></td><td>4500 K, 0</td><td>5000 K, 0</td></tr>
+    <tr><td><strong>Sunrise, Sunset</strong></td><td colspan="2">6000 K, 0 (Cloudy)</td></tr>
+    <tr><td><strong>Daytime</strong></td><td colspan="2">5200 K, 0 (Daylight)</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Phone-camera templates have the box checked; digital-camera templates have it unchecked.</strong> The values are already there, so checking the box is enough to shoot with them.</p>
+
+<h4>Changes during the shoot</h4>
+<ul>
+  <li>When the capture control changes, the white balance moves gradually from its current value to the next one, starting at the beginning of the next period.</li>
+  <li>Choose the length of the change from 1, 2, 3, 5, 10 or 20 minutes. The default is 5 minutes, and there is one setting for the whole plan. If it is longer than the period, it is fitted to the period.</li>
+  <li>There is no change in the first period of a shoot; it starts at that period’s value.</li>
+  <li>Stopping and resuming does not make the color jump.</li>
+</ul>
+
+<h4>Notes for each camera</h4>
+<ul>
+  <li><strong>Digital cameras</strong>: when you set the white balance, increase the camera’s <a href="#wait">Wait time</a> by about 0.5 seconds. During a change the app adjusts the camera for each frame, and that takes time. When the shoot ends, the camera’s white balance is put back (<a href="#restore">Camera settings after the shoot</a>).</li>
+  <li><strong>Phone camera</strong>: applied when the phone develops the frames. Phones that cannot output RAW keep the daylight color.</li>
+</ul>
+
+<h3 id="simulation">Framing</h3>
+<p>The <strong>Shoot simulation</strong> shows the sky the camera will see, calculated from the lens focal length, the sensor size, the direction, the elevation and the time: the stars and the Milky Way, and the planets, the moon and the sun when they are in the frame. Change the direction, elevation or time and the view follows, so you can check the composition before you go.</p>
+<p>In a plan that shoots with the phone camera, you can choose <strong>Shoot simulation</strong> or <strong>Camera view</strong>. The default is Shoot simulation. With <strong>Camera view</strong>, the phone camera’s live picture appears where the simulated image was. It has the same angle of view as the shoot, so you can check the actual framing on the spot.</p>
+<ul>
+  <li>The brightness is the phone’s automatic exposure, not the shoot’s exposure.</li>
+  <li>While Camera view is on, the time slider, the date and time, and the direction and elevation picture cannot be used (they turn gray).</li>
+  <li>The picture is shown only while the Framing page is open. It stops when you move to another page or screen, or put the app in the background.</li>
+  <li>During a shoot the camera is in use, so Camera view cannot be shown. If a shoot starts while Camera view is on, the shoot takes priority.</li>
+  <li>The first time you choose Camera view, the app asks for permission to use the camera.</li>
+</ul>
+<p>In a plan that shoots with a digital camera, only the shoot simulation is shown.</p>
+<p>The app does not change the shoot based on the direction or the position of the moon. Use the moonrise and moonset times in the schedule, and the positions of the sun and the moon in the shoot simulation, to decide the direction, the elevation, when to shoot and the exposure.</p>
+
+<h3>Output (phone camera)</h3>
+<p>Under <strong>Output</strong>: <strong>Make a video automatically</strong>, <strong>Write DNG</strong> and <strong>Write JPEG</strong>. DNG frames are large (often 20–30 MB each); turn DNG off if space is short.</p>
+<h4 id="trails">Star trails</h4>
+<p>This adds the trails of stars and car lights to the video. Check <strong>Star trails</strong> in <strong>Output</strong>. It is off by default. Trails appear only in the video; they do not affect the saved JPEG and DNG files or the exposure.</p>
+<ul>
+  <li><strong>Night only</strong>: trails appear only during Night. This is on by default. The trails fade out at the end of Night.</li>
+  <li><strong>Length</strong>: how long a trail lasts before it disappears, in shooting time. Choose 10, 12, 15, 20, 25, 35, 50, 60, 80, 100, 120, 150, 200, 250, 350, 500, 600, 800 or 1000 minutes, or <strong>infinite</strong>. The default is 20 minutes. The visible trail is about 20 to 60% of this length, and longer for brighter stars.</li>
+  <li><strong>Infinite</strong>: trails do not fade. Moonlight and car lights also stay to the end. Without <strong>Night only</strong>, the daytime sky stays in the image and the picture turns white.</li>
+</ul>
+<p>The calculation is explained in the <a href="technical.html#video">technical notes</a>.</p>
+
+<!-- ============================================================ -->
+<h2 id="exposure">5. Adjusting the exposure</h2>
+
+<p>Each capture control can be changed for one plan (tap it in the schedule) or as a template (<strong>Menu → Control templates</strong>). <strong>Undo changes</strong> puts back what was there when you opened the screen. At the very bottom of the screen, <strong>Update from template</strong> replaces it with one of the control templates, and <strong>Save as template</strong> saves the current content as a control template.</p>
+
+<p>How the exposure is decided is explained in the <a href="technical.html">technical notes</a>.</p>
+
+<h3>Night</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Night</div></figure>
+  <div>
+    <ul>
+      <li><strong>Fixed exposure</strong> — the ISO, aperture and shutter speed used all night. Set them for the sky and the place on the night (moon, light pollution).</li>
+      <li><strong>Fixed-exposure sun altitude</strong> — how far below the horizon the sun must be for Night to begin and end.</li>
+      <li><strong>Pre-night compensation (EV)</strong> — the brightness to aim for while going into the night.</li>
+      <li><strong>Post-night compensation (EV)</strong> — the same for coming out of it. Useful when sunrise is shot dark but you want the dawn before it brighter.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Sunset and Sunrise</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Sunset</div></figure>
+  <div>
+    <ul>
+      <li><strong>Exposure compensation (EV)</strong> — shooting darker keeps the color of the sun but loses the landscape. How far to go is your call.</li>
+      <li><strong>Sun altitude</strong> — where in the twilight this control ends (sunset) or begins (sunrise).</li>
+      <li><strong>Exposure smoothing (this plan)</strong> — the light changes fast here, so these two can have their own smoothing. <strong>Global</strong> means “use the global setting”.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Daytime</h3>
+<p>Daytime can start from the bright side or the dark side, so you choose its <strong>Reference</strong>: <strong>Bright limit</strong>, <strong>Midpoint</strong> or <strong>Dark limit</strong>.</p>
+
+<h3>Exposure limits and range</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Exposure limits and range</div></figure>
+  <div>
+    <p>Set the <strong>Bright limit</strong> and <strong>Dark limit</strong> of ISO, aperture and shutter speed. Drag the rows with the ⇅ handle to set the order: the top one moves first; when it reaches its limit the next one moves.</p>
+    <ul>
+      <li>ISO on top: noise drops as soon as it gets light.</li>
+      <li>Aperture on top: stop down early for a sunstar.</li>
+      <li>Aperture at the bottom: vignetting stays the same for longer.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Exposure smoothing</h3>
+<p><strong>Menu → Exposure smoothing</strong> sets the global values.</p>
+<ul>
+  <li><strong>Hysteresis</strong> — the exposure does not move while the light stays within this band around the target. Wider ignores small flickers but reacts later.</li>
+  <li><strong>Smoothness (min)</strong> — how long the exposure takes to reach its full rate of change. Longer eases each change and reduces flicker, but lags a little behind fast changes such as passing clouds.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="phone">6. Shooting with the phone camera</h2>
+<ol>
+  <li>Fix the phone to a tripod and frame the shot. Connect a power bank for a long shoot.</li>
+  <li>Open the plan and choose the phone as the camera.</li>
+  <li>Tap the start icon. The plan shows <strong>● Shooting</strong>; if the start time is still ahead it shows <strong>● Waiting to start</strong>.</li>
+  <li>You can close the app. A “Shooting” notification shows the progress and has <strong>Stop</strong>.</li>
+</ol>
+<p>The video goes into <strong>Movies/TwyLapse</strong>; DNG and JPEG frames go into <strong>Pictures/TwyLapse</strong>, in a folder for each shoot.</p>
+<div class="note">
+  <p>The phone camera can be used by one plan at a time. Some phones cannot move the focus; the app then sets what it can and tells you.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="camera">7. Shooting with a digital camera (Canon, Sony)</h2>
+<p>Needs the <strong>Shoot with a digital camera</strong> add-on. During the free early-access period, until April 30, 2027, you can add it for free (<a href="#addons">chapter 11</a>).</p>
+<p>TwyLapse works with these cameras, controlled from the phone over Wi-Fi:</p>
+<ul>
+  <li>Canon: cameras that support CCAPI</li>
+  <li>Sony: cameras that support PC Remote over Wi-Fi</li>
+</ul>
+<p>See <a href="#models">Supported cameras</a> for the models.</p>
+
+<h3 id="models">Supported cameras</h3>
+<p>Based on each maker’s documentation, these are the cameras expected to work with TwyLapse. We update the list as we test them. We test with cameras sold in Japan. Cameras sold in other regions are used at your own responsibility.</p>
+<ul>
+  <li><strong>✓</strong>: tested and working. The firmware column shows the version tested.</li>
+  <li><strong>？</strong>: should work according to the documentation, but not tested yet. Check it with your camera during the free early-access period.</li>
+  <li><strong>×</strong>: does not work. Where a firmware version is shown, that is the version tested.</li>
+</ul>
+<h4>Canon</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model</th><th>Firmware</th><th>Works</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>EOS R100</td><td>1.3.0</td><td>✓</td><td></td></tr>
+    <tr><td>EOS R50 V</td><td>1.2.0</td><td>✓</td><td></td></tr>
+    <tr><td>EOS R1</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R3</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R5</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R5 Mark II</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R6</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R6 Mark II</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R6 Mark III</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R6 V</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R7</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R8</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R50</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS RP</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS-1D X Mark III</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS 90D</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS Kiss X10i / EOS REBEL T8i / EOS 850D</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS Kiss X10 / EOS REBEL SL3 / EOS 250D / EOS 200D II</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS Kiss M2 / EOS M50 Mark II</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS M6 Mark II</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS M200</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>PowerShot V10</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>PowerShot G5 X Mark II</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>PowerShot G7 X Mark III</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>PowerShot SX70 HS</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>EOS R10</td><td>1.8.0</td><td>×</td><td>During a shoot, the camera can get stuck in a busy state. It does not recover until you turn it off and on again.</td></tr>
+  </tbody>
+</table>
+</div>
+<h4>Sony</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model</th><th>Firmware</th><th>Works</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>ZV-E10M2</td><td>1.02</td><td>✓</td><td></td></tr>
+    <tr><td>ILCE-1M2 (α1 II)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-1 (α1)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-9M3 (α9 III)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-9M2 (α9 II)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7RM6</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7RM5 (α7R V)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7RM4A / ILCE-7RM4 (α7R IV)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7M5</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7M4 (α7 IV)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7SM3 (α7S III)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7CM2 (α7C II)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7CR (α7CR)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7C (α7C)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-6700 (α6700)</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILX-LR1</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILME-FX3 / ILME-FX3A</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILME-FX2</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILME-FX30</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ZV-E1</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ZV-E10</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>DSC-RX1RM3</td><td>—</td><td>？</td><td></td></tr>
+    <tr><td>ILCE-7RM3A (α7R IIIA)</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>ILCE-7M3 (α7 III)</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>ILCE-7M2 (α7 II)</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>ILCE-6600 (α6600)</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>ILCE-6400 / ILCE-6400A (α6400)</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>ILCE-6100 / ILCE-6100A (α6100)</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>ZV-1M2</td><td>—</td><td>×</td><td>No remote control over Wi-Fi or LAN (USB only).</td></tr>
+    <tr><td>ZV-1F</td><td>—</td><td>×</td><td>No remote control over Wi-Fi or LAN (USB only).</td></tr>
+    <tr><td>ZV-1 / ZV-1A</td><td>—</td><td>×</td><td>No remote control over Wi-Fi or LAN (USB only).</td></tr>
+    <tr><td>DSC-RX0M2</td><td>—</td><td>×</td><td>No remote control over Wi-Fi or LAN (USB only).</td></tr>
+    <tr><td>DSC-RX100M7 / DSC-RX100M7A</td><td>—</td><td>×</td><td>No remote control over Wi-Fi or LAN (USB only).</td></tr>
+    <tr><td>DSC-RX100M5A</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>DSC-RX10M4</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+    <tr><td>DSC-HX99</td><td>—</td><td>×</td><td>Does not support the protocol TwyLapse uses.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A camera not in the list may work if it supports remote control over Wi-Fi (CCAPI on Canon, PC Remote on Sony). Video-only professional camcorders are not supported. If you find a camera that works, or does not, please tell us at <a href="mailto:support@laxei.app">support@laxei.app</a>.</p>
+
+<h3>Prepare the camera (all makers)</h3>
+<ul>
+  <li>Set the camera to <strong>M</strong> (manual) for stills. In movie mode, or on some models in any mode but M, the app waits and tells you.</li>
+  <li>Insert a card with plenty of space, with the write-protect switch off.</li>
+  <li>Use a full battery or a mains adapter.</li>
+  <li>Some camera settings stop TwyLapse from connecting. Check <a href="#unsupported">Camera settings TwyLapse does not support</a>.</li>
+</ul>
+
+<h3>Prepare a Canon camera</h3>
+<ul>
+  <li>Set Picture Style to something other than <strong>Auto</strong> — Auto can make the video flicker.</li>
+  <li>Set <strong>Image review</strong> to <strong>Off</strong>, or make it short. A long review display affects the interval (<a href="#review">Interval</a>).</li>
+  <li>Set up the camera’s Wi-Fi for CCAPI. The steps depend on the model: open your camera’s manual on <a href="https://cam.start.canon/en/">Canon’s manual site</a> and see “Camera Control API (CCAPI)”.</li>
+  <li>Use HTTP for CCAPI. HTTPS is not supported.</li>
+  <li id="canon-auth"><strong>If you use camera authentication (only if you need it)</strong>: TwyLapse works without a login set. Only if you have set up CCAPI authentication (a user ID and password) on the camera, open the camera in <strong>My gear</strong> in the app and enter the same ones under <strong>Camera login (only if the camera needs one)</strong>. For how to set it up on the camera, see your camera’s manual.</li>
+</ul>
+
+<h3>Prepare a Sony camera</h3>
+<p>Until this is done, the app cannot find the camera. This section says only what to set. Menu names and places differ between models, so see your camera’s manual for how to set it.</p>
+<ol>
+  <li><strong>Join an access point over Wi-Fi</strong>: turn the camera’s Wi-Fi on and join the access point you will use. When shooting from the phone, join the phone to the same access point. When shooting with an external device, join the camera to the device’s Wi-Fi (<a href="#edge-network">Network</a>).</li>
+  <li><strong>Turn on PC Remote</strong>: set the camera’s <strong>PC Remote</strong> to <strong>On</strong> and its connection method to <strong>Wi-Fi Access Point</strong>. Until then, the camera does not appear in the app.</li>
+  <li id="sony-auth"><strong>If you use access authentication (SSH) (only if you need it)</strong>: TwyLapse works without a login set. Do the following only if you use the camera’s access authentication. For how to set it up on the camera, see your camera’s manual.
+    <ul>
+      <li>In the app, open the camera in <strong>My gear</strong> and enter the user ID and password of the camera’s access authentication (SSH) under <strong>Camera login (only if the camera needs one)</strong>.</li>
+      <li>“<strong>Approve this camera</strong>” appears with the fingerprint read from the camera. Compare it with the one the camera shows: if they match, tap <strong>Connect</strong>; if you do not recognize it, tap <strong>Reject</strong>. If the question does not appear, tap <strong>Connect</strong> on the <strong>Fingerprint</strong> row in the camera’s settings.</li>
+      <li>You approve each camera once. Resetting the camera or updating its firmware changes the fingerprint, so you approve it again.</li>
+      <li>When you use an external device, you still approve on the phone; the result is passed to the external device.</li>
+    </ul>
+  </li>
+  <li><strong>Turn off IPsec (some older models)</strong>: some older models have an <strong>IPsec</strong> setting. TwyLapse does not support IPsec, so set it to <strong>Off</strong>. While it is on, the camera will not connect (<a href="#unsupported">Camera settings TwyLapse does not support</a>).</li>
+  <li><strong>Pairing (first time only)</strong>: open the camera’s PC Remote pairing screen, then start a shoot in the app. When the camera shows “<strong>TwyLapse</strong>”, allow it on the camera. Once allowed, you do not need to do this again.</li>
+  <li><strong>Other settings</strong>
+    <ul>
+      <li>Turn the setting that powers the camera off automatically (auto power off) <strong>Off</strong>, or make it long enough. The app cannot change it, so the camera may power off between frames and stop the shoot.</li>
+      <li>Set <strong>Auto Review</strong> to <strong>Off</strong>, or make it short. A long review display affects the interval (<a href="#review">Interval</a>).</li>
+      <li>Do not set the still image save destination to “PC only” — nothing would be saved on the card, and the app shows “The camera cannot record to its card”. During the shoot the app switches it to “PC + camera” so that it receives frames to measure the exposure, and puts it back at the end.</li>
+      <li>Focus before the shoot (at infinity for stars). During the shoot the app sets focus to MF, and puts it back at the end.</li>
+    </ul>
+  </li>
+</ol>
+<p>A Sony camera connects to only one device at a time. Disconnect any other phone or computer app first.</p>
+<p id="sony-ap"><strong>A Sony camera remembers the SSIDs and passwords of access points it has joined before.</strong> It joins the access point set as preferred first, but if it cannot reach that one, it looks for another access point it has joined before and joins that instead. So if the camera has been used with several external devices, and you have planned a shoot on external device A’s access point, the camera may join external device B’s access point while A is off (for example, when A’s battery runs out), and stay there even after you turn A back on. To be sure the shoot continues on the access point you chose, delete the access points you do not use from the camera.</p>
+<div class="warn">
+  <p><strong>Sony camera warranty.</strong> The first time you use a Sony camera, the app shows <strong>Before you use a Sony camera (please read)</strong>. Under Sony’s terms, a Sony camera that has been used or operated with this app even once is no longer covered by Sony’s manufacturer warranty, whatever the cause of a fault. Read it and agree before you use the camera. See the <a href="../terms.html">terms of use</a> for details.</p>
+</div>
+
+<h3>Connect</h3>
+<p>When the phone shoots, the phone and the camera must be on the same Wi-Fi network. Some ways to do that:</p>
+<ul>
+  <li>A travel router that both join (the most stable).</li>
+  <li>The phone’s hotspot.</li>
+  <li>When an external device by the camera shoots, join the camera to the device’s Wi-Fi (<strong>TLP-Edge-…</strong>). The phone does not join it (<a href="#edge-network">chapter 8</a>).</li>
+</ul>
+<p>Each of these is drawn in the <a href="#connections">diagrams in chapter 8</a>.</p>
+<h4 id="network">Network requirements</h4>
+<p>If the network does not meet these, the app cannot find the camera, or finds it but cannot connect.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td>IP address</td><td><strong>IPv4 only. IPv6 is not supported.</strong> The phone and the camera need IPv4 addresses (usually assigned automatically by the router, the phone’s hotspot or the external device).</td></tr>
+    <tr><td>Same network</td><td>Put the phone and the camera on the same network (the same subnet). If a guest network or a VLAN separates them, the app cannot find the camera.</td></tr>
+    <tr><td>2.4 GHz and 5 GHz</td><td>If your router has separate SSIDs for 2.4 GHz and 5 GHz, put the phone and the camera on the same one. <strong>An external device’s Wi-Fi is 2.4 GHz only</strong> (<a href="#edge-network">chapter 8</a>).</td></tr>
+    <tr><td>Privacy separator (AP isolation)</td><td>Turn it off; it blocks traffic between devices.</td></tr>
+    <tr><td>Multicast</td><td>The app finds cameras by multicast (SSDP). When the phone and the camera join a router or mesh Wi-Fi that blocks multicast, the app cannot find the camera. This does not matter on an external device’s Wi-Fi.</td></tr>
+    <tr><td>Encrypted connections</td><td><strong>Canon CCAPI with HTTPS set to use, and Sony IPsec, are not supported.</strong> Use HTTP, and turn IPsec off (<a href="#unsupported">Camera settings TwyLapse does not support</a>). Sony access authentication (SSH) can be used (<a href="#sony-auth">Prepare a Sony camera</a>).</td></tr>
+    <tr><td>Public Wi-Fi</td><td>Not recommended, including Wi-Fi with a sign-in page or shared with others: the connection is not encrypted, and traffic between devices is often blocked.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Then use <strong>Look for cameras</strong> (in <strong>My cameras</strong>). A camera found for the first time can be added to <strong>My cameras</strong> straight away. If you use camera authentication, enter the login under <strong>Camera login (only if the camera needs one)</strong> in the camera’s settings in <strong>My gear</strong> (<a href="#canon-auth">Canon</a>, <a href="#sony-auth">Sony</a>; a Sony camera also needs its fingerprint approved).</p>
+
+<div class="note">
+  <p><strong>If you will shoot where there is no internet, make sure before you leave that the camera connects and can shoot.</strong> On site you cannot look things up in the camera’s manual or fetch the software for an external device. If you use an external device, include it in the check.</p>
+</div>
+
+<h3 id="credentials">Keeping the camera login safe</h3>
+<p>If the user name and password of a camera’s login (Canon) or access authentication (Sony) leak, anyone who comes near that camera’s Wi-Fi can get into the camera, take pictures off it or change its settings. TwyLapse encrypts what the phone and the external device send each other, stores the login encrypted on the phone, and does not store it on the external device. Some things it cannot prevent, so please take care:</p>
+<ul>
+  <li><strong>Do not reuse a password you use elsewhere for the camera.</strong> If it leaks, only that camera is affected.</li>
+  <li><strong>Do not leave a shooting external device and its cameras unattended for long where no one is around.</strong> A running external device holds the camera login.</li>
+  <li><strong>Turn the external device off when the shoot is over.</strong> Once it is off, no login is left on it (<a href="#edge-power">When the external device loses power</a>).</li>
+  <li><strong>Before you give away or throw away an external device,</strong> remove it in <strong>Device settings</strong> so that its ownership is cleared.</li>
+  <li><strong>When you leave the shooting site, do not leave pictures or settings on the camera (SD card) that you would not want others to see.</strong></li>
+</ul>
+<p>Camera passwords saved on the phone are encrypted with a key that only that phone can use. <strong>If you reinstall the app or move its settings to another phone, the passwords can no longer be read.</strong> Enter them again under <strong>Camera login (only if the camera needs one)</strong> in the camera’s settings in <strong>My gear</strong>. All other settings carry over.</p>
+
+<h3 id="unsupported">Camera settings TwyLapse does not support</h3>
+<p>With any of these settings on, TwyLapse cannot connect to the camera. If the camera is not found, or is found but the shoot will not start, check these first.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Camera</th><th>Setting</th><th>Why</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Sony</td><td><strong>IPsec</strong> (some older models)</td><td>When it is on, the camera accepts only communication encrypted with IPsec. TwyLapse does not support IPsec.</td><td>Turn it off</td></tr>
+    <tr><td>Sony</td><td><strong>PC Remote</strong> off</td><td>The camera does not accept remote control.</td><td>Turn it on</td></tr>
+    <tr><td>Canon</td><td>HTTPS for CCAPI set to use</td><td>With HTTPS (encrypted connection), the camera accepts only HTTPS connections. TwyLapse supports HTTP only.</td><td>Use HTTP</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A Canon camera login (user name and password) is supported.</p>
+<div class="note">
+  <p>With these settings off, the connection between the phone and the camera is not encrypted. Use a network others cannot join — your own travel router, the phone’s hotspot, or an external device’s access point — and not public Wi-Fi.</p>
+</div>
+
+<h3>Shoot</h3>
+<p>Pick the camera in the plan and tap start. Before the first frame the app settles the exposure (<strong>Settling the exposure before the shoot</strong>). Leave the camera alone until the shoot ends; at the end the camera’s settings are put back (<a href="#restore">Camera settings after the shoot</a>).</p>
+<h4 id="restore">Camera settings after the shoot</h4>
+<p>The camera settings changed for the shoot are put back when it ends: the white balance, and the settings the shoot needs, such as the shooting mode. <strong>ISO, shutter speed and aperture are not put back,</strong> because they are the result of the shoot.</p>
+<ul>
+  <li>The settings from before the shoot are kept in a file. Even if the external device resets or loses power, they are put back when the resumed shoot ends.</li>
+  <li>If they could not be put back because the camera was off, they are put back the next time a shoot with that camera ends.</li>
+</ul>
+<div class="note" id="testshots">
+  <p><strong>Test shots before the shoot.</strong> To set the exposure of a digital camera (Canon or Sony), TwyLapse takes a frame and looks at it before deciding the next exposure. So while settling the exposure before the shoot, it takes <strong>about one to three test shots</strong> in addition to the frames of the shoot itself. The test shots are saved on the camera’s card too, but their exposure is off and they cannot be used in the time-lapse. Please bear with them, and leave them out when you make the video. Test shots are taken only to find the first exposure when the shoot starts. During the shoot, the app uses the frames it has taken to decide the next exposure, so it takes no test shots.</p>
+</div>
+
+<h3>Several cameras</h3>
+<p>Each plan controls one camera. There are two ways to shoot with several cameras:</p>
+<ul>
+  <li><strong>Run several plans</strong>: make a plan for each camera; each one sets its own exposure.</li>
+  <li><strong>Sync shooting</strong>: turn on <strong>Sync shooting</strong> in one plan and choose <strong>Extra cameras</strong>. The camera picked in the plan sets the exposure, and the extra cameras fire together with the same exposure.</li>
+</ul>
+<p>These are the limits on what can run at the same time:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>Phone</th><th>External device (each)</th></tr></thead>
+  <tbody>
+    <tr><td>Plans whose shoots overlap in time</td><td>Up to 4</td><td>Up to 4</td></tr>
+    <tr><td>Cameras in one <strong>Sync shooting</strong> plan</td><td>Up to 8, including the camera that sets the exposure</td><td>Up to 4: the camera that sets the exposure plus 3 extra cameras</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>A sync shoot runs on its own.</strong> No other shoot — another sync shoot or an ordinary plan — can start if its time overlaps a sync shoot. This is the same on the phone and on an external device.</p>
+<p><strong>Menu → Camera reservations</strong> shows which plan uses which camera when; overlapping plans are marked ✕ and cannot start.</p>
+
+<!-- ============================================================ -->
+<h2 id="edge">8. Using an external device</h2>
+<p>An external device (M5Stack CoreS3 or M5StickS3) stays by the camera and runs the shoot. Once the shoot has started, the device keeps shooting even if the connection between the phone and the device is lost. Needs the <strong>Control the camera from an external device</strong> add-on. The camera joins the device’s Wi-Fi, and the phone talks to the device over Bluetooth.</p>
+
+<h3 id="connections">How things connect</h3>
+<p>However you connect, one device controls the camera. Which device that is depends on the connection.</p>
+<figure class="diagram"><img src="images/conn-edge.en.svg" width="740" height="275" loading="lazy" alt="The phone and the external device are linked by Bluetooth, and the device and the camera by Wi-Fi"><figcaption><strong>Shooting with an external device.</strong> The phone and the device talk over Bluetooth, and the camera joins the device’s Wi-Fi. The device controls the camera, so it keeps shooting even if the connection to the phone is lost.</figcaption></figure>
+<figure class="diagram"><img src="images/conn-ap-only.en.svg" width="740" height="275" loading="lazy" alt="The phone and the camera both join the external device's Wi-Fi, and the phone controls the camera"><figcaption><strong>When the phone joins the device’s Wi-Fi (<a href="#ap-only">AP only</a>).</strong> The phone controls the camera. The device only provides the Wi-Fi and does not shoot.</figcaption></figure>
+<figure class="diagram"><img src="images/conn-router.en.svg" width="740" height="255" loading="lazy" alt="The phone and the camera both join a travel router, and the phone controls the camera"><figcaption><strong>Using a travel router.</strong> The phone and the camera both join the router, and the phone controls the camera. This is the most stable.</figcaption></figure>
+<figure class="diagram"><img src="images/conn-tether.en.svg" width="740" height="275" loading="lazy" alt="The camera joins the phone's hotspot, and the phone controls the camera"><figcaption><strong>Using the phone’s hotspot.</strong> The camera joins the phone’s hotspot, and the phone controls the camera.</figcaption></figure>
+
+<h3 id="edge-models">CoreS3 and StickS3 compared</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>M5Stack CoreS3</th><th>M5StickS3</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Storage</strong></td><td>The SD card, if one is inserted; otherwise the internal flash memory</td><td>The internal flash memory (it has no SD card slot)</td></tr>
+    <tr><td><strong>Capacity</strong></td><td>With an SD card, even large debug logs can be saved</td><td>Small, so large logs cannot be saved, but it is enough for normal shooting</td></tr>
+    <tr><td><strong>Clock (RTC)</strong></td><td>Built in</td><td>None. You can add M5Stack’s <strong>Unit RTC</strong> module on Port A</td></tr>
+    <tr><td><strong>After the battery runs out</strong></td><td>It keeps the time, so with power from a power bank or similar, the shooting schedule carries on</td><td>It loses the time. Even with power again the clock is wrong, so plans do not run correctly</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li>The <strong>CoreS3</strong> also has a camera and an accelerometer, but TwyLapse does not use them. It may be more than TwyLapse needs.</li>
+  <li>A <strong>StickS3</strong> can get the time again from a phone: bring the phone near it with TwyLapse open. If the phone will not be nearby and you want to be ready for the battery running out, connect a <strong>Unit RTC</strong>. It keeps the clock going through a battery failure.</li>
+  <li>With a camera that has a login set, either device needs the phone to resume after losing power (<a href="#edge-power">When the external device loses power</a>).</li>
+</ul>
+
+<h3 id="sdcard">SD card (CoreS3)</h3>
+<p>If you put a card in the CoreS3, use <strong>an SD or SDHC card of 32 GB or less</strong>. SDXC cards (64 GB and up) do not work. The card must be in the format recommended by the SD Association. TwyLapse cannot format cards. Most SD cards come formatted that way when you buy them. If you need to format one again, use the SD Association’s “SD Memory Card Formatter” on a computer.</p>
+
+<h3>Write the software (first time)</h3>
+<ol>
+  <li>Connect the device to the phone with a USB cable (the device end is USB-C; a charge-only cable will not work).</li>
+  <li><strong>Menu → Update firmware (USB)</strong>. <strong>Check</strong> reads the device without writing; <strong>Write</strong> installs the software.</li>
+  <li>If an M5StickS3 cannot enter download mode, hold the power button for about two seconds, and press it once more when the LED blinks.</li>
+</ol>
+
+<h3>Register the device</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Device settings</div></figure>
+  <div>
+    <ol>
+      <li><strong>Menu → Device settings → + New device</strong>.</li>
+      <li>The device shows a QR code. Tap <strong>Scan the device QR code</strong> and scan it.</li>
+      <li>Give it a name (letters and digits only) and press <strong>Send settings</strong>. The SSID and password of the device’s Wi-Fi are shown too; you need them to join the camera. Usually you do not need to change them.</li>
+    </ol>
+    <p>The phone becomes the device’s owner. A device registered to another phone has to be released there first.</p>
+  </div>
+</div>
+
+<h3 id="edge-network">Network</h3>
+<ul>
+  <li><strong>The device always makes its own Wi-Fi (an access point, <strong>TLP-Edge-…</strong>).</strong> It does not join a router or any other Wi-Fi.</li>
+  <li><strong>Join the camera to the device’s Wi-Fi.</strong> The SSID and password are shown on the phone when you register the device. You can change them in <strong>Device settings</strong> (blank = the device default). A change takes effect after the device is restarted, so join the camera again.</li>
+  <li><strong>The phone does not join the device’s Wi-Fi.</strong> The phone and the device talk over Bluetooth. Turn Bluetooth on on the phone and allow <strong>Nearby devices permission (Bluetooth)</strong>.</li>
+  <li>When you run more than one device at the same time, keep their <strong>AP channel</strong> at least 5 apart (1 / 6 / 11). Indoors, avoid the number your home router uses. Takes effect after the device is restarted.</li>
+</ul>
+<p><strong>External devices support 2.4 GHz only.</strong> The device’s Wi-Fi is 2.4 GHz too. If your camera’s Wi-Fi settings let you choose between the 2.4 GHz and 5 GHz bands, as on Sony cameras, choose <strong>2.4 GHz</strong>. On 5 GHz the camera cannot connect to the external device. See your camera’s manual for where the setting is.</p>
+
+<h3 id="ap-only">When the phone joins the device’s Wi-Fi (AP only)</h3>
+<p>The cameras are on the external device’s Wi-Fi. If the phone joins that Wi-Fi too and you use TwyLapse, the phone and the device would fight over the same cameras (a camera can be controlled by only one device at a time). To prevent this, when you use TwyLapse while the phone is on an external device’s Wi-Fi, the app shows “<strong>Connected to …’s Wi-Fi</strong>” and asks which one should shoot. Until you choose, the phone does not look for cameras and the device keeps shooting.</p>
+<ul>
+  <li><strong>Leave this Wi-Fi</strong>: opens the phone’s Wi-Fi settings. Switch to another Wi-Fi. The device keeps shooting.</li>
+  <li><strong>Use it here</strong>: the device stops shooting and works only as an access point (<strong>AP only</strong>). Running shoots stop, and their capture report says “<strong>Ended: a phone joined the AP</strong>”. The phone can then control the cameras on the device’s Wi-Fi. The device’s screen shows only “AccessPoint” and the SSID.</li>
+</ul>
+<p>About 90 seconds after the phone leaves the device’s Wi-Fi or the app is closed, the device returns to normal. Plans whose shooting window is still open start shooting again (with a separate capture report). If the phone keeps rejoining the device’s Wi-Fi, remove that network in the phone’s Wi-Fi settings (the app cannot remove it).</p>
+
+<h3>Shoot</h3>
+<p>In the plan, set <strong>Controller</strong> to the device and start. The plan is sent to the device, which shoots on its own; the phone shows progress while it is within Bluetooth range and can stop it. While a plan is on the device it cannot be edited — use <strong>Remove from the device</strong> first.</p>
+
+<h3 id="edge-power">When the external device loses power</h3>
+<p>The external device does not store the camera login; it holds it only while it has power. So when it is shooting with a <strong>camera that has a login set</strong> (a user name and password entered in My gear):</p>
+<ul>
+  <li><strong>After the battery runs out or the power is unplugged, reconnecting the power is not enough to resume shooting.</strong> The plan shows ✖ and the message “<strong>The external device lost power, so it no longer has the camera credentials…</strong>”.</li>
+  <li><strong>Open TwyLapse on the registered phone and bring it near the external device.</strong> The phone sends the login again by itself and the device resumes shooting. Nothing else is needed.</li>
+  <li>If the device only restarted by itself (without losing power), it resumes shooting straight away.</li>
+</ul>
+<p>Cameras without a login resume as soon as the power is back. For a whole night, make sure the external device’s power does not run out.</p>
+
+<h3 id="edge-backlight">When the screen stays dark (CoreS3)</h3>
+<p>If a voltage beyond the specification reaches the CoreS3’s power input, the power IC inside can get into an abnormal state, and the screen’s backlight may no longer turn on. If pressing the power button or unplugging and replugging the USB power does not bring it back, the following may restore it:</p>
+<ol>
+  <li>Unplug the USB cable.</li>
+  <li>Remove the back cover.</li>
+  <li>Disconnect the internal battery’s connector from the board and wait a moment.</li>
+  <li>Reconnect the battery, put the back cover on and turn the device on.</li>
+</ol>
+<p>Removing the battery counts as the external device losing power (<a href="#edge-power">When the external device loses power</a>). Power the external device from a standard 5 V USB supply.</p>
+
+<!-- ============================================================ -->
+<h2 id="after">9. After the shoot</h2>
+
+<h3 id="report">Capture reports</h3>
+<div class="step">
+  <figure class="shot"><div class="ph">Screenshot: Capture report</div></figure>
+  <div>
+    <p><strong>Menu → Capture reports</strong>. A report is made each time a shoot ends (unless no frame was taken). The list is at the top, and the report you pick is shown below it. Reports of shoots run on an external device are fetched automatically when the phone connects to the device.</p>
+    <p><strong>Findings</strong> suggest what to change next time, for example “There is still room in the interval. A shorter one would make the time-lapse smoother.”</p>
+  </div>
+</div>
+
+<h4>The list</h4>
+<p>Newest first. Each row shows when the shoot ended, the plan name, the camera and the number of frames. A shoot that ended early is marked “⚠ ended early”, a shoot run on an external device shows the device name, and the number of findings is shown when there are any.</p>
+<p>The <strong>⋮</strong> on a row offers <strong>Delete</strong>, <strong>Delete older reports</strong> and <strong>Delete all reports</strong>. Deleted reports cannot be brought back.</p>
+
+<h4>Plan and camera</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>(Heading)</strong></td><td>The plan name</td></tr>
+    <tr><td><strong>Camera</strong></td><td>The maker and model</td></tr>
+    <tr><td><strong>Lens</strong></td><td>The lens chosen in the plan</td></tr>
+    <tr><td><strong>Shot with</strong></td><td>The external device that ran the shoot. Shown only for shoots run on an external device.</td></tr>
+    <tr><td><strong>Window</strong></td><td>The plan’s start and end (the planned times)</td></tr>
+    <tr><td><strong>Written at</strong></td><td>When the report was made (when the shoot ended)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Shooting</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>How it ended</strong></td><td><strong>Finished</strong>: shot to the end of the plan.<br><strong>Stop</strong>: stopped before the end.<br><strong>Ended early</strong>: the app or the device stopped and the shoot never reached the end. The cause found at the next launch (crash, restart, flat battery, stopped from outside) is shown too. A report of a shoot that ended early has no other values.<br><strong>Camera error</strong> / <strong>Lost the camera</strong>: the camera stopped responding.<br><strong>Power was lost</strong>: the external device’s battery ran out.</td></tr>
+    <tr><td><strong>Frames</strong></td><td>How many times the shutter was tried, including the shutter failures below</td></tr>
+    <tr><td><strong>Shutter failures</strong></td><td>Frames where the shutter could not be released, and their share</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Sync shooting</h4>
+<p>Shown only for a sync shoot. For each extra camera it shows the frames taken (<strong>shot</strong>) and missed (<strong>failed</strong>), and the frames not attempted because the camera was not connected. Shown in red if any frame was missed.</p>
+
+<h4>Exposure</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Frames metered</strong></td><td>Frames where the brightness was measured. A fixed night exposure is never metered, so it is not counted.</td></tr>
+    <tr><td><strong>Could not be metered</strong></td><td>Metered frames where no reading was obtained, and their share. The exposure is held on those frames.</td></tr>
+    <tr><td><strong>Exposure could not be set</strong></td><td>Frames where the exposure could not be set on the camera even after retrying, and their share. If it is not 0%, the camera’s exposure differs from what the app intended.</td></tr>
+    <tr><td><strong>Metered from the thumbnail</strong></td><td>Frames metered from the thumbnail of the image just taken. Hidden when 0.</td></tr>
+    <tr><td><strong>Metering retries</strong></td><td>Frames where the image had to be fetched again to meter</td></tr>
+    <tr><td><strong>Exposure retries</strong></td><td>Frames where setting the exposure was retried</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Interval</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Set / measured</strong></td><td>The interval set in the plan, and the average interval actually achieved (seconds)</td></tr>
+    <tr><td><strong>On time</strong></td><td>Frames taken on the interval after the previous one (within 100 ms), and their share. The first frame is not counted.</td></tr>
+    <tr><td><strong>Late avg / max</strong></td><td>Average and largest delay behind the interval (ms). The average includes frames that were on time.</td></tr>
+    <tr><td><strong>Frames that arrived late</strong></td><td>Frames more than 100 ms late, and the total delay (seconds). Delays are not carried over to the next frame, so they do not build up.</td></tr>
+    <tr><td><strong>Preparation avg / max</strong></td><td>Average and longest time spent preparing each frame — waiting for the camera, metering, working out and setting the exposure (ms)</td></tr>
+    <tr><td><strong>Preparation did not finish in time</strong></td><td>Frames whose preparation did not fit in the time available before the next shutter</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Camera busy time and interval margin</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>From the end of the exposure to when the image can be read</strong></td><td>How long the camera takes to finish writing after the exposure, before the image can be read (average and maximum, seconds). “Not measured” if no frame was metered.</td></tr>
+    <tr><td><strong>Time to meter</strong></td><td>Time taken to meter (average and maximum, seconds)</td></tr>
+    <tr><td><strong>Time to set the exposure</strong></td><td>Time taken to set the exposure (average and maximum, seconds)</td></tr>
+    <tr><td><strong>Longest shutter speed in this shoot</strong></td><td>The longest shutter speed used in this shoot (seconds)</td></tr>
+    <tr><td><strong>Suggested minimum interval</strong></td><td>The shortest interval this shoot suggests (seconds): the longest shutter speed plus the longest preparation plus one second of margin. The difference from the interval you set is shown too. Use it when choosing the interval of your next plan.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Settling the exposure before the shoot</h4>
+<p>The result of setting the first frame’s exposure, which starts shortly before the plan begins.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Result</strong></td><td><strong>Settled</strong>: reached the target brightness (±1/3 stop) or an exposure limit.<br><strong>Started before it settled</strong>: the start time came first, so the shoot began with the best value so far.<br><strong>Started without metering</strong>: no reading was ever obtained, so the shoot began at the reference values.<br><strong>Not needed</strong>: the plan starts with a fixed exposure (such as Night), so there was nothing to settle.</td></tr>
+    <tr><td><strong>Times measured</strong></td><td>How many readings were taken while settling</td></tr>
+    <tr><td><strong>Frames taken to settle</strong></td><td>Test shots taken to settle the exposure. They are not counted in Frames but stay on the camera’s card (<a href="#testshots">Test shots before the shoot</a>). Hidden when 0.</td></tr>
+    <tr><td><strong>Retries</strong></td><td>How many times setting the exposure and metering were retried. Values from a failed attempt are not used.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Camera behavior and image quality</h4>
+<p>Shown for shoots with the phone camera.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Focus control</strong></td><td><strong>Can be set</strong>: focus is set to infinity on every frame.<br><strong>AF only</strong> / <strong>Fixed</strong>: this camera cannot be told where to focus.<br><strong>Unknown</strong>: too dark to check.</td></tr>
+    <tr><td><strong>Focus position</strong></td><td>The focus position the phone reports (infinity, or dioptres and distance)</td></tr>
+    <tr><td><strong>Longest single exposure</strong></td><td>The longest exposure this camera can make in one frame (seconds). Longer shutter speeds are made by stacking several frames.</td></tr>
+    <tr><td><strong>Signal-to-noise (worst spot)</strong></td><td>Image quality is measured every few frames; this is the worst signal-to-noise ratio found. Higher is better. The brightness, ISO, shutter speed and number of stacked frames at that point are shown too.</td></tr>
+    <tr><td><strong>Temporal noise</strong></td><td>Grain that changes from frame to frame. Lower is better.</td></tr>
+    <tr><td><strong>Fixed-pattern noise</strong></td><td>Unevenness that stays in the same place in every frame. Lower is better.</td></tr>
+    <tr><td><strong>Image-quality measurement</strong></td><td>Shows “Not measured” when there were too few frames to measure.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Findings</h4>
+<p>Suggestions for the next shoot. For each finding and what to do, see “Capture report” in <a href="#trouble">chapter 10</a>.</p>
+
+<h3>Activity history and logs</h3>
+<p><strong>Activity history</strong> lists starts, stops and how each shoot ended. If you contact support about a problem, the <strong>Debug log</strong> helps us — <strong>Fetch logs</strong> saves it to the Download folder.</p>
+
+<!-- ============================================================ -->
+<h2 id="trouble">10. Messages and troubleshooting</h2>
+<p>What the app tells you, and what to do. Messages ending in “…” are shortened.</p>
+
+<h3>When a shoot starts</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Camera not found / … cannot be found. Please bring it online.</td><td>Check that the camera is on and on the same Wi-Fi as the phone (or device). <strong>Keep going</strong> searches again; <strong>Stop</strong> stops the plan.</td></tr>
+    <tr><td>The camera was found, but its remote function cannot be used…</td><td>Check that <strong>PC Remote</strong> is <strong>On</strong> on the Sony camera. If another phone’s or computer’s app is connected to the camera, disconnect it.</td></tr>
+    <tr><td>The camera was found, but it refused the connection…</td><td>Put the Sony camera on its PC Remote pairing screen. When the camera shows “<strong>TwyLapse</strong>”, allow it on the camera.</td></tr>
+    <tr><td>An error has occurred on the camera…</td><td>Check the camera’s screen for a message and clear it.</td></tr>
+    <tr><td>The camera is refusing the connection…</td><td>Delete the Wi-Fi settings on the camera and set them up again. A missing camera login is often the cause.</td></tr>
+    <tr><td>(no message) The camera is found but the shoot will not start</td><td>Check for a camera setting TwyLapse does not support (<a href="#unsupported">chapter 7, Camera settings TwyLapse does not support</a>).</td></tr>
+    <tr><td>No camera login has been set / The camera login is wrong</td><td>Enter the user ID and password in the camera’s settings under <strong>My gear</strong>.</td></tr>
+    <tr><td>This camera has access authentication turned on, so a user name and password are needed…</td><td>Open the camera in <strong>My gear</strong> and enter the user ID and password of the camera’s access authentication (<a href="#sony-auth">Prepare a Sony camera</a>). If you do not use access authentication, turn it off on the camera.</td></tr>
+    <tr><td>The camera rejected the access authentication user name or password…</td><td>Check the camera’s user ID and password and enter them again. If attempts keep failing, the camera stops accepting them for a while, so wait before trying again.</td></tr>
+    <tr><td>The fingerprint of this camera has not been approved yet…</td><td>Open the camera in <strong>My gear</strong>, tap <strong>Connect</strong> on the <strong>Fingerprint</strong> row, and approve it after comparing it with the value on the camera.</td></tr>
+    <tr><td>You rejected this camera’s fingerprint, so it is not being connected…</td><td>If the camera is yours, open it in <strong>My gear</strong> and approve it again.</td></tr>
+    <tr><td>The fingerprint from the camera has changed…</td><td>This is normal right after resetting the camera or updating its firmware: compare it with the value on the camera and approve it again. If neither happened, another device may be answering at the camera’s address, so do not approve it (the app has stopped without sending anything).</td></tr>
+    <tr><td>The camera is in movie mode…</td><td>Set the camera to stills, mode M. Shooting starts once you do.</td></tr>
+    <tr><td>Set the camera to M (manual)…</td><td>This model’s mode cannot be changed by the app. Turn the dial to M.</td></tr>
+    <tr><td>The camera is not ready to shoot…</td><td>Check the camera’s own screen for a message, sort it out, then tap <strong>Keep going</strong>.</td></tr>
+    <tr><td>Picture Style is Auto. The video may flicker.</td><td>Choose another Picture Style. The shoot keeps running either way.</td></tr>
+    <tr><td>This camera is already in use by another shoot / … is in use by another plan, so this one cannot start.</td><td>Stop the other shoot, or change this plan’s times or camera.</td></tr>
+    <tr><td>At most four shoots may overlap in time…</td><td>Up to 4 plans can run at the same time on the phone, and up to 4 on each external device (<a href="#camera">chapter 7, Several cameras</a>). Move one plan’s times, or stop another shoot.</td></tr>
+    <tr><td>A synchronized shoot must run on its own…</td><td>A sync shoot cannot start while another shoot overlaps it in time. Stop the overlapping shoot or move its time.</td></tr>
+    <tr><td>Too many cameras for a synchronized shoot…</td><td>Use fewer <strong>Extra cameras</strong>. Including the camera that sets the exposure, the phone can handle 8 and an external device 4.</td></tr>
+    <tr><td>An interval of … s is below the minimum…</td><td>The interval cannot be shorter than the longest shutter speed plus the camera’s wait time (<a href="#wait">Wait time</a>). Shorten the longest shutter speed first, or choose a longer interval.</td></tr>
+    <tr><td>This differs from the phone time zone…</td><td>Check the time zone of the shooting place. The shoot is not blocked.</td></tr>
+    <tr><td>This app is not allowed to use the phone camera…</td><td>Allow the Camera permission in the phone’s settings (<a href="#permissions">chapter 2</a>).</td></tr>
+    <tr><td>You need digital camera support</td><td>Tap <strong>Go to Add-ons</strong> and add &ldquo;Shoot with a digital camera&rdquo;. It is free during the free early-access period (<a href="#addons">chapter 11</a>). Your plans and cameras are kept.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>During a shoot: the camera</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>There is no card in the camera / The camera card is write-protected</td><td>Insert a card, or release the write-protect switch.</td></tr>
+    <tr><td>The camera card is nearly full… / The camera cannot write to its card…</td><td>Free up space on the card or swap it, and check the write-protect switch.</td></tr>
+    <tr><td>The camera battery is nearly empty</td><td>Change the battery, or use a mains adapter.</td></tr>
+    <tr><td>The camera is getting hot / The camera is too hot to shoot…</td><td>Let it cool. In summer, shade the camera.</td></tr>
+    <tr><td>The camera connection dropped during the shoot…</td><td>Check the camera’s power and Wi-Fi. The app keeps trying to reconnect until you stop, and says “The camera is taking pictures again” when it does. A Sony camera may have joined a different access point (<a href="#sony-ap">Prepare a Sony camera</a>).</td></tr>
+    <tr><td>The camera never finishes a shot…</td><td>The shutter fires but nothing is saved. Check the card and the camera’s screen.</td></tr>
+    <tr><td>Could not settle the exposure before the shoot… / Could not set the exposure for the first shot…</td><td>The shoot continues, but the first frames may be badly exposed. Check that the camera is in M.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>The phone</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Not enough free space to start…</td><td>Free up space on the phone; turning off DNG saves the most.</td></tr>
+    <tr><td>Running low on space, so DNG files are no longer saved… / …still images are no longer saved…</td><td>The shoot continues. Free up space if you can.</td></tr>
+    <tr><td>The shoot ended because the phone ran out of free space…</td><td>The video up to that point is saved. Free up space before the next shoot.</td></tr>
+    <tr><td>Something outside the app stopped it</td><td>The phone’s power saving stopped the app. See <a href="#permissions">chapter 2</a>.</td></tr>
+    <tr><td>The phone appears to have restarted / The battery appears to have run out</td><td>Shown in the capture report. For a whole night, connect a power bank to the phone.</td></tr>
+    <tr><td>The shoot ended because the phone reached its limit on how long an app may keep running</td><td>Keep the app open (screen on) during the shoot; the limit does not apply then.</td></tr>
+    <tr><td>Could not find your location…</td><td>Turn on location in the phone’s settings and try outdoors, or enter the place by hand.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>External device</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>External device not found / The external device “…” cannot be found, so the shoot cannot start…</td><td>Check that the device is turned on, that Bluetooth is on on the phone, and that the phone is near the device (within Bluetooth range).</td></tr>
+    <tr><td>The external device is in access-point-only mode…</td><td>This phone is on the device’s Wi-Fi. Switch the phone to another Wi-Fi; the device returns to normal in about 90 seconds (<a href="#ap-only">AP only</a>).</td></tr>
+    <tr><td>The external device lost power, so it no longer has the camera credentials…</td><td>Open TwyLapse on the registered phone and bring it near the device. The login is sent again and shooting resumes (<a href="#edge-power">When the external device loses power</a>).</td></tr>
+    <tr><td>The external device cannot save. Check that an SD card is in it.</td><td>Insert an SD card in the device. If one is in, check how the card is formatted (<a href="#sdcard">SD card</a>).</td></tr>
+    <tr><td>This external device belongs to another phone…</td><td>Scan the QR code on the device’s screen and register it again, or remove it from the other phone first.</td></tr>
+    <tr><td>The clock on “…” is off…</td><td>Stop the plan; the next sync corrects the clock.</td></tr>
+    <tr><td>Could not stop… The external device may still be shooting…</td><td>Check the device’s power and that the phone is within Bluetooth range, then try again.</td></tr>
+    <tr><td>“…” is shooting…</td><td>Wait until the shoot ends, or stop it, before changing the device’s settings.</td></tr>
+    <tr><td>Bluetooth is off</td><td>Turn Bluetooth on.</td></tr>
+    <tr><td>The device could not decrypt it (wrong PoP, or the code has expired)…</td><td>Show the QR code on the device again and scan it.</td></tr>
+    <tr><td>No device is connected over USB.</td><td>Use a USB-C data cable (not a charge-only cable), or an OTG adapter.</td></tr>
+    <tr><td>Could not enter download mode…</td><td>Hold the device’s power button for about two seconds; when the LED blinks, press it once more.</td></tr>
+    <tr><td>Could not fetch the catalog…</td><td>The phone needs the internet to fetch the software. Leave the device’s Wi-Fi and try again.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Capture report</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Many frames missed the interval…</td><td>The interval may be too short for the shutter speed. Choose a longer interval.</td></tr>
+    <tr><td>The interval has no margin…</td><td>Make the interval at least a second longer than the report’s <strong>Suggested minimum interval</strong>. If it keeps falling short, lengthen the camera’s <strong>Wait time</strong> in <strong>My gear</strong>; new plans then start from a longer default interval (<a href="#wait">Wait time</a>).</td></tr>
+    <tr><td>There is still room in the interval…</td><td>A shorter interval gives a smoother time-lapse. Use the <strong>Suggested minimum interval</strong> as a guide.</td></tr>
+    <tr><td>The shoot started before the exposure had settled… / Metering never succeeded before the shoot…</td><td>The exposure could not be settled properly before the shoot, so the first frames may be off. This happens when the connection to the camera is unstable, when the camera cannot shoot (the card is full or missing, the mode is not M, and so on), or when the light changed a lot while the exposure was being settled (car headlights or a flashlight, for example). Bring the camera and the phone or external device closer together, check the card and the camera’s settings, and keep lights off the scene just before the shoot starts.</td></tr>
+    <tr><td>Many frames could not be metered…</td><td>The exposure was held and stopped following the light. Check the camera and lens (cap, focus, dew).</td></tr>
+    <tr><td>The exposure could not be set on some frames…</td><td>The camera’s exposure may differ from what the app intended. Check that the camera is in M, and that nobody touched the camera during the shoot.</td></tr>
+    <tr><td>The time until the image is saved was not measured on any frame…</td><td>The app could not once measure how long the camera takes, after a shot, to finish saving the image and accept the next command. Some cameras can measure this only on metered frames, so a shoot without metering, such as night only, always shows it. You can ignore it.</td></tr>
+    <tr><td>Some frames are missing on an extra camera of the synchronized shoot…</td><td>Check the <strong>Sync shooting</strong> rows of the report to see which camera missed frames, and check that camera’s power and Wi-Fi.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="addons">11. Add-ons (free early-access period)</h2>
+<p><strong>Until April 30, 2027, every feature is free (the free early-access period).</strong> Shooting with a digital camera, and controlling a digital camera from an external device, are added as &ldquo;add-ons&rdquo;. During the free early-access period you can add them for free, without buying anything.</p>
+<p>Open <strong>Menu → Add-ons</strong> and add them in this order:</p>
+<ol>
+  <li>Under <strong>Shoot with a digital camera</strong>, tap <strong>Add for free</strong>. A note explains that the add-on will become paid later; read it and tap <strong>I understand, add it</strong>.</li>
+  <li>To use an external device, add <strong>Control the camera from an external device</strong> the same way. It becomes available once &ldquo;Shoot with a digital camera&rdquo; has been added.</li>
+</ol>
+<p>An add-on you have added shows &ldquo;Added (free early-access period)&rdquo;. During the free early-access period the ads at the bottom of the screen are shown even after you add the add-ons.</p>
+
+<h3 id="paid">Paid from May 1, 2027</h3>
+<p>From versions released on or after May 1, 2027, &ldquo;Shoot with a digital camera&rdquo; and &ldquo;Control the camera from an external device&rdquo; become <strong>paid add-ons (in-app purchases)</strong>. Once you update to such a version, add-ons you added for free during the free early-access period can no longer be used unless you buy them. The plans you made and the cameras you added stay. Buying &ldquo;Shoot with a digital camera&rdquo; also removes the ads.</p>
+<p><strong>Trial:</strong> once the add-ons are paid, &ldquo;Shoot with a digital camera&rdquo; can still be tried for 10 shoots before you buy it. A shoot counts once at least one frame is taken. &ldquo;Control the camera from an external device&rdquo; has no trial.</p>
+<p><strong>Prices:</strong> once the add-ons are paid, the Add-ons screen shows each price in your local currency, as set on Google Play. The Google Play purchase screen shows the final amount, including tax where it applies, before you pay.</p>
+<p><strong>Refunds:</strong> within 48 hours of purchase you can request a refund yourself through Google Play. We cannot refund after that. On a new phone, sign in with the same Google account and your purchase comes back.</p>
+<p>Detailed instructions for buying will be added to this manual when the paid version is released.</p>
+
+<!-- ============================================================ -->
+<h2 id="other">12. Other settings</h2>
+<ul>
+  <li><strong>Language</strong> — English, 日本語, or <strong>Match the phone</strong>.</li>
+  <li><strong>Theme</strong> — Light, Dark or Match the phone.</li>
+  <li><strong>Control colors</strong> — the colors of each capture control in the schedule.</li>
+  <li><strong>Locations</strong>, <strong>My cameras</strong>, <strong>My lenses</strong> — saved places and gear. A camera not in the list can be added with <strong>+ Add a camera that is not listed</strong>.</li>
+  <li><strong>Reset to factory settings</strong> — erases plans, gear, locations, logs and settings on this phone. Add-ons stay, whether bought or added for free during the free early-access period. Settings on external devices are not touched. This cannot be undone.</li>
+</ul>
+
+<h2 id="support">Support</h2>
+<p><a href="mailto:support@laxei.app">support@laxei.app</a> — tell us the phone model, the camera model and what happened. A debug log helps.</p>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.html">TwyLapse</a>
+    <a href="../privacy.html">Privacy policy</a>
+    <a href="../terms.html">Terms of use</a>
+    <a href="../legal.html">Legal notice</a>
+    <a href="../support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>
