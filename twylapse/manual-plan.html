@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a shoot plan - TwyLapse manual</title>
+<meta name="description" content="TwyLapse manual: Times, location, camera, interval, white balance, framing and output">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-plan.html">
+<link rel="alternate" hreflang="ja" href="manual-plan.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.html">TwyLapse</a>
+      <a href="manual.html">Manual</a>
+      <a href="technical.html">Technical notes</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+    <a class="lang" href="manual-plan.jp.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.html">Contents</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.html">1. Before you start</a></summary><ul><li><a href="manual-start.html#start-what-you-need">What you need</a></li><li><a href="manual-start.html#start-which-way-shoot">Which way to shoot?</a></li><li><a href="manual-start.html#menu">The menu</a></li></ul></details></li>
+    <li><details><summary><a href="manual-quick.html">2. Quick start</a></summary><ul><li><a href="manual-quick.html#quick-scene">The scene in this chapter</a></li><li><a href="manual-quick.html#quick-phone">Shooting with the phone camera</a></li><li><a href="manual-quick.html#quick-camera">Shooting with a digital camera from the phone</a></li><li><a href="manual-quick.html#quick-edge">Shooting with a digital camera from an external device</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.html">3. First launch and permissions</a></li>
+    <li><details><summary><a href="manual-concepts.html">4. How TwyLapse plans a night</a></summary><ul><li><a href="manual-concepts.html#concepts-shoot-plan">Shoot plan</a></li><li><a href="manual-concepts.html#concepts-capture-control">Capture control</a></li><li><a href="manual-concepts.html#concepts-templates">Templates</a></li></ul></details></li>
+    <li><details open><summary><a href="manual-plan.html" aria-current="page">5. Making a shoot plan</a></summary><ul><li><a href="#plan-start-end">Start and End</a></li><li><a href="#plan-location">Location</a></li><li><a href="#plan-camera-lens">Camera and lens</a></li><li><a href="#plan-controller">Controller</a></li><li><a href="#plan-interval">Interval</a></li><li><a href="#plan-shoot-in-landscape">Shoot in landscape</a></li><li><a href="#plan-schedule-overview-capture-controls">Schedule overview and capture controls</a></li><li><a href="#plan-direction-elevation">Direction and elevation</a></li><li><a href="#schedule">Schedule (evening and morning twilight)</a></li><li><a href="#wb">White balance</a></li><li><a href="#simulation">Framing</a></li><li><a href="#plan-output">Output (phone camera)</a></li></ul></details></li>
+    <li><details><summary><a href="manual-exposure.html">6. Adjusting the exposure</a></summary><ul><li><a href="manual-exposure.html#exposure-night">Night</a></li><li><a href="manual-exposure.html#exposure-sunset-sunrise">Sunset and Sunrise</a></li><li><a href="manual-exposure.html#exposure-daytime">Daytime</a></li><li><a href="manual-exposure.html#exposure-limits-range">Exposure limits and range</a></li><li><a href="manual-exposure.html#exposure-smoothing">Exposure smoothing</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.html">7. Shooting with the phone camera</a></li>
+    <li><details><summary><a href="manual-camera.html">8. Shooting with a digital camera (Canon, Sony)</a></summary><ul><li><a href="manual-camera.html#models">Supported cameras</a></li><li><a href="manual-camera.html#camera-prep">Prepare the camera (all makers)</a></li><li><a href="manual-camera.html#camera-prepare-canon-camera">Prepare a Canon camera</a></li><li><a href="manual-camera.html#camera-prepare-sony-camera">Prepare a Sony camera</a></li><li><a href="manual-camera.html#camera-connect">Connect</a></li><li><a href="manual-camera.html#credentials">Keeping the camera login safe</a></li><li><a href="manual-camera.html#unsupported">Camera settings TwyLapse does not support</a></li><li><a href="manual-camera.html#camera-shoot">Shoot</a></li><li><a href="manual-camera.html#camera-several-cameras">Several cameras</a></li></ul></details></li>
+    <li><details><summary><a href="manual-edge.html">9. Using an external device</a></summary><ul><li><a href="manual-edge.html#connections">How things connect</a></li><li><a href="manual-edge.html#edge-models">CoreS3 and StickS3 compared</a></li><li><a href="manual-edge.html#sdcard">SD card (CoreS3)</a></li><li><a href="manual-edge.html#edge-write-software">Write the software (first time)</a></li><li><a href="manual-edge.html#edge-register-device">Register the device</a></li><li><a href="manual-edge.html#edge-network">Network</a></li><li><a href="manual-edge.html#ap-only">When the phone joins the device’s Wi-Fi (AP only)</a></li><li><a href="manual-edge.html#edge-shoot">Shoot</a></li><li><a href="manual-edge.html#edge-power">When the external device loses power</a></li><li><a href="manual-edge.html#edge-backlight">When the screen stays dark (CoreS3)</a></li></ul></details></li>
+    <li><details><summary><a href="manual-after.html">10. After the shoot</a></summary><ul><li><a href="manual-after.html#report">Capture reports</a></li><li><a href="manual-after.html#after-activity-history-logs">Activity history and logs</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.html">11. Messages and troubleshooting</a></summary><ul><li><a href="manual-trouble.html#trouble-when-shoot-starts">When a shoot starts</a></li><li><a href="manual-trouble.html#trouble-during-shoot-camera">During a shoot: the camera</a></li><li><a href="manual-trouble.html#trouble-phone">The phone</a></li><li><a href="manual-trouble.html#trouble-external-device">External device</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.html">12. Add-ons (free early-access period)</a></summary><ul><li><a href="manual-addons.html#paid">Paid from May 1, 2027</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.html">13. Other settings</a></li>
+    <li class="leaf"><a href="manual.html#support">Support</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="Show or hide the contents. Drag to change the height"><span class="toc-grip"></span><span class="toc-label"><b>Contents</b> 5. Making a shoot plan</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="plan">5. Making a shoot plan</h1>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-overview.en.png" width="806" height="1795" loading="lazy" alt="The overview page of a shoot plan: start and end, location, camera, interval, schedule overview and capture controls"></figure>
+  <div>
+    <p>Open <strong>Menu → Shoot plan</strong> and tap <strong>+ New shoot plan</strong>, or start from <strong>Plan templates</strong> with <strong>Create a plan from this template</strong>.</p>
+    <p>The plan screen is divided into pages: <strong>Overview</strong>, <strong>Evening twilight</strong>, <strong>Morning twilight</strong>, <strong>White balance</strong>, <strong>Output</strong> and <strong>Framing</strong>. Tap a tab at the top, or swipe left and right.</p>
+    <ul>
+      <li>There is one <strong>Evening twilight</strong> or <strong>Morning twilight</strong> page for each twilight within the shooting time (<a href="#schedule">Schedule</a>).</li>
+      <li><strong>Output</strong> appears only for plans that shoot with the phone camera.</li>
+    </ul>
+    <p>The <strong>⋮</strong> on a row of the list offers <strong>Start the shoot</strong> (<strong>Stop the shoot</strong> while shooting), <strong>Add a copy</strong>, <strong>Save as template</strong>, <strong>Update from template</strong>, <strong>Delete</strong>, <strong>Delete past plans</strong> (deletes all finished plans) and <strong>Save to Downloads</strong>. A plan sent to an external device also has <strong>Remove from the device</strong>. <strong>Save to Downloads</strong> saves the plan file to Download/TwyLapse, without the camera’s connection password and similar details.</p>
+  </div>
+</div>
+
+<h2 id="plan-start-end">Start and End</h2>
+<p>Tap the date or the time to change it. <strong>Today</strong> sets the start date to today. You cannot pick the end date: it is the next day if the end time is earlier than (or the same as) the start time, and the same day otherwise. A whole night usually runs from before sunset to after sunrise.</p>
+
+<h2 id="plan-location">Location</h2>
+<p>The sun and moon times depend on where you are. At first the location is where you are if you allowed location permission, or otherwise the capital of your phone’s time zone (Tokyo in Japan). Set it to where you will shoot in any of these ways:</p>
+<ul>
+  <li><strong>+ Use my location</strong> — the phone’s current position.</li>
+  <li><strong>📍 Pick on the map</strong> — tap the place on the map.</li>
+  <li><strong>Paste</strong> — paste “latitude, longitude”. Coordinates copied from Google Maps work as they are.</li>
+  <li><strong>From a city</strong> — choose from the list of cities.</li>
+  <li><strong>Import a saved location</strong> — from <strong>Menu → Locations</strong>.</li>
+</ul>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-location.en.png" width="806" height="1791" loading="lazy" alt="The location screen: name, ways to set the coordinates, time, notes, and Add to the location list"></figure>
+  <div>
+    <p><strong>Time</strong> is the time zone of the location. <strong>Choose a city</strong> picks a city on the same clock, and daylight saving time then switches by itself; <strong>Set by hand</strong> lets you enter the offset and daylight saving time yourself.</p>
+    <p><strong>Name</strong> and <strong>Notes</strong> are free text. <strong>Add to the location list</strong> saves the place under Locations in the menu so other plans can use it.</p>
+  </div>
+</div>
+
+<p>TwyLapse does not use the altitude. It calculates sunrise and sunset as if the horizon were at the same height as the shooting location; <strong>About the height of the horizon</strong> on the location screen explains how much the times shift when you look down over the sea or a plain, and how to adjust for it.</p>
+<p><strong>📍 Pick on the map</strong> needs the internet: the map is loaded from OpenStreetMap, which sees the area you are viewing. Locations are never sent to us. Details: <a href="../privacy.html">Privacy policy</a>.</p>
+
+<h2 id="plan-camera-lens">Camera and lens</h2>
+<p>Pick from <strong>My gear</strong>. For the phone camera the lenses are the phone’s own cameras. For a zoom lens, set the focal length you will actually use — it affects the field of view and the NPF value.</p>
+
+<h2 id="plan-controller">Controller</h2>
+<p>Choose whether the phone or an external device controls the camera. If you choose an external device, the plan is sent to it and the device shoots on its own (<a href="manual-edge.html">chapter 9</a>).</p>
+
+<h2 id="plan-interval">Interval</h2>
+<p>The time from one shot to the next. Below it the app shows the <strong>NPF</strong> shutter speed (the longest exposure before stars start to trail) and the <strong>minimum interval</strong>. NPF is only a guide; it does not change the exposure.</p>
+<ul>
+  <li>The interval cannot be shorter than the longest shutter speed in the plan plus the camera’s <strong>Wait time</strong>. That length is also the default interval. If you try a shorter one, the app says so — shorten the shutter speed first.</li>
+  <li id="wait"><strong>Wait time</strong> is a guide to how long the camera needs after an exposure ends before the next shutter can be released — the time it takes to process and record the picture. <strong>It differs between camera models.</strong> Each model has its own default, and you can change it for each camera in the camera’s settings in <strong>My gear</strong>. Whether it was enough shows in the <a href="manual-after.html#report">capture report</a>: the <strong>Interval</strong> section (how many frames were on time) and, under <strong>Details</strong>, the <strong>Processing time after exposure</strong>.</li>
+  <li id="review"><strong>If the camera shows each picture right after taking it (Sony “Auto Review”, Canon “Image review”), it cannot take the next one while the picture is shown.</strong> Each frame then takes the shutter speed plus the wait time plus the display time, and that affects the interval. Turn the display off or make it short. If you use it, allow for the display time and make the interval longer. Adding the display time to the camera’s <strong>Wait time</strong> builds it into the shortest and the default interval.</li>
+</ul>
+
+<h2 id="plan-shoot-in-landscape">Shoot in landscape</h2>
+<p>Turn it on when the camera is used in landscape orientation. It is the same setting as the one on the <a href="#simulation">Framing</a> page.</p>
+
+<h2 id="plan-schedule-overview-capture-controls">Schedule overview and capture controls</h2>
+<p><strong>Schedule overview</strong> lists the start and end, sunrise and sunset, and moonrise and moonset by date. When there are two or more twilights, it is split into two columns by date. Tap an <strong>Evening twilight</strong> or <strong>Morning twilight</strong> label to go to that page.</p>
+<p><strong>Capture control (tap to edit)</strong> lists the capture controls this plan uses. Tap one to edit it for this plan (<a href="manual-exposure.html">chapter 6</a>). At the bottom, <strong>Update from template</strong> replaces the plan with a plan template (the start and end stay as they are; the plan’s name becomes the template’s name if it is still “New shoot plan”), and <strong>Save as template</strong> saves the current plan as a plan template. <strong>Undo changes</strong> at the top right puts back what was there when you opened the screen.</p>
+
+<h2 id="plan-direction-elevation">Direction and elevation</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-framing.en.png" width="806" height="1795" loading="lazy" alt="The Framing page: a simulated Milky Way image, a compass for the direction and a camera drawing for the elevation"></figure>
+  <div>
+    <p>On the <a href="#simulation">Framing</a> page, slide the shoot simulation image up, down, left or right. Moving the image to the right turns the direction to the left, and moving it down raises the elevation. The compass and the camera picture show the current angles. Turn on <strong>Shoot in landscape</strong> if the camera is horizontal.</p>
+    <p>The direction and elevation are used for the <a href="#simulation">shoot simulation</a>. They do not affect how the exposure is set (the capture controls).</p>
+  </div>
+</div>
+
+<h2 id="schedule">Schedule (evening and morning twilight)</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-morning-twilight.en.png" width="806" height="1795" loading="lazy" alt="The morning twilight schedule: sun altitude and twilight bands on the left, Night, Out of the night, Sunrise and Daytime in time order on the right"></figure>
+  <div>
+    <p>Each twilight has its own page, with its date at the top. Evening twilight runs in the direction of the setting sun, morning twilight in the direction of the rising sun.</p>
+    <p>The left band shows the sun altitude and the twilight (civil, nautical, astronomical). The right band shows the capture controls in order, with the times and sun altitudes of each boundary, and moonrise and moonset.</p>
+    <p>Drag a boundary up or down to move it. Tap a capture control to edit it for this plan (<a href="manual-exposure.html">chapter 6</a>). <strong>Used</strong> / <strong>Not used</strong> to the right of Sunset and Sunrise turns that period on or off.</p>
+  </div>
+</div>
+
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-evening-twilight.en.png" width="806" height="1791" loading="lazy" alt="The evening twilight schedule with Sunset moved to Not used, so Daytime leads into the night and Night"></figure>
+  <div>
+    <p>An evening twilight page. With Sunset set to <strong>Not used</strong>, it moves to the right-hand column and Daytime leads straight into the night and then Night.</p>
+  </div>
+</div>
+
+<h2 id="wb">White balance</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-wb.en.png" width="806" height="1795" loading="lazy" alt="The White balance page: marks for six capture controls on a colour temperature and tint rectangle, with a list below"></figure>
+  <div>
+    <p>Set the color temperature and tint for each capture control. On the <strong>White balance</strong> page, check <strong>Set white balance</strong>. There is one check box for the whole plan. Left unchecked, the camera’s white balance is not touched.</p>
+    <p>The rectangle shows the six capture controls as marks. Choose a capture control in the list below it, then move your finger on the rectangle to move that mark. You can also pick a preset from the drop-down in the list.</p>
+  </div>
+</div>
+<ul>
+  <li><strong>Color temperature</strong> (horizontal): 2500–10000 K in steps of 100 K. Further left is bluer, further right is warmer. The highest value confirmed on a Sony camera is 9900 K.</li>
+  <li><strong>Tint</strong> (vertical): M+9 to G+9. Up is green, down is magenta.</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Preset</th><th>Color temperature</th><th>Tint</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Daylight</strong></td><td>5200 K</td><td>0</td></tr>
+    <tr><td><strong>Shade</strong></td><td>7000 K</td><td>0</td></tr>
+    <tr><td><strong>Cloudy</strong></td><td>6000 K</td><td>0</td></tr>
+    <tr><td><strong>Fluorescent</strong></td><td>4000 K</td><td>M+2</td></tr>
+    <tr><td><strong>Tungsten</strong></td><td>3200 K</td><td>0</td></tr>
+    <tr><td><strong>Flash</strong></td><td>5500 K</td><td>0</td></tr>
+    <tr><td><strong>Color temp.</strong></td><td>The value you set</td><td>The value you set</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>The presets are TwyLapse’s own values.</strong> They are not the digital camera’s settings of the same name.</p>
+
+<h3>Values in the templates</h3>
+<p>The standard templates come with these values. Starscape makes the starry sky look blue, Nightscape keeps the warmth of city lights, and sunrise and sunset keep their red. The sunstar templates use the same values.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Capture control</th><th>Starscape</th><th>Nightscape</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Night</strong></td><td>3900 K, M+1</td><td>4500 K, 0</td></tr>
+    <tr><td><strong>Into the night, Out of the night</strong></td><td>4500 K, 0</td><td>5000 K, 0</td></tr>
+    <tr><td><strong>Sunrise, Sunset</strong></td><td colspan="2">6000 K, 0 (Cloudy)</td></tr>
+    <tr><td><strong>Daytime</strong></td><td colspan="2">5200 K, 0 (Daylight)</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Phone-camera templates have the box checked; digital-camera templates have it unchecked.</strong> The values are already there, so checking the box is enough to shoot with them.</p>
+
+<h3>Changes during the shoot</h3>
+<ul>
+  <li>When the capture control changes, the white balance moves gradually from its current value to the next one, starting at the beginning of the next period.</li>
+  <li>Choose the <strong>Transition time at boundaries</strong> from 1, 2, 3, 5, 10 or 20 minutes. The default is 5 minutes, and there is one setting for the whole plan. If it is longer than the period, it is fitted to the period.</li>
+  <li>There is no change in the first period of a shoot; it starts at that period’s value.</li>
+  <li>Stopping and resuming does not make the color jump.</li>
+</ul>
+
+<h3>Notes for each camera</h3>
+<ul>
+  <li><strong>Digital cameras</strong>: when you set the white balance, increase the camera’s <a href="#wait">Wait time</a> by about 0.5 seconds. During a change the app adjusts the camera for each frame, and that takes time. When the shoot ends, the camera’s white balance is put back (<a href="manual-camera.html#restore">Camera settings after the shoot</a>).</li>
+  <li><strong>Phone camera</strong>: applied when the phone develops the frames. Phones that cannot output RAW keep the daylight color.</li>
+</ul>
+
+<h2 id="simulation">Framing</h2>
+<p>The <strong>Shoot simulation</strong> shows the sky the camera will see, calculated from the lens focal length, the sensor size, the direction, the elevation and the time: the stars and the Milky Way, and the planets, the moon and the sun when they are in the frame. Change the direction, elevation or time and the view follows, so you can check the composition before you go.</p>
+<p>In a plan that shoots with the phone camera, you can choose <strong>Shoot simulation</strong> or <strong>Camera view</strong>. The default is Shoot simulation. With <strong>Camera view</strong>, the phone camera’s live picture appears where the simulated image was. It has the same angle of view as the shoot, so you can check the actual framing on the spot.</p>
+<ul>
+  <li>The brightness is the phone’s automatic exposure, not the shoot’s exposure.</li>
+  <li>While Camera view is on, the time slider, the date and time, and the direction and elevation picture cannot be used (they turn gray).</li>
+  <li>The picture is shown only while the Framing page is open. It stops when you move to another page or screen, or put the app in the background.</li>
+  <li>During a shoot the camera is in use, so Camera view cannot be shown. If a shoot starts while Camera view is on, the shoot takes priority.</li>
+  <li>The first time you choose Camera view, the app asks for permission to use the camera.</li>
+</ul>
+<p>In a plan that shoots with a digital camera, only the shoot simulation is shown.</p>
+<p>The app does not change the shoot based on the direction or the position of the moon. Use the moonrise and moonset times in the schedule, and the positions of the sun and the moon in the shoot simulation, to decide the direction, the elevation, when to shoot and the exposure.</p>
+
+<h2 id="plan-output">Output (phone camera)</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-output.en.png" width="806" height="1795" loading="lazy" alt="The Output page: video image size, aspect ratio, frame rate, quality and star trails"></figure>
+  <div>
+    <p><strong>Output</strong> has <strong>Video</strong> and <strong>Stills</strong>. The video is made on the phone while you shoot, and saved to Movies/TwyLapse.</p>
+  </div>
+</div>
+<ul>
+  <li><strong>Make a video automatically</strong>: whether to make a video. On by default. When it is off, the video settings below cannot be changed.</li>
+  <li><strong>Image size</strong>: the size of the video. The first choice keeps the size of the captured frames, which depends on the phone. The others are 1920 × 1440 and 1920 × 1080.</li>
+  <li><strong>When the aspect ratio does not match</strong>: what to do when the frames and the video have different aspect ratios. <strong>Crop</strong> (cut out the centre; the default), <strong>Fit the whole frame</strong> (black bars fill the rest) or <strong>Squeeze</strong> (stretch to fill; shapes change).</li>
+  <li><strong>Frame rate (fps)</strong>: 7.5, 15, 30 or 60. The default is 15.</li>
+  <li><strong>Quality</strong>: <strong>Low</strong>, <strong>Standard</strong> or <strong>High</strong>. Lower gives a smaller file; higher keeps noisy night frames clean. The default is High. The video size, bit rate and an estimate of the file size per 1000 frames are shown below.</li>
+  <li><strong>Stills</strong>: <strong>Write DNG</strong> and <strong>Write JPEG</strong> keep each frame as an image, in a folder for each shoot under Pictures/TwyLapse. Both are off by default. DNG frames are large (often 20–30 MB each); turn DNG off if space is short. If you do not make a video, at least one of them stays on.</li>
+</ul>
+<h3 id="trails">Star trails</h3>
+<p>This adds the trails of stars and car lights to the video. Check <strong>Star trails</strong> in <strong>Output</strong>. It is off by default. Trails appear only in the video; they do not affect the saved JPEG and DNG files or the exposure.</p>
+<ul>
+  <li><strong>Night only</strong>: trails appear only during Night. This is on by default. The trails fade out at the end of Night.</li>
+  <li><strong>Length</strong>: how long a trail lasts before it disappears, in shooting time. Choose 10, 12, 15, 20, 25, 35, 50, 60, 80, 100, 120, 150, 200, 250, 350, 500, 600, 800 or 1000 minutes, or <strong>infinite</strong>. The default is 20 minutes. The visible trail is about 20 to 60% of this length, and longer for brighter stars.</li>
+  <li><strong>Infinite</strong>: trails do not fade. Moonlight and car lights also stay to the end. Without <strong>Night only</strong>, the daytime sky stays in the image and the picture turns white.</li>
+</ul>
+<p>The calculation is explained in the <a href="technical.html#video">technical notes</a>.</p>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-concepts.html"><small>Previous</small>4. How TwyLapse plans a night</a>
+  <a class="next" rel="next" href="manual-exposure.html"><small>Next</small>6. Adjusting the exposure</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.html">TwyLapse</a>
+    <a href="../privacy.html">Privacy policy</a>
+    <a href="../terms.html">Terms of use</a>
+    <a href="../legal.html">Legal notice</a>
+    <a href="../support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -21,12 +21,13 @@ the source code of any app.
 | `app-ads.txt` | AdMob authorized sellers file. Must stay at the root of the domain |
 | `twylapse/index.html` | TwyLapse product page (English) |
 | `twylapse/index.jp.html` | same in Japanese |
-| `twylapse/manual.html` | TwyLapse manual (English) |
+| `twylapse/manual.html` | TwyLapse manual (English): list of chapters. Each chapter is `twylapse/manual-<chapter>.html` |
 | `twylapse/manual.jp.html` | same in Japanese |
 | `twylapse/technical.html` | TwyLapse technical notes (English) |
 | `twylapse/technical.jp.html` | same in Japanese |
 | `twylapse/images/` | diagrams of the manual and the technical notes |
 | `assets/site.css` | shared style of the product pages |
+| `assets/manual.js` | table of contents of the manual on phones |
 
 `privacy.html#delete` is the anchor registered in the Play Console as the way
 to request deletion of collected data. **Do not rename these files or move the

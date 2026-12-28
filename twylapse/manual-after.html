@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the shoot - TwyLapse manual</title>
+<meta name="description" content="TwyLapse manual: Capture reports, activity history and logs">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-after.html">
+<link rel="alternate" hreflang="ja" href="manual-after.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.html">TwyLapse</a>
+      <a href="manual.html">Manual</a>
+      <a href="technical.html">Technical notes</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+    <a class="lang" href="manual-after.jp.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.html">Contents</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.html">1. Before you start</a></summary><ul><li><a href="manual-start.html#start-what-you-need">What you need</a></li><li><a href="manual-start.html#start-which-way-shoot">Which way to shoot?</a></li><li><a href="manual-start.html#menu">The menu</a></li></ul></details></li>
+    <li><details><summary><a href="manual-quick.html">2. Quick start</a></summary><ul><li><a href="manual-quick.html#quick-scene">The scene in this chapter</a></li><li><a href="manual-quick.html#quick-phone">Shooting with the phone camera</a></li><li><a href="manual-quick.html#quick-camera">Shooting with a digital camera from the phone</a></li><li><a href="manual-quick.html#quick-edge">Shooting with a digital camera from an external device</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.html">3. First launch and permissions</a></li>
+    <li><details><summary><a href="manual-concepts.html">4. How TwyLapse plans a night</a></summary><ul><li><a href="manual-concepts.html#concepts-shoot-plan">Shoot plan</a></li><li><a href="manual-concepts.html#concepts-capture-control">Capture control</a></li><li><a href="manual-concepts.html#concepts-templates">Templates</a></li></ul></details></li>
+    <li><details><summary><a href="manual-plan.html">5. Making a shoot plan</a></summary><ul><li><a href="manual-plan.html#plan-start-end">Start and End</a></li><li><a href="manual-plan.html#plan-location">Location</a></li><li><a href="manual-plan.html#plan-camera-lens">Camera and lens</a></li><li><a href="manual-plan.html#plan-controller">Controller</a></li><li><a href="manual-plan.html#plan-interval">Interval</a></li><li><a href="manual-plan.html#plan-shoot-in-landscape">Shoot in landscape</a></li><li><a href="manual-plan.html#plan-schedule-overview-capture-controls">Schedule overview and capture controls</a></li><li><a href="manual-plan.html#plan-direction-elevation">Direction and elevation</a></li><li><a href="manual-plan.html#schedule">Schedule (evening and morning twilight)</a></li><li><a href="manual-plan.html#wb">White balance</a></li><li><a href="manual-plan.html#simulation">Framing</a></li><li><a href="manual-plan.html#plan-output">Output (phone camera)</a></li></ul></details></li>
+    <li><details><summary><a href="manual-exposure.html">6. Adjusting the exposure</a></summary><ul><li><a href="manual-exposure.html#exposure-night">Night</a></li><li><a href="manual-exposure.html#exposure-sunset-sunrise">Sunset and Sunrise</a></li><li><a href="manual-exposure.html#exposure-daytime">Daytime</a></li><li><a href="manual-exposure.html#exposure-limits-range">Exposure limits and range</a></li><li><a href="manual-exposure.html#exposure-smoothing">Exposure smoothing</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.html">7. Shooting with the phone camera</a></li>
+    <li><details><summary><a href="manual-camera.html">8. Shooting with a digital camera (Canon, Sony)</a></summary><ul><li><a href="manual-camera.html#models">Supported cameras</a></li><li><a href="manual-camera.html#camera-prep">Prepare the camera (all makers)</a></li><li><a href="manual-camera.html#camera-prepare-canon-camera">Prepare a Canon camera</a></li><li><a href="manual-camera.html#camera-prepare-sony-camera">Prepare a Sony camera</a></li><li><a href="manual-camera.html#camera-connect">Connect</a></li><li><a href="manual-camera.html#credentials">Keeping the camera login safe</a></li><li><a href="manual-camera.html#unsupported">Camera settings TwyLapse does not support</a></li><li><a href="manual-camera.html#camera-shoot">Shoot</a></li><li><a href="manual-camera.html#camera-several-cameras">Several cameras</a></li></ul></details></li>
+    <li><details><summary><a href="manual-edge.html">9. Using an external device</a></summary><ul><li><a href="manual-edge.html#connections">How things connect</a></li><li><a href="manual-edge.html#edge-models">CoreS3 and StickS3 compared</a></li><li><a href="manual-edge.html#sdcard">SD card (CoreS3)</a></li><li><a href="manual-edge.html#edge-write-software">Write the software (first time)</a></li><li><a href="manual-edge.html#edge-register-device">Register the device</a></li><li><a href="manual-edge.html#edge-network">Network</a></li><li><a href="manual-edge.html#ap-only">When the phone joins the device’s Wi-Fi (AP only)</a></li><li><a href="manual-edge.html#edge-shoot">Shoot</a></li><li><a href="manual-edge.html#edge-power">When the external device loses power</a></li><li><a href="manual-edge.html#edge-backlight">When the screen stays dark (CoreS3)</a></li></ul></details></li>
+    <li><details open><summary><a href="manual-after.html" aria-current="page">10. After the shoot</a></summary><ul><li><a href="#report">Capture reports</a></li><li><a href="#after-activity-history-logs">Activity history and logs</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.html">11. Messages and troubleshooting</a></summary><ul><li><a href="manual-trouble.html#trouble-when-shoot-starts">When a shoot starts</a></li><li><a href="manual-trouble.html#trouble-during-shoot-camera">During a shoot: the camera</a></li><li><a href="manual-trouble.html#trouble-phone">The phone</a></li><li><a href="manual-trouble.html#trouble-external-device">External device</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.html">12. Add-ons (free early-access period)</a></summary><ul><li><a href="manual-addons.html#paid">Paid from May 1, 2027</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.html">13. Other settings</a></li>
+    <li class="leaf"><a href="manual.html#support">Support</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="Show or hide the contents. Drag to change the height"><span class="toc-grip"></span><span class="toc-label"><b>Contents</b> 10. After the shoot</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="after">10. After the shoot</h1>
+<h2 id="report">Capture reports</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-report.en.png" width="806" height="1795" loading="lazy" alt="A capture report: shoot plan, camera, how it ended, frames, interval and settling the exposure before the shoot"></figure>
+  <div>
+    <p><strong>Menu → Capture reports</strong>. A report is made each time a shoot ends (unless no frame was taken). The list is at the top, and the report you pick is shown below it. Reports of shoots run on an external device are fetched automatically when the phone connects to the device.</p>
+  </div>
+</div>
+
+<h3>The list</h3>
+<p>Newest first. Each row shows when the shoot ended, the plan name, the camera and the number of frames. A shoot that ended early is marked “⚠ ended early”, and a shoot run on an external device shows the device name.</p>
+<p>The <strong>⋮</strong> on a row offers <strong>Delete</strong>, <strong>Delete older reports</strong>, <strong>Delete all reports</strong> and <strong>Save to Downloads</strong>. Deleted reports cannot be brought back. <strong>Save to Downloads</strong> saves the report file to Download/TwyLapse. A report contains the shooting location (place name, latitude and longitude), so before saving you are asked whether to <strong>Save with location</strong> or <strong>Save without location</strong>. If you will send the file to someone, you can leave the location out. When you contact us about a problem, please attach it to your e-mail.</p>
+
+<h3>The usual view and “Details”</h3>
+<p>Normally a report shows only what happened during the shoot. Rows whose value is 0, and sections where nothing happened, are left out (for example, if no frames were missed, that section does not appear). Check <strong>Details</strong> to the right of the report’s heading to also see the breakdowns: exposure, processing time after exposure, camera condition, environment and so on. The <strong>Details</strong> setting is shared by all reports.</p>
+<p>Items marked “(Details)” below are shown only when <strong>Details</strong> is checked.</p>
+
+<h3>Plan and camera</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>(Heading)</strong></td><td>The plan name</td></tr>
+    <tr><td><strong>Camera</strong></td><td>The model, and the camera’s firmware version (Ver.) when known</td></tr>
+    <tr><td><strong>Lens</strong></td><td>The lens chosen in the plan</td></tr>
+    <tr><td><strong>Shot with</strong></td><td>The external device that ran the shoot. Shown only for shoots run on an external device.</td></tr>
+    <tr><td><strong>Location</strong></td><td>The name, latitude and longitude of the plan’s shooting location, so you can see where it was shot.</td></tr>
+    <tr><td><strong>Shoot plan</strong></td><td>The plan’s <strong>Start</strong> and <strong>End</strong> (the planned times), in the local time of the shooting location; the offset from UTC is in parentheses.</td></tr>
+    <tr><td><strong>Actual start of shooting</strong></td><td>When the first frame’s shutter was actually released, so you can see whether it started later than planned.</td></tr>
+    <tr><td><strong>Written at</strong></td><td>When the report was made (when the shoot ended)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Shooting</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>How it ended</strong></td><td><strong>Finished</strong>: shot to the end of the plan.<br><strong>Stop</strong>: stopped before the end.<br><strong>Ended early</strong>: the app or the device stopped and the shoot never reached the end. The cause, when known (app crash, phone restart, flat battery, stopped from outside, external device power loss or restart, and so on), is shown too. The shoot’s records are saved every 10 minutes, so the figures up to that point are shown, but frames after the last save are not included (the time of the last save is shown).<br><strong>Camera error</strong> / <strong>Lost the camera</strong>: the camera stopped responding.<br><strong>Power was lost</strong>: the external device’s battery ran out.<br><strong>Ended: a phone joined the AP</strong>: the phone joined the external device’s Wi-Fi and it switched to <a href="manual-edge.html#ap-only">AP only</a>.</td></tr>
+    <tr><td><strong>Frames</strong></td><td>How many times the shutter was pressed, including frames that were not captured.</td></tr>
+    <tr><td><strong>Captured</strong></td><td>Frames that were captured. Shown only when it differs from Frames.</td></tr>
+    <tr><td><strong>Not captured</strong></td><td>Frames where the shutter did not go through or no image was made, with the percentage</td></tr>
+    <tr><td><strong>Not confirmed</strong></td><td>Frames where the camera did not tell whether an image was made</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Network</h3>
+<p>Shown only when one of these happened.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Wi-Fi restarts</strong></td><td>For shoots on an external device: how many times the device restarted its Wi-Fi because the camera stayed connected but did not answer for 1 minute</td></tr>
+    <tr><td><strong>Phone left the Wi-Fi</strong></td><td>For shoots on the phone: how many times, and when, the phone left the Wi-Fi or switched to another SSID during the shoot (<a href="manual-camera.html#network">Network requirements</a>)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Frames not captured</h3>
+<p>Places where the time since the previous captured frame was twice the interval or more. Not shown if there were none. These gaps are not included in the interval and processing-time figures below.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Count</strong> / <strong>Total time</strong></td><td>How many such gaps there were, and their total length</td></tr>
+    <tr><td><strong>(List)</strong></td><td>Up to 10 of the longest. Each row shows the <strong>Time</strong>, the <strong>Length</strong> (“not back” if the camera never came back), <strong>RSSI</strong> and the <strong>Reason</strong>.<br><strong>RSSI</strong> is the strength of the phone’s Wi-Fi signal [dBm]: just before the gap / the lowest during it. × means the phone was not connected to Wi-Fi.<br>The <strong>Reason</strong> is one of: the phone switched Wi-Fi, a notice shown during the gap (such as lost camera), or the reason a frame failed. If there is none of these, it reads “No failure recorded (processing took longer)”.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Failure reasons</h3>
+<p>Shown only when something failed. For each kind — <strong>Shot</strong>, <strong>Metering</strong> and <strong>Exposure setting</strong> — the reasons (no reply from the camera, card or media problem, the camera was busy, HTTP error, PTP error, the camera recorded no image, other) are listed with how many times each happened.</p>
+
+<h3>Sync shooting</h3>
+<p>Shown only for sync shooting. For each added camera, the number of frames captured (<strong>shot</strong>) and not captured (<strong>failed</strong>) and the serial number are shown. If some frames were not even attempted because the camera was not connected, that number is shown too. Failed frames are shown in red.</p>
+
+<h3>Exposure (Details)</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Metering succeeded</strong></td><td>Frames whose brightness was measured, including those that succeeded on a retry. Frames during a fixed night exposure are not metered and not counted.</td></tr>
+    <tr><td><strong>Metering failed</strong></td><td>Frames whose brightness could not be measured, with the percentage. The exposure was held for those frames.</td></tr>
+    <tr><td><strong>Exposure could not be set</strong></td><td>Frames where the exposure could not be set on the camera even after retries, with the percentage. If this is not 0%, the camera’s exposure differs from what the app intended.</td></tr>
+    <tr><td><strong>Metering retries</strong></td><td>Frames where an image was taken again for metering</td></tr>
+    <tr><td><strong>Exposure retries</strong></td><td>Frames where setting the exposure was retried</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Exposure could not be set, Metering retries and Exposure retries appear only for shoots with a digital camera.</p>
+
+<h3>Interval</h3>
+<p>The <strong>Interval</strong> set in the plan, and the actual time since the previous captured frame, counted by how late each frame was.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Interval</strong></td><td>The interval set in the plan (seconds)</td></tr>
+    <tr><td><strong>On time (within +0.15 s)</strong></td><td>Frames that were no more than 0.15 seconds late, with the percentage. Shown in red unless every frame was on time.</td></tr>
+    <tr><td><strong>+0.15–… s</strong></td><td>Frames more than 0.15 seconds late, counted from 0.15 seconds in bins one-thirtieth of the interval wide (0.3 seconds for a 9-second interval). Only bins that have frames are shown.</td></tr>
+    <tr><td><strong>Most delayed frames</strong> (Details)</td><td>Gaps more than 0.15 seconds over the interval, largest first (up to 10), with the <strong>Frame</strong> number, <strong>Time</strong> and <strong>Gap</strong>, plus the <strong>SS</strong> (shutter speed) and <strong>Processing</strong> time (processing time after exposure) of the frame before, which caused the delay.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A delay of up to 0.15 seconds is made up on the next frame. After a longer delay, the interval is counted again from that frame. Either way the delay is not carried over to the next frame, so delays do not add up.</p>
+
+<h3>Processing time after exposure (Details)</h3>
+<p>The time from the end of the exposure until metering, exposure setting and retrieving the captured image are done (including the 0.3-second wait after the exposure). Frames just before a gap in capture are not included. If this time is long compared with the interval, the next shutter is late.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>0.0–2.0 s</strong></td><td>Frames done in under 2 seconds, with the percentage</td></tr>
+    <tr><td><strong>2.0–2.5 s</strong> and so on</td><td>Frames that took 2 seconds or more, counted in 0.5-second bins. The last row (<strong>Over … s</strong>) counts frames that took even longer; it is red if there are any.</td></tr>
+    <tr><td><strong>Slowest frames</strong></td><td>Frames that took 2 seconds or more, longest first (up to 10), with the <strong>Frame</strong> number, <strong>Time</strong>, <strong>Duration</strong> and the frame’s <strong>SS</strong> (shutter speed).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Settling the exposure before the shoot</h3>
+<p>The result of setting the first frame’s exposure, which starts shortly before the plan begins.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Result</strong></td><td><strong>Settled</strong>: reached the target range or an exposure limit.<br><strong>Started before it settled</strong>: the start time came first, so the shoot began with the best estimate so far.<br><strong>Started without metering</strong>: metering never succeeded, so the shoot began at the capture control reference values.<br><strong>Not needed</strong>: the shoot started from a fixed exposure (starscape or night), or carried the previous shoot’s exposure over, so nothing had to be settled.</td></tr>
+    <tr><td><strong>Frames taken to settle</strong></td><td>Test shots taken to settle the exposure when it was too dark to meter with live view. They are not counted in Frames but stay on the camera’s card (<a href="manual-camera.html#testshots">Test shots before the shoot</a>). Hidden when 0.</td></tr>
+    <tr><td><strong>Retries</strong></td><td>How many times setting the exposure and metering were retried. Values from a failed attempt are not used. Hidden when there were none.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Camera condition (Details)</h3>
+<p>The state the camera reported. Items the camera does not report are not shown.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Battery</strong></td><td>The level near the start of the shoot (<strong>Start</strong>) and the lowest level during it (<strong>Lowest</strong>), read every 5 minutes. Depending on the model it is shown in % or in steps.</td></tr>
+    <tr><td><strong>Overheating</strong></td><td>The worst state the camera reported during the shoot (<strong>None</strong>, <strong>Warned</strong>, <strong>Stopped by heat</strong>)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Camera behavior and image quality (Details)</h3>
+<p>Shown for shoots with the phone camera.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Focus control</strong></td><td><strong>Can be set</strong>: focus is set to infinity on every frame.<br><strong>AF only</strong> / <strong>Fixed</strong>: this camera cannot be told where to focus.<br><strong>Unknown</strong>: too dark to check.</td></tr>
+    <tr><td><strong>Focus position</strong></td><td>The focus position the phone reports (infinity, or diopters and distance)</td></tr>
+    <tr><td><strong>Longest single exposure</strong></td><td>The longest exposure this camera can make in one frame (seconds). Longer shutter speeds are made by stacking several frames.</td></tr>
+    <tr><td><strong>Signal-to-noise (worst spot)</strong></td><td>Image quality is measured every few frames; this is the worst signal-to-noise ratio found. Higher is better. The brightness, ISO, shutter speed and number of stacked frames at that point are shown too.</td></tr>
+    <tr><td><strong>Temporal noise</strong></td><td>Grain that changes from frame to frame. Lower is better.</td></tr>
+    <tr><td><strong>Fixed-pattern noise</strong></td><td>Unevenness that stays in the same place in every frame. Lower is better.</td></tr>
+    <tr><td><strong>Image-quality measurement</strong></td><td>Shows “Not measured” when there were too few frames to measure.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Environment (Details)</h3>
+<p>What the shoot ran on. Useful when you contact us.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>App version</strong> / <strong>Firmware</strong></td><td>The TwyLapse version for shoots on the phone, or the external device’s firmware version for shoots on an external device</td></tr>
+    <tr><td><strong>OS</strong> / <strong>Model</strong></td><td>The OS and model of the phone (or external device) that ran the shoot</td></tr>
+    <tr><td><strong>Battery optimization</strong></td><td>Whether TwyLapse was <strong>Not restricted</strong> or <strong>Restricted (may be stopped)</strong> by the phone’s battery optimization. Red when restricted (<a href="manual-permissions.html">chapter 3</a>).</td></tr>
+    <tr><td><strong>Tethering</strong></td><td>Whether the phone’s tethering was on during the shoot</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="after-activity-history-logs">Activity history and logs</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-history.en.png" width="806" height="1791" loading="lazy" alt="The activity history screen: by date, the time, what happened, the plan, the device and the camera"></figure>
+  <div>
+    <p><strong>Activity history</strong> lists starts, stops and how each shoot ended. <strong>Save to Downloads</strong> saves it as a text file (Download/TwyLapse/history_<em>date-time</em>.txt). If you contact support about a problem, the <strong>Debug log</strong> helps us — <strong>Fetch logs</strong> saves it to the Download folder.</p>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-edge.html"><small>Previous</small>9. Using an external device</a>
+  <a class="next" rel="next" href="manual-trouble.html"><small>Next</small>11. Messages and troubleshooting</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.html">TwyLapse</a>
+    <a href="../privacy.html">Privacy policy</a>
+    <a href="../terms.html">Terms of use</a>
+    <a href="../legal.html">Legal notice</a>
+    <a href="../support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>

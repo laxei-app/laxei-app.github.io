@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡単な始め方 - TwyLapse 取扱説明書</title>
+<meta name="description" content="TwyLapse 取扱説明書: ひな形から撮影を始めるまでの手順を、図と画面で説明します">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-quick.html">
+<link rel="alternate" hreflang="ja" href="manual-quick.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.jp.html">TwyLapse</a>
+      <a href="manual.jp.html">取扱説明書</a>
+      <a href="technical.jp.html">技術資料</a>
+      <a href="../privacy.jp.html">プライバシー</a>
+    </nav>
+    <a class="lang" href="manual-quick.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="目次">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.jp.html">目次</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.jp.html">1. はじめに</a></summary><ul><li><a href="manual-start.jp.html#start-what-you-need">必要なもの</a></li><li><a href="manual-start.jp.html#start-which-way-shoot">どの撮り方にするか</a></li><li><a href="manual-start.jp.html#menu">メニュー</a></li></ul></details></li>
+    <li><details open><summary><a href="manual-quick.jp.html" aria-current="page">2. 簡単な始め方</a></summary><ul><li><a href="#quick-scene">この章で撮る場面</a></li><li><a href="#quick-phone">スマホのカメラで撮る</a></li><li><a href="#quick-camera">スマホからデジタルカメラで撮る</a></li><li><a href="#quick-edge">外部端末からデジタルカメラで撮る</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.jp.html">3. 初回起動と権限</a></li>
+    <li><details><summary><a href="manual-concepts.jp.html">4. 一晩の計画の考え方</a></summary><ul><li><a href="manual-concepts.jp.html#concepts-shoot-plan">撮影計画</a></li><li><a href="manual-concepts.jp.html#concepts-capture-control">撮影制御方法</a></li><li><a href="manual-concepts.jp.html#concepts-templates">ひな形</a></li></ul></details></li>
+    <li><details><summary><a href="manual-plan.jp.html">5. 撮影計画を作る</a></summary><ul><li><a href="manual-plan.jp.html#plan-start-end">撮影開始・撮影終了</a></li><li><a href="manual-plan.jp.html#plan-location">撮影場所</a></li><li><a href="manual-plan.jp.html#plan-camera-lens">カメラ・レンズ</a></li><li><a href="manual-plan.jp.html#plan-controller">制御端末</a></li><li><a href="manual-plan.jp.html#plan-interval">撮影周期</a></li><li><a href="manual-plan.jp.html#plan-shoot-in-landscape">横向きで撮る(ランドスケープ)</a></li><li><a href="manual-plan.jp.html#plan-schedule-overview-capture-controls">概要スケジュール・撮影制御方法</a></li><li><a href="manual-plan.jp.html#plan-direction-elevation">撮影方向と仰角</a></li><li><a href="manual-plan.jp.html#schedule">スケジュール（夕方の薄明・朝の薄明）</a></li><li><a href="manual-plan.jp.html#wb">ホワイトバランス</a></li><li><a href="manual-plan.jp.html#simulation">構図</a></li><li><a href="manual-plan.jp.html#plan-output">出力設定（スマホのカメラ）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-exposure.jp.html">6. 露出を調整する</a></summary><ul><li><a href="manual-exposure.jp.html#exposure-night">夜間撮影</a></li><li><a href="manual-exposure.jp.html#exposure-sunset-sunrise">夕日撮影・朝日撮影</a></li><li><a href="manual-exposure.jp.html#exposure-daytime">日中撮影</a></li><li><a href="manual-exposure.jp.html#exposure-limits-range">露出限界、範囲</a></li><li><a href="manual-exposure.jp.html#exposure-smoothing">露出平滑化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.jp.html">7. スマホのカメラで撮る</a></li>
+    <li><details><summary><a href="manual-camera.jp.html">8. デジタルカメラで撮る（Canon・Sony）</a></summary><ul><li><a href="manual-camera.jp.html#models">対応機種</a></li><li><a href="manual-camera.jp.html#camera-prep">カメラの準備（共通）</a></li><li><a href="manual-camera.jp.html#camera-prepare-canon-camera">Canon のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-prepare-sony-camera">Sony のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-connect">接続</a></li><li><a href="manual-camera.jp.html#credentials">カメラの認証情報を守るために</a></li><li><a href="manual-camera.jp.html#unsupported">対応していないカメラの設定</a></li><li><a href="manual-camera.jp.html#camera-shoot">撮影</a></li><li><a href="manual-camera.jp.html#camera-several-cameras">複数台のカメラ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-edge.jp.html">9. 外部端末を使う</a></summary><ul><li><a href="manual-edge.jp.html#connections">つなぎ方の図</a></li><li><a href="manual-edge.jp.html#edge-models">CoreS3 と StickS3 の違い</a></li><li><a href="manual-edge.jp.html#sdcard">SD カード（CoreS3）</a></li><li><a href="manual-edge.jp.html#edge-write-software">ソフトを書き込む（初回）</a></li><li><a href="manual-edge.jp.html#edge-register-device">端末を登録する</a></li><li><a href="manual-edge.jp.html#edge-network">ネットワーク</a></li><li><a href="manual-edge.jp.html#ap-only">スマホが外部端末の Wi-Fi につながったとき（AP専用）</a></li><li><a href="manual-edge.jp.html#edge-shoot">撮影</a></li><li><a href="manual-edge.jp.html#edge-power">外部端末の電源が切れたとき</a></li><li><a href="manual-edge.jp.html#edge-backlight">画面が点かなくなったとき（CoreS3）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-after.jp.html">10. 撮影のあとで</a></summary><ul><li><a href="manual-after.jp.html#report">撮影レポート</a></li><li><a href="manual-after.jp.html#after-activity-history-logs">操作履歴とログ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.jp.html">11. メッセージと困ったとき</a></summary><ul><li><a href="manual-trouble.jp.html#trouble-when-shoot-starts">撮影を始めるとき</a></li><li><a href="manual-trouble.jp.html#trouble-during-shoot-camera">撮影中：カメラ</a></li><li><a href="manual-trouble.jp.html#trouble-phone">スマホ</a></li><li><a href="manual-trouble.jp.html#trouble-external-device">外部端末</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.jp.html">12. 機能拡張（先行無料期間）</a></summary><ul><li><a href="manual-addons.jp.html#paid">2027年5月1日からの有料化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.jp.html">13. その他の設定</a></li>
+    <li class="leaf"><a href="manual.jp.html#support">サポート</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="目次を表示する・隠す。上下に動かすと高さが変わります"><span class="toc-grip"></span><span class="toc-label"><b>目次</b> 2. 簡単な始め方</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="quick">2. 簡単な始め方</h1>
+<p>まず1回撮ってみるための手順です。3つの撮り方それぞれについて、ひな形から撮影計画を作って撮影を始めるまでを説明します。画面や設定の詳しい説明は3章以降にあります。</p>
+
+<h2 id="quick-scene">この章で撮る場面</h2>
+<p>どの撮り方も同じ場面で説明します。東京で、2027年7月1日の<strong>日の入りの1時間前から、翌朝の日の出の1時間後まで</strong>撮ります。カメラは<strong>日の出の方向</strong>に向け、昇る太陽を直接写します。</p>
+<figure class="diagram"><img src="images/qs-scene.ja.svg" width="740" height="460" loading="lazy" alt="18時から翌5時30分までの撮影の帯。日中撮影、夜間前移行、夜間撮影、夜間後移行、朝日撮影、日中撮影の順に並ぶ。下に方位磁石があり、カメラが北から約60度の日の出の方向を向いている"><figcaption><strong>撮影開始 18:00、撮影終了 翌5:30。</strong>日の入りは19時ごろ、日の出は4時30分ごろです。帯は、アプリが割り当てる撮影制御方法の目安です。</figcaption></figure>
+<ul>
+  <li>使うひな形「<strong>星景(日の出含む)</strong>」は、朝日撮影を<strong>使用する</strong>になっています。日の出の前後は、太陽の色を残す暗めの露出で撮ります（<a href="manual-concepts.jp.html">4章</a>）。</li>
+  <li>実際に撮るときは、日付と撮影場所を撮る日と場所に置き換えてください。日の入り・日の出の時刻は、撮影計画の<strong>概要スケジュール</strong>で確かめられます。</li>
+</ul>
+
+<p class="qs-hint">画面の<span class="qs-red">赤い枠</span>が押すところです。画像をタップすると大きく表示します。</p>
+
+<h2 id="quick-phone">スマホのカメラで撮る</h2>
+<p>スマホのカメラ用のひな形は、初めてアプリを開いたときに自動で作られます。最初の撮影計画も、そのひな形からスマホのカメラで作られています。<strong>時刻と向きを決めて、撮影を始めるだけです。</strong></p>
+<ol class="flow">
+  <li><img src="images/qs-ico-plan.svg" width="64" height="64" alt="">
+    <div><span class="t">最初の撮影計画を開く</span>
+    <p>アプリを開くと<strong>撮影計画</strong>の画面になり、「<strong>Pixel 6 広角 24mm 星景(日の出含む)</strong>」のような計画が選ばれています（名前はスマホの機種とカメラによって変わります）。</p></div></li>
+  <li><img src="images/qs-ico-clock.svg" width="64" height="64" alt="">
+    <div><span class="t">撮影開始・撮影終了の時刻を決める</span>
+    <p><strong>撮影開始</strong>の日付と時刻をタップして <strong>2027/07/01 18:00</strong> に、<strong>撮影終了</strong>の時刻を <strong>5:30</strong> にします。撮影終了の日付は自動で翌日になります。</p>
+    <p><strong>撮影場所</strong>が撮る場所になっているかも確かめます。違うときは<strong>＋ 現在地</strong>などで直します（<a href="manual-plan.jp.html">5章</a>）。</p>
+    <div class="qs-shots"><a href="images/qs-phone-time.ja.webp"><img src="images/qs-phone-time.ja.webp" width="806" height="1791" loading="lazy" alt="撮影計画の概要。撮影開始の日付と時刻、撮影終了の時刻に印"></a></div></div></li>
+  <li><img src="images/qs-ico-compass.svg" width="64" height="64" alt="">
+    <div><span class="t">日の出の方向を確かめる</span>
+    <p><strong>構図</strong>のページの撮影シミュレーションで、時刻を日の出のころにすると、太陽が出る位置が分かります。画像をスライドして太陽が画面に入るようにすると、方位磁石がその方向を示します（<a href="manual-plan.jp.html#simulation">撮影シミュレーション</a>）。</p>
+    <div class="qs-shots"><a href="images/qs-phone-dir.ja.webp"><img src="images/qs-phone-dir.ja.webp" width="806" height="1791" loading="lazy" alt="構図のページ。時刻のスライダー、日時、撮影方向と方位磁石に印。太陽が画面に入っている"></a></div></div></li>
+  <li><img src="images/qs-ico-tripod.svg" width="64" height="64" alt="">
+    <div><span class="t">スマホを三脚に固定して向ける</span>
+    <p>スマホを三脚に固定し、日の出の方向に向けます。一晩撮るので、モバイルバッテリーをつないでおきます。</p></div></li>
+  <li><img src="images/qs-ico-rec.svg" width="64" height="64" alt="">
+    <div><span class="t">撮影を始める</span>
+    <p>一覧の計画の左にあるアイコンをタップします。開始時刻の前は<strong>● 撮影開始待ち</strong>と表示され、18:00 に撮影が始まります。アプリは閉じてかまいません（<a href="manual-phone.jp.html">7章</a>）。</p>
+    <div class="qs-shots"><a href="images/qs-phone-start.ja.webp"><img src="images/qs-phone-start.ja.webp" width="806" height="1791" loading="lazy" alt="撮影計画の一覧。計画の左の撮影開始のアイコンに印"></a></div></div></li>
+</ol>
+
+<h2 id="quick-camera">スマホからデジタルカメラで撮る</h2>
+<p>Canon <strong>EOS R50 V</strong> とシグマのレンズ <strong>12mm F1.4 DC DN | Contemporary</strong>（RF マウント）を例に説明します。カメラをスマホのテザリングにつなぎ、スマホがカメラを制御します。</p>
+<figure class="diagram"><img src="images/qs-tether.ja.svg" width="740" height="255" loading="lazy" alt="EOS R50 V がスマホのテザリングに Wi-Fi でつながり、スマホがカメラを制御している図"><figcaption>カメラはスマホのテザリングに Wi-Fi でつなぎます。撮影中は、スマホをカメラのそばに置いておきます。</figcaption></figure>
+<ol class="flow">
+  <li><img src="images/qs-ico-addon.svg" width="64" height="64" alt="">
+    <div><span class="t">機能拡張を追加する</span>
+    <p><strong>メニュー → 機能拡張</strong>を開き、「<strong>デジタルカメラで撮影する</strong>」の<strong>無料で機能拡張する</strong>を押します。説明を読んで<strong>了解して機能拡張する</strong>を押すと追加されます。2027年4月30日までは無料です（<a href="manual-addons.jp.html">12章</a>）。</p>
+    <div class="qs-shots"><a href="images/qs-addon-1.ja.webp"><img src="images/qs-addon-1.ja.webp" width="806" height="1791" loading="lazy" alt="機能拡張の画面。まだ何も追加していない。デジタルカメラで撮影するの「無料で機能拡張する」に印"></a><a href="images/qs-addon-2.ja.webp"><img src="images/qs-addon-2.ja.webp" width="806" height="1791" loading="lazy" alt="デジタルカメラで撮影するの確認。後で有料になることの説明が出ている。「了解して機能拡張する」に印"></a></div></div></li>
+  <li><img src="images/qs-ico-camera.svg" width="64" height="64" alt="">
+    <div><span class="t">カメラとレンズを登録する</span>
+    <p><strong>メニュー → 所持カメラ → ＋ 新規カメラ追加</strong>で EOS R50 V にチェックを入れ、<strong>←</strong> で戻ります。初めてキヤノンのカメラを追加するときは「<strong>キヤノン製カメラをお使いになる前に</strong>」が出るので、読んで<strong>同意して続ける</strong>を押します。</p>
+    <p>続けて、EOS R50 V の<strong>組み合わせるレンズ(先頭が初期値)</strong>の<strong>＋ 新規レンズ追加</strong>を押し、<strong>＋ 一覧に無いレンズから選ぶ</strong>で <strong>Sigma</strong> の <strong>12mm F1.4 DC DN | Contemporary</strong> にチェックを入れて、<strong>←</strong> で戻ります。</p>
+    <div class="qs-shots"><a href="images/qs-cam-add.ja.webp"><img src="images/qs-cam-add.ja.webp" width="806" height="1791" loading="lazy" alt="所持カメラの画面。＋ 新規カメラ追加に印"></a><a href="images/qs-cam-pick.ja.webp"><img src="images/qs-cam-pick.ja.webp" width="806" height="1791" loading="lazy" alt="カメラ追加の画面。EOS R50 V にチェックを入れて印"></a><a href="images/qs-cam-consent.ja.webp"><img src="images/qs-cam-consent.ja.webp" width="806" height="1791" loading="lazy" alt="キヤノン製カメラをお使いになる前に、の画面。同意して続けるに印"></a><a href="images/qs-cam-lens1.ja.webp"><img src="images/qs-cam-lens1.ja.webp" width="806" height="1791" loading="lazy" alt="組み合わせるレンズを選択。＋ 一覧に無いレンズから選ぶに印"></a><a href="images/qs-cam-lens2.ja.webp"><img src="images/qs-cam-lens2.ja.webp" width="806" height="1791" loading="lazy" alt="レンズ追加の画面。Sigma の 12mm F1.4 DC DN | Contemporary にチェックを入れて印"></a></div></div></li>
+  <li><img src="images/qs-ico-template.svg" width="64" height="64" alt="">
+    <div><span class="t">ひな形を作る</span>
+    <p>同じ画面の<strong>このカメラとレンズでひな形を作る</strong>を押します。「<strong>EOS R50 V 12mm 星景(日の出含む)</strong>」などのひな形ができます（12mm はレンズの焦点距離です）。</p>
+    <div class="qs-shots"><a href="images/qs-cam-tpl.ja.webp"><img src="images/qs-cam-tpl.ja.webp" width="806" height="1791" loading="lazy" alt="所持カメラの EOS R50 V。このカメラとレンズでひな形を作るに印"></a></div></div></li>
+  <li><img src="images/qs-ico-plan.svg" width="64" height="64" alt="">
+    <div><span class="t">ひな形から撮影計画を作る</span>
+    <p><strong>メニュー → 撮影計画 → ＋ 新規撮影計画</strong>で計画を足し、<strong>概要</strong>のページの一番下の<strong>ひな形で更新</strong>で「EOS R50 V 12mm 星景(日の出含む)」を選びます。カメラとレンズが EOS R50 V と 12mm に変わり、計画の名前も「新規撮影計画」からひな形の名前に変わります。</p>
+    <div class="qs-shots"><a href="images/qs-cam-new.ja.webp"><img src="images/qs-cam-new.ja.webp" width="806" height="1791" loading="lazy" alt="撮影計画。＋ 新規撮影計画と、ひな形で更新に印"></a><a href="images/qs-cam-tplpick.ja.webp"><img src="images/qs-cam-tplpick.ja.webp" width="806" height="1791" loading="lazy" alt="ひな形で更新の一覧。EOS R50 V 12mm 星景(日の出含む)に印"></a></div></div></li>
+  <li><img src="images/qs-ico-clock.svg" width="64" height="64" alt="">
+    <div><span class="t">時刻と向きを決める</span>
+    <p>スマホのカメラと同じように、撮影開始を <strong>2027/07/01 18:00</strong>、撮影終了を <strong>5:30</strong> にし、撮影場所を確かめます。<strong>構図</strong>のページで日の出の方向を確かめ、カメラを三脚に固定してそちらに向けます。</p>
+    <div class="qs-shots"><a href="images/qs-cam-time.ja.webp"><img src="images/qs-cam-time.ja.webp" width="806" height="1791" loading="lazy" alt="EOS R50 V の撮影計画。撮影開始と撮影終了の時刻に印"></a></div></div></li>
+  <li><img src="images/qs-ico-tether.svg" width="64" height="64" alt="">
+    <div><span class="t">スマホのテザリングをオンにする</span>
+    <p>スマホの設定で、テザリング（Wi-Fi アクセスポイント）をオンにします。</p></div></li>
+  <li><img src="images/qs-ico-camwifi.svg" width="64" height="64" alt="">
+    <div><span class="t">カメラの Wi-Fi をテザリングにつなぐ</span>
+    <p>カメラの Wi-Fi を CCAPI で使えるように設定し、スマホのテザリングにつなぎます。設定の手順は、<a href="https://cam.start.canon/ja/">キヤノンの使用説明書サイト</a>で EOS R50 V の説明書の「Camera Control API（CCAPI）」をご覧ください。カメラは静止画の <strong>M</strong> にし、ピントを合わせておきます（<a href="manual-camera.jp.html#camera-prep">カメラの準備</a>）。</p></div></li>
+  <li><img src="images/qs-ico-rec.svg" width="64" height="64" alt="">
+    <div><span class="t">撮影を始める</span>
+    <p>一覧の計画の左にあるアイコンをタップします。撮影が始まると、最初に露出を合わせるための試し撮りを数枚します（<a href="manual-camera.jp.html#testshots">撮影前の試し撮り</a>）。撮影が終わるまで、カメラには触れないでください。</p>
+    <div class="qs-shots"><a href="images/qs-cam-start.ja.webp"><img src="images/qs-cam-start.ja.webp" width="806" height="1791" loading="lazy" alt="撮影計画の一覧。EOS R50 V の計画の撮影開始のアイコンに印"></a></div></div></li>
+</ol>
+
+<h2 id="quick-edge">外部端末からデジタルカメラで撮る</h2>
+<p><strong>M5StickS3</strong> を外部端末に使い、前の節の EOS R50 V で撮ります。カメラは外部端末の Wi-Fi につなぎ、外部端末がカメラを制御します。撮影が始まったあとは、スマホが離れても撮影を続けます。スマホのテザリングは要りません。</p>
+<figure class="diagram"><img src="images/qs-edge.ja.svg" width="740" height="275" loading="lazy" alt="スマホと M5StickS3 が Bluetooth でつながり、EOS R50 V が M5StickS3 の Wi-Fi につながって、M5StickS3 がカメラを制御している図"><figcaption>スマホと外部端末は Bluetooth、カメラは外部端末の Wi-Fi（<strong>TLP-Edge-…</strong>）につなぎます。</figcaption></figure>
+<ol class="flow">
+  <li><img src="images/qs-ico-addon.svg" width="64" height="64" alt="">
+    <div><span class="t">機能拡張を追加する</span>
+    <p><strong>メニュー → 機能拡張</strong>で、「デジタルカメラで撮影する」に続けて「<strong>外部端末でカメラを制御する</strong>」の<strong>無料で機能拡張する</strong>を押し、<strong>了解して機能拡張する</strong>を押します（<a href="manual-addons.jp.html">12章</a>）。</p>
+    <div class="qs-shots"><a href="images/qs-addon-4.ja.webp"><img src="images/qs-addon-4.ja.webp" width="806" height="1791" loading="lazy" alt="デジタルカメラで撮影するを追加したあとの機能拡張の画面。外部端末でカメラを制御するの「無料で機能拡張する」に印"></a><a href="images/qs-addon-5.ja.webp"><img src="images/qs-addon-5.ja.webp" width="806" height="1791" loading="lazy" alt="外部端末でカメラを制御するの確認。「了解して機能拡張する」に印"></a></div></div></li>
+  <li><img src="images/qs-ico-usb.svg" width="64" height="64" alt="">
+    <div><span class="t">外部端末にソフトを書き込む（初回だけ）</span>
+    <p>M5StickS3 とスマホを USB ケーブルでつなぎ、<strong>メニュー → ファームウェア書き換え(USB)</strong>の<strong>書き込む</strong>を押します。ボタンは、外部端末をつなぐと押せるようになります（<a href="manual-edge.jp.html">9章</a>）。</p>
+    <div class="qs-shots"><a href="images/qs-edge-fw.ja.webp"><img src="images/qs-edge-fw.ja.webp" width="806" height="1791" loading="lazy" alt="ファームウェア書き換え(USB)の画面。書き込むに印（外部端末をつなぐと押せます）"></a></div></div></li>
+  <li><img src="images/qs-ico-qr.svg" width="64" height="64" alt="">
+    <div><span class="t">外部端末を登録する</span>
+    <p><strong>メニュー → 端末設定 → ＋ 新規端末</strong>。M5StickS3 に出る QR コードを<strong>端末のQRをスキャン</strong>で読み取り、名前を入れて<strong>設定を送信</strong>を押します。表示される外部端末の Wi-Fi の SSID（<strong>TLP-Edge-…</strong>）とパスワードを控えておきます。</p>
+    <div class="qs-shots"><a href="images/qs-edge-new.ja.webp"><img src="images/qs-edge-new.ja.webp" width="806" height="1791" loading="lazy" alt="端末設定の画面。＋ 新規端末に印"></a><a href="images/qs-edge-qr.ja.webp"><img src="images/qs-edge-qr.ja.webp" width="806" height="1791" loading="lazy" alt="端末設定の画面。端末のQRをスキャンと設定を送信に印"></a></div></div></li>
+  <li><img src="images/qs-ico-camwifi.svg" width="64" height="64" alt="">
+    <div><span class="t">カメラの Wi-Fi を外部端末につなぐ</span>
+    <p>カメラの CCAPI の接続先を、控えた外部端末の Wi-Fi にします。外部端末の Wi-Fi は 2.4GHz です。スマホは外部端末の Wi-Fi にはつなぎません（<a href="manual-edge.jp.html#edge-network">ネットワーク</a>）。</p></div></li>
+  <li><img src="images/qs-ico-switch.svg" width="64" height="64" alt="">
+    <div><span class="t">撮影計画の制御端末を外部端末にする</span>
+    <p><a href="#quick-camera">前の節</a>で作った EOS R50 V の撮影計画を開き、<strong>制御端末</strong>を登録した外部端末（図では <strong>Edge00</strong>）に変えます。時刻、撮影場所、向きは前の節と同じです。</p>
+    <div class="qs-shots"><a href="images/qs-edge-ctrl.ja.webp"><img src="images/qs-edge-ctrl.ja.webp" width="806" height="1791" loading="lazy" alt="撮影計画の制御端末の選択。Edge00 に印"></a></div></div></li>
+  <li><img src="images/qs-ico-rec.svg" width="64" height="64" alt="">
+    <div><span class="t">撮影を始める</span>
+    <p>一覧の計画の左にあるアイコンをタップします。撮影計画が外部端末に送られ、外部端末が撮影します。スマホは Bluetooth の届く範囲にあれば進み具合を表示し、離れても撮影は続きます。外部端末にもカメラにも、一晩もつ電源をつないでおきます。</p></div></li>
+</ol>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-start.jp.html"><small>前の章</small>1. はじめに</a>
+  <a class="next" rel="next" href="manual-permissions.jp.html"><small>次の章</small>3. 初回起動と権限</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.jp.html">TwyLapse</a>
+    <a href="../privacy.jp.html">プライバシーポリシー</a>
+    <a href="../terms.jp.html">利用規約</a>
+    <a href="../legal.jp.html">特定商取引法に基づく表記</a>
+    <a href="../support.jp.html">サポート</a>
+  </div>
+</footer>
+
+</body>
+</html>

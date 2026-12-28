@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How TwyLapse plans a night - TwyLapse manual</title>
+<meta name="description" content="TwyLapse manual: Shoot plans, capture controls and templates">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-concepts.html">
+<link rel="alternate" hreflang="ja" href="manual-concepts.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.html">TwyLapse</a>
+      <a href="manual.html">Manual</a>
+      <a href="technical.html">Technical notes</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+    <a class="lang" href="manual-concepts.jp.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.html">Contents</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.html">1. Before you start</a></summary><ul><li><a href="manual-start.html#start-what-you-need">What you need</a></li><li><a href="manual-start.html#start-which-way-shoot">Which way to shoot?</a></li><li><a href="manual-start.html#menu">The menu</a></li></ul></details></li>
+    <li><details><summary><a href="manual-quick.html">2. Quick start</a></summary><ul><li><a href="manual-quick.html#quick-scene">The scene in this chapter</a></li><li><a href="manual-quick.html#quick-phone">Shooting with the phone camera</a></li><li><a href="manual-quick.html#quick-camera">Shooting with a digital camera from the phone</a></li><li><a href="manual-quick.html#quick-edge">Shooting with a digital camera from an external device</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.html">3. First launch and permissions</a></li>
+    <li><details open><summary><a href="manual-concepts.html" aria-current="page">4. How TwyLapse plans a night</a></summary><ul><li><a href="#concepts-shoot-plan">Shoot plan</a></li><li><a href="#concepts-capture-control">Capture control</a></li><li><a href="#concepts-templates">Templates</a></li></ul></details></li>
+    <li><details><summary><a href="manual-plan.html">5. Making a shoot plan</a></summary><ul><li><a href="manual-plan.html#plan-start-end">Start and End</a></li><li><a href="manual-plan.html#plan-location">Location</a></li><li><a href="manual-plan.html#plan-camera-lens">Camera and lens</a></li><li><a href="manual-plan.html#plan-controller">Controller</a></li><li><a href="manual-plan.html#plan-interval">Interval</a></li><li><a href="manual-plan.html#plan-shoot-in-landscape">Shoot in landscape</a></li><li><a href="manual-plan.html#plan-schedule-overview-capture-controls">Schedule overview and capture controls</a></li><li><a href="manual-plan.html#plan-direction-elevation">Direction and elevation</a></li><li><a href="manual-plan.html#schedule">Schedule (evening and morning twilight)</a></li><li><a href="manual-plan.html#wb">White balance</a></li><li><a href="manual-plan.html#simulation">Framing</a></li><li><a href="manual-plan.html#plan-output">Output (phone camera)</a></li></ul></details></li>
+    <li><details><summary><a href="manual-exposure.html">6. Adjusting the exposure</a></summary><ul><li><a href="manual-exposure.html#exposure-night">Night</a></li><li><a href="manual-exposure.html#exposure-sunset-sunrise">Sunset and Sunrise</a></li><li><a href="manual-exposure.html#exposure-daytime">Daytime</a></li><li><a href="manual-exposure.html#exposure-limits-range">Exposure limits and range</a></li><li><a href="manual-exposure.html#exposure-smoothing">Exposure smoothing</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.html">7. Shooting with the phone camera</a></li>
+    <li><details><summary><a href="manual-camera.html">8. Shooting with a digital camera (Canon, Sony)</a></summary><ul><li><a href="manual-camera.html#models">Supported cameras</a></li><li><a href="manual-camera.html#camera-prep">Prepare the camera (all makers)</a></li><li><a href="manual-camera.html#camera-prepare-canon-camera">Prepare a Canon camera</a></li><li><a href="manual-camera.html#camera-prepare-sony-camera">Prepare a Sony camera</a></li><li><a href="manual-camera.html#camera-connect">Connect</a></li><li><a href="manual-camera.html#credentials">Keeping the camera login safe</a></li><li><a href="manual-camera.html#unsupported">Camera settings TwyLapse does not support</a></li><li><a href="manual-camera.html#camera-shoot">Shoot</a></li><li><a href="manual-camera.html#camera-several-cameras">Several cameras</a></li></ul></details></li>
+    <li><details><summary><a href="manual-edge.html">9. Using an external device</a></summary><ul><li><a href="manual-edge.html#connections">How things connect</a></li><li><a href="manual-edge.html#edge-models">CoreS3 and StickS3 compared</a></li><li><a href="manual-edge.html#sdcard">SD card (CoreS3)</a></li><li><a href="manual-edge.html#edge-write-software">Write the software (first time)</a></li><li><a href="manual-edge.html#edge-register-device">Register the device</a></li><li><a href="manual-edge.html#edge-network">Network</a></li><li><a href="manual-edge.html#ap-only">When the phone joins the device’s Wi-Fi (AP only)</a></li><li><a href="manual-edge.html#edge-shoot">Shoot</a></li><li><a href="manual-edge.html#edge-power">When the external device loses power</a></li><li><a href="manual-edge.html#edge-backlight">When the screen stays dark (CoreS3)</a></li></ul></details></li>
+    <li><details><summary><a href="manual-after.html">10. After the shoot</a></summary><ul><li><a href="manual-after.html#report">Capture reports</a></li><li><a href="manual-after.html#after-activity-history-logs">Activity history and logs</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.html">11. Messages and troubleshooting</a></summary><ul><li><a href="manual-trouble.html#trouble-when-shoot-starts">When a shoot starts</a></li><li><a href="manual-trouble.html#trouble-during-shoot-camera">During a shoot: the camera</a></li><li><a href="manual-trouble.html#trouble-phone">The phone</a></li><li><a href="manual-trouble.html#trouble-external-device">External device</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.html">12. Add-ons (free early-access period)</a></summary><ul><li><a href="manual-addons.html#paid">Paid from May 1, 2027</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.html">13. Other settings</a></li>
+    <li class="leaf"><a href="manual.html#support">Support</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="Show or hide the contents. Drag to change the height"><span class="toc-grip"></span><span class="toc-label"><b>Contents</b> 4. How TwyLapse plans a night</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="concepts">4. How TwyLapse plans a night</h1>
+<p>Three ideas are enough to use the app.</p>
+
+<h2 id="concepts-shoot-plan">Shoot plan</h2>
+<p>One shoot: when, where, which way the camera points, which camera and lens, and the interval. From the time and place the app works out the sun’s altitude and builds a <strong>schedule</strong>.</p>
+
+<h2 id="concepts-capture-control">Capture control</h2>
+<p>The schedule is a chain of time slots. Each slot has a <strong>capture control</strong> — the rule for its exposure.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Capture control</th><th>Exposure</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Daytime</strong></td><td>Auto (metered)</td><td>While it is light</td></tr>
+    <tr><td><strong>Sunset</strong></td><td>Auto, usually darker (negative EV) to keep the color of the sun</td><td>When shooting the sun directly around sunset</td></tr>
+    <tr><td><strong>Into the night</strong></td><td>Auto, gradually approaching the night exposure</td><td>Evening twilight (inserted automatically)</td></tr>
+    <tr><td><strong>Night</strong></td><td>Fixed — the same all night</td><td>When the sun is far enough below the horizon</td></tr>
+    <tr><td><strong>Out of the night</strong></td><td>Auto, starting from the night exposure and lowering it as the sky brightens</td><td>Morning twilight (inserted automatically)</td></tr>
+    <tr><td><strong>Sunrise</strong></td><td>Auto, usually darker</td><td>When shooting the sun directly around sunrise</td></tr>
+  </tbody>
+</table>
+</div>
+<p>You decide for each plan whether to use Sunset and Sunrise (<strong>Used</strong> / <strong>Not used</strong> in the schedule). If not used, that stretch is Daytime. The app does not change the exposure based on the direction, or on whether the sun or the moon is in the frame.</p>
+<p>For example, to capture the rising sun itself, check the sunrise direction in the shoot simulation on the <strong>Framing</strong> page, point the camera that way, and set Sunrise to <strong>Used</strong> in the plan. That stretch is then shot with its own exposure settings (such as darker compensation to keep the color of the sun) instead of Daytime’s. Sunsets work the same way.</p>
+
+<h2 id="concepts-templates">Templates</h2>
+<ul>
+  <li><strong>Plan templates</strong> (Menu → <strong>Plan templates</strong>): a saved plan to start from, such as “Starscape (with sunrise)”. Make your own with <strong>Save as template</strong> in a plan’s ⋮ menu.</li>
+  <li><strong>Control templates</strong> (Menu → <strong>Control templates</strong>): templates of the Night, Sunset, Sunrise and Daytime capture controls. A plan made with <strong>+ New shoot plan</strong> takes the ones marked <strong>Use as default</strong>; a plan made from a plan template takes the capture controls in that template. Changing a plan does not change the templates.</li>
+</ul>
+
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-templates.en.png" width="806" height="1791" loading="lazy" alt="The plan templates screen: the list of templates at the top, the selected template below"></figure>
+  <div>
+    <p><strong>Menu → Plan templates</strong> shows the templates at the top and the selected one below; edit it just like a plan. Templates for the phone camera are ready from the start, in the app’s language.</p>
+  </div>
+</div>
+
+<figure class="diagram"><img src="images/templates.en.svg" width="520" height="622" style="max-width:520px" loading="lazy" alt="A shoot plan is made from a plan template, each time slot of its schedule has a capture control, and a plan made with + New shoot plan takes the default control templates"></figure>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-permissions.html"><small>Previous</small>3. First launch and permissions</a>
+  <a class="next" rel="next" href="manual-plan.html"><small>Next</small>5. Making a shoot plan</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.html">TwyLapse</a>
+    <a href="../privacy.html">Privacy policy</a>
+    <a href="../terms.html">Terms of use</a>
+    <a href="../legal.html">Legal notice</a>
+    <a href="../support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>

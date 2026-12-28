@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外部端末を使う - TwyLapse 取扱説明書</title>
+<meta name="description" content="TwyLapse 取扱説明書: ソフトの書き込み、端末の登録、ネットワーク、電源">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-edge.html">
+<link rel="alternate" hreflang="ja" href="manual-edge.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.jp.html">TwyLapse</a>
+      <a href="manual.jp.html">取扱説明書</a>
+      <a href="technical.jp.html">技術資料</a>
+      <a href="../privacy.jp.html">プライバシー</a>
+    </nav>
+    <a class="lang" href="manual-edge.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="目次">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.jp.html">目次</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.jp.html">1. はじめに</a></summary><ul><li><a href="manual-start.jp.html#start-what-you-need">必要なもの</a></li><li><a href="manual-start.jp.html#start-which-way-shoot">どの撮り方にするか</a></li><li><a href="manual-start.jp.html#menu">メニュー</a></li></ul></details></li>
+    <li><details><summary><a href="manual-quick.jp.html">2. 簡単な始め方</a></summary><ul><li><a href="manual-quick.jp.html#quick-scene">この章で撮る場面</a></li><li><a href="manual-quick.jp.html#quick-phone">スマホのカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-camera">スマホからデジタルカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-edge">外部端末からデジタルカメラで撮る</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.jp.html">3. 初回起動と権限</a></li>
+    <li><details><summary><a href="manual-concepts.jp.html">4. 一晩の計画の考え方</a></summary><ul><li><a href="manual-concepts.jp.html#concepts-shoot-plan">撮影計画</a></li><li><a href="manual-concepts.jp.html#concepts-capture-control">撮影制御方法</a></li><li><a href="manual-concepts.jp.html#concepts-templates">ひな形</a></li></ul></details></li>
+    <li><details><summary><a href="manual-plan.jp.html">5. 撮影計画を作る</a></summary><ul><li><a href="manual-plan.jp.html#plan-start-end">撮影開始・撮影終了</a></li><li><a href="manual-plan.jp.html#plan-location">撮影場所</a></li><li><a href="manual-plan.jp.html#plan-camera-lens">カメラ・レンズ</a></li><li><a href="manual-plan.jp.html#plan-controller">制御端末</a></li><li><a href="manual-plan.jp.html#plan-interval">撮影周期</a></li><li><a href="manual-plan.jp.html#plan-shoot-in-landscape">横向きで撮る(ランドスケープ)</a></li><li><a href="manual-plan.jp.html#plan-schedule-overview-capture-controls">概要スケジュール・撮影制御方法</a></li><li><a href="manual-plan.jp.html#plan-direction-elevation">撮影方向と仰角</a></li><li><a href="manual-plan.jp.html#schedule">スケジュール（夕方の薄明・朝の薄明）</a></li><li><a href="manual-plan.jp.html#wb">ホワイトバランス</a></li><li><a href="manual-plan.jp.html#simulation">構図</a></li><li><a href="manual-plan.jp.html#plan-output">出力設定（スマホのカメラ）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-exposure.jp.html">6. 露出を調整する</a></summary><ul><li><a href="manual-exposure.jp.html#exposure-night">夜間撮影</a></li><li><a href="manual-exposure.jp.html#exposure-sunset-sunrise">夕日撮影・朝日撮影</a></li><li><a href="manual-exposure.jp.html#exposure-daytime">日中撮影</a></li><li><a href="manual-exposure.jp.html#exposure-limits-range">露出限界、範囲</a></li><li><a href="manual-exposure.jp.html#exposure-smoothing">露出平滑化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.jp.html">7. スマホのカメラで撮る</a></li>
+    <li><details><summary><a href="manual-camera.jp.html">8. デジタルカメラで撮る（Canon・Sony）</a></summary><ul><li><a href="manual-camera.jp.html#models">対応機種</a></li><li><a href="manual-camera.jp.html#camera-prep">カメラの準備（共通）</a></li><li><a href="manual-camera.jp.html#camera-prepare-canon-camera">Canon のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-prepare-sony-camera">Sony のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-connect">接続</a></li><li><a href="manual-camera.jp.html#credentials">カメラの認証情報を守るために</a></li><li><a href="manual-camera.jp.html#unsupported">対応していないカメラの設定</a></li><li><a href="manual-camera.jp.html#camera-shoot">撮影</a></li><li><a href="manual-camera.jp.html#camera-several-cameras">複数台のカメラ</a></li></ul></details></li>
+    <li><details open><summary><a href="manual-edge.jp.html" aria-current="page">9. 外部端末を使う</a></summary><ul><li><a href="#connections">つなぎ方の図</a></li><li><a href="#edge-models">CoreS3 と StickS3 の違い</a></li><li><a href="#sdcard">SD カード（CoreS3）</a></li><li><a href="#edge-write-software">ソフトを書き込む（初回）</a></li><li><a href="#edge-register-device">端末を登録する</a></li><li><a href="#edge-network">ネットワーク</a></li><li><a href="#ap-only">スマホが外部端末の Wi-Fi につながったとき（AP専用）</a></li><li><a href="#edge-shoot">撮影</a></li><li><a href="#edge-power">外部端末の電源が切れたとき</a></li><li><a href="#edge-backlight">画面が点かなくなったとき（CoreS3）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-after.jp.html">10. 撮影のあとで</a></summary><ul><li><a href="manual-after.jp.html#report">撮影レポート</a></li><li><a href="manual-after.jp.html#after-activity-history-logs">操作履歴とログ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.jp.html">11. メッセージと困ったとき</a></summary><ul><li><a href="manual-trouble.jp.html#trouble-when-shoot-starts">撮影を始めるとき</a></li><li><a href="manual-trouble.jp.html#trouble-during-shoot-camera">撮影中：カメラ</a></li><li><a href="manual-trouble.jp.html#trouble-phone">スマホ</a></li><li><a href="manual-trouble.jp.html#trouble-external-device">外部端末</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.jp.html">12. 機能拡張（先行無料期間）</a></summary><ul><li><a href="manual-addons.jp.html#paid">2027年5月1日からの有料化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.jp.html">13. その他の設定</a></li>
+    <li class="leaf"><a href="manual.jp.html#support">サポート</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="目次を表示する・隠す。上下に動かすと高さが変わります"><span class="toc-grip"></span><span class="toc-label"><b>目次</b> 9. 外部端末を使う</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="edge">9. 外部端末を使う</h1>
+<p>外部端末（M5Stack CoreS3 / M5StickS3）はカメラのそばで撮影を進めます。撮影が始まったあとは、スマホと外部端末の通信が途切れても、外部端末が撮影を続けます。機能拡張「<strong>外部端末でカメラを制御する</strong>」が必要です。カメラは外部端末の Wi-Fi につなぎ、スマホと外部端末は Bluetooth で通信します。</p>
+
+<h2 id="connections">つなぎ方の図</h2>
+<p>どのつなぎ方でも、カメラを制御する機器は1台です。つなぎ方によって、その機器が変わります。</p>
+<figure class="diagram"><img src="images/conn-edge.ja.svg" width="740" height="275" loading="lazy" alt="スマホと外部端末が Bluetooth でつながり、外部端末とカメラが Wi-Fi でつながっている図"><figcaption><strong>外部端末で撮る。</strong>スマホと外部端末は Bluetooth、カメラは外部端末の Wi-Fi につなぎます。カメラを制御するのは外部端末なので、スマホとの通信が途切れても撮影を続けます。</figcaption></figure>
+<figure class="diagram"><img src="images/conn-ap-only.ja.svg" width="740" height="275" loading="lazy" alt="スマホとカメラが外部端末の Wi-Fi につながり、スマホがカメラを制御している図"><figcaption><strong>スマホが外部端末の Wi-Fi につながったとき（<a href="#ap-only">AP専用</a>）。</strong>カメラを制御するのはスマホです。外部端末は Wi-Fi を作るだけで、撮影はしません。</figcaption></figure>
+<figure class="diagram"><img src="images/conn-router.ja.svg" width="740" height="255" loading="lazy" alt="スマホとカメラがトラベルルーターにつながり、スマホがカメラを制御している図"><figcaption><strong>トラベルルーターを使う。</strong>スマホとカメラをトラベルルーターにつなぎ、スマホがカメラを制御します。最も安定します。</figcaption></figure>
+<figure class="diagram"><img src="images/conn-tether.ja.svg" width="740" height="275" loading="lazy" alt="カメラがスマホのテザリングにつながり、スマホがカメラを制御している図"><figcaption><strong>スマホのテザリングを使う。</strong>カメラをスマホのテザリングにつなぎ、スマホがカメラを制御します。</figcaption></figure>
+
+<h2 id="edge-models">CoreS3 と StickS3 の違い</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>M5Stack CoreS3</th><th>M5StickS3</th></tr></thead>
+  <tbody>
+    <tr><td><strong>保存先</strong></td><td>SD カードを入れるとそこに保存します。入れないときは内部のフラッシュ ROM です</td><td>内部のフラッシュ ROM（SD カードはありません）</td></tr>
+    <tr><td><strong>容量</strong></td><td>SD カードなら、デバッグ用の大きなログも保存できます</td><td>小さいので大きなログは保存できませんが、ふつうの撮影には十分です</td></tr>
+    <tr><td><strong>時計（RTC）</strong></td><td>内蔵</td><td>なし。M5Stack の <strong>Unit RTC</strong> モジュールを Port A につなげば使えます</td></tr>
+    <tr><td><strong>電池が切れたあと</strong></td><td>時刻を保っているので、モバイルバッテリーなどで給電すれば撮影のスケジュールを続けられます</td><td>時刻が分からなくなります。給電しても時計が正しくないので、撮影計画は正しく動きません</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><strong>CoreS3</strong> にはカメラや加速度センサーも載っていますが、TwyLapse では使いません。TwyLapse にはオーバースペックかもしれません。</li>
+  <li><strong>StickS3</strong> の時刻は、TwyLapse を開いたスマホを近くに持っていけば送れます。スマホを近くに置かない撮影で電池切れに備えるなら、<strong>Unit RTC</strong> をつないでください。電池が切れても時計を保てます。</li>
+  <li>認証を設定したカメラは、どちらの端末でも、電源が切れたあとの再開にスマホが要ります（<a href="#edge-power">外部端末の電源が切れたとき</a>）。</li>
+</ul>
+
+<h2 id="sdcard">SD カード（CoreS3）</h2>
+<p>CoreS3 に SD カードを入れるときは、<strong>容量が 32GB 以下の SD カードまたは SDHC カード</strong>を使ってください。SDXC カード（64GB 以上）は使えません。カードは、SD アソシエーションが推奨するフォーマットのものを使ってください。TwyLapse にはフォーマットの機能はありません。市販の SD カードの多くは、買ったときから SD アソシエーションのフォーマットになっています。自分でフォーマットし直すときは、パソコンで SD アソシエーションの「SD メモリカードフォーマッター」を使ってください。</p>
+
+<h2 id="edge-write-software">ソフトを書き込む（初回）</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-firmware.ja.png" width="806" height="1791" loading="lazy" alt="ファームウェア書き換え(USB)の画面。調べる、書き込む、設定を消すのボタン"></figure>
+  <div>
+    <ol>
+      <li>外部端末とスマホを USB ケーブルでつなぎます（端末側は USB-C。充電専用ケーブルでは動きません）。</li>
+      <li><strong>メニュー → ファームウェア書き換え(USB)</strong>。<strong>調べる</strong>は何も書き込まずに端末を確認し、<strong>書き込む</strong>でソフトを書き込みます。</li>
+      <li>ダウンロードモードに入れないときは、M5StickS3 は電源ボタンを2秒ほど長押しして、LED が点滅することを確認してください。M5Stack CoreS3 はリセットボタンを4秒ほど長押しして、LED が点灯することを確認してください。</li>
+    </ol>
+    <p><strong>設定を消す</strong>は、端末名・ネットワーク設定・持ち主の登録・タイムゾーンを消して、未設定の状態に戻します。撮影計画とログ（SD カード）とソフトは残ります。消したあとは QR から設定し直してください。</p>
+  </div>
+</div>
+
+<h2 id="edge-register-device">端末を登録する</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-edge-settings.ja.png" width="806" height="1791" loading="lazy" alt="端末設定の画面。上に端末の一覧、下に AP の SSID・パスワード・チャンネル、QR のスキャン、設定を送信、ログ取得、撮影計画の掃除"></figure>
+  <div>
+    <ol>
+      <li><strong>メニュー → 端末設定 → ＋ 新規端末</strong>。</li>
+      <li>端末に QR コードが表示されます。<strong>端末のQRをスキャン</strong>で読み取ります。</li>
+      <li>名前（半角英数字）を入れ、<strong>設定を送信</strong>を押します。外部端末の Wi-Fi の SSID とパスワードも表示されます。カメラをつなぐときに使います。ふつうは変えなくてかまいません。</li>
+    </ol>
+    <p>このスマホが端末の持ち主になります。別のスマホに登録済みの端末は、先にそちらで登録を解除してください。</p>
+    <ul>
+      <li><strong>APのチャンネル</strong>：外部端末を複数台同時に使うときは、チャンネルを5以上離します（1 / 6 / 11）。屋内では家のルーターと同じ番号を避けます。端末を再起動すると反映されます。</li>
+      <li><strong>ログ取得</strong>：撮影ログ、電池のログ、スタックとヒープを端末に記録するかどうかです。次の撮影から反映されます。データが多いので、ふだんは切っておくのがおすすめです。</li>
+      <li><strong>撮影計画の掃除</strong>：このスマホには無いのに外部端末に残っている撮影計画を消します。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="edge-network">ネットワーク</h2>
+<ul>
+  <li><strong>外部端末は、いつも自分の Wi-Fi（アクセスポイント、<strong>TLP-Edge-…</strong>）を作ります。</strong>ルーターやほかの Wi-Fi にはつながりません。</li>
+  <li><strong>カメラを外部端末の Wi-Fi につなぎます。</strong>SSID とパスワードは、端末を登録するときにスマホに表示されます。<strong>端末設定</strong>で変えることもできます（空欄なら端末の既定値）。変えたときは、外部端末を再起動すると反映されるので、カメラもつなぎ直してください。</li>
+  <li><strong>スマホは外部端末の Wi-Fi にはつなぎません。</strong>スマホと外部端末は Bluetooth で通信します。スマホの Bluetooth をオンにして、<strong>付近のデバイスの権限(Bluetooth)</strong>を許可してください。</li>
+  <li>外部端末を複数台同時に使うときは、<strong>APのチャンネル</strong>を 1 / 6 / 11 のように5以上離してください。屋内では、家のルーターが使っている番号を避けてください。外部端末を再起動すると反映されます。</li>
+</ul>
+<p><strong>外部端末は 2.4GHz にだけ対応しています。</strong>外部端末の Wi-Fi も 2.4GHz です。Sony のカメラなど、Wi-Fi の設定で 2.4GHz と 5GHz の周波数帯を選べるカメラは、<strong>2.4GHz</strong> にしてください。5GHz のままでは、外部端末とつながりません。設定の場所は、お使いのカメラの説明書をご覧ください。</p>
+
+<h2 id="ap-only">スマホが外部端末の Wi-Fi につながったとき（AP専用）</h2>
+<p>外部端末の Wi-Fi にはカメラがつながっています。そこへスマホもつながって TwyLapse を使うと、スマホと外部端末が同じカメラを取り合ってしまいます（カメラは、同時に1台からしか制御できません）。そうならないように、スマホが外部端末の Wi-Fi につながった状態で TwyLapse を使うと、「<strong>… の Wi-Fi に接続しています</strong>」と表示され、どちらで撮るかを選びます。選ぶまで、スマホはカメラを探しません。外部端末はそのまま撮影を続けます。</p>
+<ul>
+  <li><strong>この Wi-Fi を離れる</strong>：スマホの Wi-Fi の設定が開きます。別の Wi-Fi に切り替えてください。外部端末はそのまま撮影を続けます。</li>
+  <li><strong>このまま使う</strong>：外部端末は撮影をやめ、アクセスポイントとしてだけ動きます（<strong>AP専用</strong>）。動いていた撮影は止まり、撮影レポートの終わり方は「<strong>スマホ接続により終了</strong>」になります。外部端末の Wi-Fi にいるカメラは、スマホから制御して撮影できます。外部端末の画面には「AccessPoint」と SSID だけが表示されます。</li>
+</ul>
+<p>スマホが外部端末の Wi-Fi を離れるか、アプリを終了すると、90 秒ほどで外部端末は元に戻ります。撮影期間中の計画は撮影を再開します（撮影レポートは別の撮影として作られます）。スマホが何度も外部端末の Wi-Fi につながってしまうときは、スマホの Wi-Fi の設定でこのネットワークを削除してください（アプリからは削除できません）。</p>
+
+<h2 id="edge-shoot">撮影</h2>
+<p>撮影計画の<strong>制御端末</strong>に外部端末を選んで開始します。撮影計画が端末に送られ、端末が単独で撮影します。スマホは Bluetooth の届く範囲にあれば進み具合を表示し、中止もできます。端末に送った撮影計画は編集できません。先に<strong>外部端末から削除</strong>してください。</p>
+
+<h2 id="edge-power">外部端末の電源が切れたとき</h2>
+<p>外部端末はカメラの認証情報を保存しません。電源が入っている間だけ持っています。そのため、<strong>認証を設定したカメラ</strong>（所持機材でユーザー名とパスワードを入れたカメラ）を外部端末で使っているときは、次のようになります。</p>
+<ul>
+  <li><strong>電池が切れたり電源を抜いたりした後は、電源をつなぎ直しただけでは撮影を再開しません。</strong>計画の表示は ✖ になり、「<strong>外部端末の電源が切れたため、カメラの認証情報がありません…</strong>」と表示されます。</li>
+  <li><strong>登録したスマホで TwyLapse を開き、外部端末に近づけてください。</strong>スマホが認証情報を自動で送り直し、外部端末は撮影を再開します。ほかの操作は要りません。</li>
+  <li>外部端末が自動で再起動しただけ（電源は切れていない）のときは、そのまま撮影を再開します。</li>
+</ul>
+<p>認証を設定していないカメラは、電源をつなぎ直すだけで撮影を再開します。一晩撮るときは、外部端末の電源が途中で切れないようにしてください。</p>
+
+<h2 id="edge-backlight">画面が点かなくなったとき（CoreS3）</h2>
+<p>CoreS3 の電源に規格を超える電圧がかかると、内部の電源 IC が異常な状態になり、画面のバックライトが点かなくなることがあります。電源ボタンを押したり USB の電源を抜き差ししたりしても戻らないときは、次の手順で復帰することがあります。</p>
+<ol>
+  <li>USB ケーブルを外します。</li>
+  <li>裏ぶたを外します。</li>
+  <li>内部のバッテリーのコネクタを基板から外し、しばらく待ちます。</li>
+  <li>バッテリーをつなぎ直し、裏ぶたを戻して電源を入れます。</li>
+</ol>
+<p>バッテリーを外すと、外部端末の電源が切れたのと同じ扱いになります（<a href="#edge-power">外部端末の電源が切れたとき</a>）。外部端末には、USB の規格どおりの 5V の電源から給電してください。</p>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-camera.jp.html"><small>前の章</small>8. デジタルカメラで撮る（Canon・Sony）</a>
+  <a class="next" rel="next" href="manual-after.jp.html"><small>次の章</small>10. 撮影のあとで</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.jp.html">TwyLapse</a>
+    <a href="../privacy.jp.html">プライバシーポリシー</a>
+    <a href="../terms.jp.html">利用規約</a>
+    <a href="../legal.jp.html">特定商取引法に基づく表記</a>
+    <a href="../support.jp.html">サポート</a>
+  </div>
+</footer>
+
+</body>
+</html>

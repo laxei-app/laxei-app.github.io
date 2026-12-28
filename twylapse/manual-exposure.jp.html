@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>露出を調整する - TwyLapse 取扱説明書</title>
+<meta name="description" content="TwyLapse 取扱説明書: 夜間・夕日・朝日・日中の露出、露出限界、露出平滑化">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-exposure.html">
+<link rel="alternate" hreflang="ja" href="manual-exposure.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.jp.html">TwyLapse</a>
+      <a href="manual.jp.html">取扱説明書</a>
+      <a href="technical.jp.html">技術資料</a>
+      <a href="../privacy.jp.html">プライバシー</a>
+    </nav>
+    <a class="lang" href="manual-exposure.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="目次">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.jp.html">目次</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.jp.html">1. はじめに</a></summary><ul><li><a href="manual-start.jp.html#start-what-you-need">必要なもの</a></li><li><a href="manual-start.jp.html#start-which-way-shoot">どの撮り方にするか</a></li><li><a href="manual-start.jp.html#menu">メニュー</a></li></ul></details></li>
+    <li><details><summary><a href="manual-quick.jp.html">2. 簡単な始め方</a></summary><ul><li><a href="manual-quick.jp.html#quick-scene">この章で撮る場面</a></li><li><a href="manual-quick.jp.html#quick-phone">スマホのカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-camera">スマホからデジタルカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-edge">外部端末からデジタルカメラで撮る</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.jp.html">3. 初回起動と権限</a></li>
+    <li><details><summary><a href="manual-concepts.jp.html">4. 一晩の計画の考え方</a></summary><ul><li><a href="manual-concepts.jp.html#concepts-shoot-plan">撮影計画</a></li><li><a href="manual-concepts.jp.html#concepts-capture-control">撮影制御方法</a></li><li><a href="manual-concepts.jp.html#concepts-templates">ひな形</a></li></ul></details></li>
+    <li><details><summary><a href="manual-plan.jp.html">5. 撮影計画を作る</a></summary><ul><li><a href="manual-plan.jp.html#plan-start-end">撮影開始・撮影終了</a></li><li><a href="manual-plan.jp.html#plan-location">撮影場所</a></li><li><a href="manual-plan.jp.html#plan-camera-lens">カメラ・レンズ</a></li><li><a href="manual-plan.jp.html#plan-controller">制御端末</a></li><li><a href="manual-plan.jp.html#plan-interval">撮影周期</a></li><li><a href="manual-plan.jp.html#plan-shoot-in-landscape">横向きで撮る(ランドスケープ)</a></li><li><a href="manual-plan.jp.html#plan-schedule-overview-capture-controls">概要スケジュール・撮影制御方法</a></li><li><a href="manual-plan.jp.html#plan-direction-elevation">撮影方向と仰角</a></li><li><a href="manual-plan.jp.html#schedule">スケジュール（夕方の薄明・朝の薄明）</a></li><li><a href="manual-plan.jp.html#wb">ホワイトバランス</a></li><li><a href="manual-plan.jp.html#simulation">構図</a></li><li><a href="manual-plan.jp.html#plan-output">出力設定（スマホのカメラ）</a></li></ul></details></li>
+    <li><details open><summary><a href="manual-exposure.jp.html" aria-current="page">6. 露出を調整する</a></summary><ul><li><a href="#exposure-night">夜間撮影</a></li><li><a href="#exposure-sunset-sunrise">夕日撮影・朝日撮影</a></li><li><a href="#exposure-daytime">日中撮影</a></li><li><a href="#exposure-limits-range">露出限界、範囲</a></li><li><a href="#exposure-smoothing">露出平滑化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.jp.html">7. スマホのカメラで撮る</a></li>
+    <li><details><summary><a href="manual-camera.jp.html">8. デジタルカメラで撮る（Canon・Sony）</a></summary><ul><li><a href="manual-camera.jp.html#models">対応機種</a></li><li><a href="manual-camera.jp.html#camera-prep">カメラの準備（共通）</a></li><li><a href="manual-camera.jp.html#camera-prepare-canon-camera">Canon のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-prepare-sony-camera">Sony のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-connect">接続</a></li><li><a href="manual-camera.jp.html#credentials">カメラの認証情報を守るために</a></li><li><a href="manual-camera.jp.html#unsupported">対応していないカメラの設定</a></li><li><a href="manual-camera.jp.html#camera-shoot">撮影</a></li><li><a href="manual-camera.jp.html#camera-several-cameras">複数台のカメラ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-edge.jp.html">9. 外部端末を使う</a></summary><ul><li><a href="manual-edge.jp.html#connections">つなぎ方の図</a></li><li><a href="manual-edge.jp.html#edge-models">CoreS3 と StickS3 の違い</a></li><li><a href="manual-edge.jp.html#sdcard">SD カード（CoreS3）</a></li><li><a href="manual-edge.jp.html#edge-write-software">ソフトを書き込む（初回）</a></li><li><a href="manual-edge.jp.html#edge-register-device">端末を登録する</a></li><li><a href="manual-edge.jp.html#edge-network">ネットワーク</a></li><li><a href="manual-edge.jp.html#ap-only">スマホが外部端末の Wi-Fi につながったとき（AP専用）</a></li><li><a href="manual-edge.jp.html#edge-shoot">撮影</a></li><li><a href="manual-edge.jp.html#edge-power">外部端末の電源が切れたとき</a></li><li><a href="manual-edge.jp.html#edge-backlight">画面が点かなくなったとき（CoreS3）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-after.jp.html">10. 撮影のあとで</a></summary><ul><li><a href="manual-after.jp.html#report">撮影レポート</a></li><li><a href="manual-after.jp.html#after-activity-history-logs">操作履歴とログ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.jp.html">11. メッセージと困ったとき</a></summary><ul><li><a href="manual-trouble.jp.html#trouble-when-shoot-starts">撮影を始めるとき</a></li><li><a href="manual-trouble.jp.html#trouble-during-shoot-camera">撮影中：カメラ</a></li><li><a href="manual-trouble.jp.html#trouble-phone">スマホ</a></li><li><a href="manual-trouble.jp.html#trouble-external-device">外部端末</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.jp.html">12. 機能拡張（先行無料期間）</a></summary><ul><li><a href="manual-addons.jp.html#paid">2027年5月1日からの有料化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.jp.html">13. その他の設定</a></li>
+    <li class="leaf"><a href="manual.jp.html#support">サポート</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="目次を表示する・隠す。上下に動かすと高さが変わります"><span class="toc-grip"></span><span class="toc-label"><b>目次</b> 6. 露出を調整する</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="exposure">6. 露出を調整する</h1>
+<p>撮影制御方法は、1つの撮影計画だけ（概要やスケジュールでタップ）でも、ひな形（<strong>メニュー → 制御方法ひな形</strong>）でも変更できます。<strong>変更の取り消し</strong>で画面を開いたときの内容に戻ります。画面の一番下の<strong>ひな形で更新</strong>で制御方法ひな形の1つに置き換え、<strong>ひな形に保存</strong>でいまの内容を制御方法ひな形に保存します。</p>
+<p>制御方法ひな形の画面には、2つの印があります。<strong>デフォルトにする</strong>を付けたひな形が、<strong>＋ 新規撮影計画</strong>で作る計画に使われます。<strong>スマホ向け</strong>を付けると、スマホのカメラに合わせて ISO感度・F値・シャッター速度の刻みと範囲が細かくなります（ISO20〜12800、F1.5〜3.5、48秒〜1/50000秒）。外すとデジタルカメラ向け（1/3段刻み。ISO100〜24000、F0.5〜24、30秒〜1/16000秒）です。</p>
+
+<p>露出がどのように決まるかは、<a href="technical.jp.html">技術資料</a>で説明しています。</p>
+
+<h2 id="exposure-night">夜間撮影</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-ctrl-night.ja.png" width="806" height="1791" loading="lazy" alt="夜間撮影（ひな形）の画面。上に制御方法ひな形の一覧、下に固定露出のISO感度・シャッター速度・F値と夜間前・夜間後の露出補正"></figure>
+  <div>
+    <ul>
+      <li><strong>固定露出</strong>：一晩使う ISO感度・F値・シャッター速度です。当日の空や場所（月明かり、光害）に合わせて決めます。</li>
+      <li><strong>夜間前露出補正(ev)</strong>：夜に入っていくあいだに目指す明るさです。</li>
+      <li><strong>夜間後露出補正(ev)</strong>：夜が明けていくあいだに目指す明るさです。朝日は暗めに撮りたいが、その前の夜明けはもっと明るく撮りたい、というときに使います。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="exposure-sunset-sunrise">夕日撮影・朝日撮影</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-ctrl-sunrise.ja.png" width="806" height="1791" loading="lazy" alt="朝日撮影（ひな形）の画面。露出補正、露出平滑化、露出限界と範囲"></figure>
+  <div>
+    <ul>
+      <li><strong>露出補正(ev)</strong>：暗めに撮ると太陽の色が残りますが、景色は黒くつぶれます。そのさじ加減は撮る人の好みで決めてください。</li>
+      <li><strong>露出平滑化(この撮影)</strong>：この時間帯は明るさの変化が速いので、個別に平滑化を設定できます。<strong>全体設定</strong>のときは全体の設定に従います。</li>
+      <li><strong>露出限界、範囲</strong>：設定のしかたは、下の<a href="#exposure-limits-range">露出限界、範囲</a>で説明しています。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="exposure-daytime">日中撮影</h2>
+<p>日中は明るい側からも暗い側からも始まりうるので、<strong>基準</strong>を<strong>明所限界</strong>・<strong>中間点</strong>・<strong>暗所限界</strong>から選びます。<strong>基準(タップで切替)</strong>をタップするたびに切り替わります。</p>
+
+<h2 id="exposure-limits-range">露出限界、範囲</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-ctrl-day.ja.png" width="806" height="1791" loading="lazy" alt="日中撮影（ひな形）の画面。露出補正と、露出限界と範囲の表。基準は暗所限界"></figure>
+  <div>
+    <p>ISO感度・F値・シャッター速度それぞれの<strong>明所限界</strong>と<strong>暗所限界</strong>を設定します。左の ⇅ で行を上下に動かして順番を決めます。一番上の項目から動かし、限界に達すると次の項目を動かします。</p>
+    <ul>
+      <li>ISO感度を一番上に：明るくなったらすぐにノイズを減らせます。</li>
+      <li>F値を一番上に：早めに絞って太陽の光条を出せます。</li>
+      <li>F値を一番下に：周辺減光の変化を遅らせられます。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="exposure-smoothing">露出平滑化</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-smoothing.ja.png" width="806" height="1791" loading="lazy" alt="露出平滑化の画面。ヒステリシスとなめらかさ(分)のスライダー"></figure>
+  <div>
+    <p><strong>メニュー → 露出平滑化</strong>で全体の設定をします。</p>
+    <ul>
+      <li><strong>ヒステリシス</strong>：目標の明るさからこの幅の範囲内では露出を変えません。広くすると小さなゆらぎを無視してちらつきを抑えますが、反応は遅くなります。</li>
+      <li><strong>なめらかさ(分)</strong>：露出の変化速度が上限に達するまでの時間です。長くすると変化の始まりと終わりがなだらかになりちらつきが減りますが、雲などの速い変化にはわずかに遅れます。</li>
+    </ul>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-plan.jp.html"><small>前の章</small>5. 撮影計画を作る</a>
+  <a class="next" rel="next" href="manual-phone.jp.html"><small>次の章</small>7. スマホのカメラで撮る</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.jp.html">TwyLapse</a>
+    <a href="../privacy.jp.html">プライバシーポリシー</a>
+    <a href="../terms.jp.html">利用規約</a>
+    <a href="../legal.jp.html">特定商取引法に基づく表記</a>
+    <a href="../support.jp.html">サポート</a>
+  </div>
+</footer>
+
+</body>
+</html>

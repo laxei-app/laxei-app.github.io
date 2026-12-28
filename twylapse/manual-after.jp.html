@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>撮影のあとで - TwyLapse 取扱説明書</title>
+<meta name="description" content="TwyLapse 取扱説明書: 撮影レポート、操作履歴、ログ">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-after.html">
+<link rel="alternate" hreflang="ja" href="manual-after.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.jp.html">TwyLapse</a>
+      <a href="manual.jp.html">取扱説明書</a>
+      <a href="technical.jp.html">技術資料</a>
+      <a href="../privacy.jp.html">プライバシー</a>
+    </nav>
+    <a class="lang" href="manual-after.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="目次">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.jp.html">目次</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.jp.html">1. はじめに</a></summary><ul><li><a href="manual-start.jp.html#start-what-you-need">必要なもの</a></li><li><a href="manual-start.jp.html#start-which-way-shoot">どの撮り方にするか</a></li><li><a href="manual-start.jp.html#menu">メニュー</a></li></ul></details></li>
+    <li><details><summary><a href="manual-quick.jp.html">2. 簡単な始め方</a></summary><ul><li><a href="manual-quick.jp.html#quick-scene">この章で撮る場面</a></li><li><a href="manual-quick.jp.html#quick-phone">スマホのカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-camera">スマホからデジタルカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-edge">外部端末からデジタルカメラで撮る</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.jp.html">3. 初回起動と権限</a></li>
+    <li><details><summary><a href="manual-concepts.jp.html">4. 一晩の計画の考え方</a></summary><ul><li><a href="manual-concepts.jp.html#concepts-shoot-plan">撮影計画</a></li><li><a href="manual-concepts.jp.html#concepts-capture-control">撮影制御方法</a></li><li><a href="manual-concepts.jp.html#concepts-templates">ひな形</a></li></ul></details></li>
+    <li><details><summary><a href="manual-plan.jp.html">5. 撮影計画を作る</a></summary><ul><li><a href="manual-plan.jp.html#plan-start-end">撮影開始・撮影終了</a></li><li><a href="manual-plan.jp.html#plan-location">撮影場所</a></li><li><a href="manual-plan.jp.html#plan-camera-lens">カメラ・レンズ</a></li><li><a href="manual-plan.jp.html#plan-controller">制御端末</a></li><li><a href="manual-plan.jp.html#plan-interval">撮影周期</a></li><li><a href="manual-plan.jp.html#plan-shoot-in-landscape">横向きで撮る(ランドスケープ)</a></li><li><a href="manual-plan.jp.html#plan-schedule-overview-capture-controls">概要スケジュール・撮影制御方法</a></li><li><a href="manual-plan.jp.html#plan-direction-elevation">撮影方向と仰角</a></li><li><a href="manual-plan.jp.html#schedule">スケジュール（夕方の薄明・朝の薄明）</a></li><li><a href="manual-plan.jp.html#wb">ホワイトバランス</a></li><li><a href="manual-plan.jp.html#simulation">構図</a></li><li><a href="manual-plan.jp.html#plan-output">出力設定（スマホのカメラ）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-exposure.jp.html">6. 露出を調整する</a></summary><ul><li><a href="manual-exposure.jp.html#exposure-night">夜間撮影</a></li><li><a href="manual-exposure.jp.html#exposure-sunset-sunrise">夕日撮影・朝日撮影</a></li><li><a href="manual-exposure.jp.html#exposure-daytime">日中撮影</a></li><li><a href="manual-exposure.jp.html#exposure-limits-range">露出限界、範囲</a></li><li><a href="manual-exposure.jp.html#exposure-smoothing">露出平滑化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.jp.html">7. スマホのカメラで撮る</a></li>
+    <li><details><summary><a href="manual-camera.jp.html">8. デジタルカメラで撮る（Canon・Sony）</a></summary><ul><li><a href="manual-camera.jp.html#models">対応機種</a></li><li><a href="manual-camera.jp.html#camera-prep">カメラの準備（共通）</a></li><li><a href="manual-camera.jp.html#camera-prepare-canon-camera">Canon のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-prepare-sony-camera">Sony のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-connect">接続</a></li><li><a href="manual-camera.jp.html#credentials">カメラの認証情報を守るために</a></li><li><a href="manual-camera.jp.html#unsupported">対応していないカメラの設定</a></li><li><a href="manual-camera.jp.html#camera-shoot">撮影</a></li><li><a href="manual-camera.jp.html#camera-several-cameras">複数台のカメラ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-edge.jp.html">9. 外部端末を使う</a></summary><ul><li><a href="manual-edge.jp.html#connections">つなぎ方の図</a></li><li><a href="manual-edge.jp.html#edge-models">CoreS3 と StickS3 の違い</a></li><li><a href="manual-edge.jp.html#sdcard">SD カード（CoreS3）</a></li><li><a href="manual-edge.jp.html#edge-write-software">ソフトを書き込む（初回）</a></li><li><a href="manual-edge.jp.html#edge-register-device">端末を登録する</a></li><li><a href="manual-edge.jp.html#edge-network">ネットワーク</a></li><li><a href="manual-edge.jp.html#ap-only">スマホが外部端末の Wi-Fi につながったとき（AP専用）</a></li><li><a href="manual-edge.jp.html#edge-shoot">撮影</a></li><li><a href="manual-edge.jp.html#edge-power">外部端末の電源が切れたとき</a></li><li><a href="manual-edge.jp.html#edge-backlight">画面が点かなくなったとき（CoreS3）</a></li></ul></details></li>
+    <li><details open><summary><a href="manual-after.jp.html" aria-current="page">10. 撮影のあとで</a></summary><ul><li><a href="#report">撮影レポート</a></li><li><a href="#after-activity-history-logs">操作履歴とログ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.jp.html">11. メッセージと困ったとき</a></summary><ul><li><a href="manual-trouble.jp.html#trouble-when-shoot-starts">撮影を始めるとき</a></li><li><a href="manual-trouble.jp.html#trouble-during-shoot-camera">撮影中：カメラ</a></li><li><a href="manual-trouble.jp.html#trouble-phone">スマホ</a></li><li><a href="manual-trouble.jp.html#trouble-external-device">外部端末</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.jp.html">12. 機能拡張（先行無料期間）</a></summary><ul><li><a href="manual-addons.jp.html#paid">2027年5月1日からの有料化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.jp.html">13. その他の設定</a></li>
+    <li class="leaf"><a href="manual.jp.html#support">サポート</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="目次を表示する・隠す。上下に動かすと高さが変わります"><span class="toc-grip"></span><span class="toc-label"><b>目次</b> 10. 撮影のあとで</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="after">10. 撮影のあとで</h1>
+<h2 id="report">撮影レポート</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-report.ja.png" width="806" height="1795" loading="lazy" alt="撮影レポートの画面。撮影計画、カメラ、撮影の終わり方、フレーム数、撮影周期、撮影前の露出合わせ"></figure>
+  <div>
+    <p><strong>メニュー → 撮影レポート</strong>。撮影が終わるたびに1件作られます（1フレームも撮らなかった撮影は除きます）。上に一覧、下に選んだレポートの中身が表示されます。外部端末で撮った撮影のレポートは、スマホが外部端末とつながったときに自動で取り込まれます。</p>
+  </div>
+</div>
+
+<h3>一覧</h3>
+<p>新しい順に並びます。各行には、撮影の終わった日時、撮影計画の名前、カメラ、フレーム数が表示されます。途中で終わった撮影には「⚠途中で終了」、外部端末で撮った撮影には端末の名前が付きます。</p>
+<p>行の <strong>⋮</strong> から、<strong>削除</strong>、<strong>これより古いレポート削除</strong>、<strong>全レポート削除</strong>、<strong>ダウンロードフォルダに保存</strong>ができます。削除したレポートは戻せません。<strong>ダウンロードフォルダに保存</strong>は、レポートのファイルを Download/TwyLapse に保存します。レポートには撮影場所（場所の名前・緯度・経度）が入っているので、保存する前に<strong>含めて保存</strong>か<strong>外して保存</strong>かを聞かれます。人に送るときは、撮影場所を外して保存できます。不具合をお問い合わせいただくときに、メールに添付してお送りください。</p>
+
+<h3>ふだんの表示と「詳細」</h3>
+<p>ふだんは、撮影で何が起きたかだけを表示します。値が 0 の行や、何も起きなかった見出しは表示しません（たとえば撮影できなかった区間がなければ、その見出しは出ません）。レポートの見出しの右にある<strong>詳細</strong>にチェックを入れると、露出、露光後の処理時間、カメラの状態、環境などの内訳も表示されます。<strong>詳細</strong>の入り切りは、どのレポートでも共通です。</p>
+<p>下の表で「（詳細）」と書いた項目は、<strong>詳細</strong>にチェックを入れたときだけ表示されます。</p>
+
+<h3>撮影計画とカメラ</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>（見出し）</strong></td><td>撮影計画の名前</td></tr>
+    <tr><td><strong>カメラ</strong></td><td>機種と、分かるときはカメラのファームウェアの版（Ver.）</td></tr>
+    <tr><td><strong>レンズ</strong></td><td>撮影計画で選んだレンズ</td></tr>
+    <tr><td><strong>撮影した端末</strong></td><td>撮影した外部端末の名前。外部端末で撮ったときだけ表示されます。</td></tr>
+    <tr><td><strong>撮影場所</strong></td><td>撮影計画の撮影場所の名前と、緯度・経度。どこで撮ったかが分かります。</td></tr>
+    <tr><td><strong>撮影計画</strong></td><td>撮影計画の<strong>開始</strong>と<strong>終了</strong>（予定の時刻）。時刻は撮影場所の時刻で、括弧の中は UTC との時差です。</td></tr>
+    <tr><td><strong>実際の撮影開始</strong></td><td>実際に1フレーム目のシャッターを切った時刻。撮影計画の開始より遅れたかが分かります。</td></tr>
+    <tr><td><strong>出力日時</strong></td><td>レポートを作った日時（撮影が終わった時刻）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>撮影</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>終わり方</strong></td><td><strong>完了</strong>：撮影終了まで撮りました。<br><strong>中止</strong>：撮影終了の前に止めました。<br><strong>途中で終了</strong>：アプリや端末が止まり、撮影が最後まで行きませんでした。分かった原因（アプリの強制終了、端末の再起動、電池切れ、外からの停止、外部端末の電源断や再起動など）も表示されます。撮影中の記録は 10 分ごとに控えを残しているので、途中までの集計は表示されます。ただし、最後に控えを保存した時刻より後のフレームは含まれません（その時刻も表示されます）。<br><strong>カメラのエラー</strong>／<strong>カメラを見失った</strong>：カメラが応答しなくなって止まりました。<br><strong>電源が切れた</strong>：外部端末の電池が切れました。<br><strong>スマホ接続により終了</strong>：スマホが外部端末の Wi-Fi につながり、<a href="manual-edge.jp.html#ap-only">AP専用</a>に切り替えたので止まりました。</td></tr>
+    <tr><td><strong>フレーム数</strong></td><td>シャッターを押しにいった回数です。撮れなかったフレームも含みます。</td></tr>
+    <tr><td><strong>撮れた</strong></td><td>撮れたフレームの数。フレーム数と違うときだけ表示されます。</td></tr>
+    <tr><td><strong>撮れなかった</strong></td><td>シャッターが通らなかったか、画像ができなかったフレームの数と割合</td></tr>
+    <tr><td><strong>撮れたか確認できない</strong></td><td>カメラから、撮れたかどうかの答えが得られなかったフレームの数</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>ネットワーク</h3>
+<p>次のことが起きたときだけ表示されます。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Wi-Fi の立て直し</strong></td><td>外部端末で撮ったとき。カメラが Wi-Fi につながったまま 1 分答えなかったので、外部端末が Wi-Fi を止めて立て直した回数</td></tr>
+    <tr><td><strong>スマホが Wi-Fi を離れた</strong></td><td>スマホで撮ったとき。撮影中にスマホが Wi-Fi を離れたり、別の SSID に切り替わったりした回数と時刻（<a href="manual-camera.jp.html#network">ネットワークの条件</a>）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>撮影できなかった区間</h3>
+<p>前に撮れたフレームから、撮影周期の 2 倍以上あいたところです。1 つもなければ表示されません。ここに入った間隔は、下の撮影周期と露光後の処理時間の集計には含めません。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>回数</strong>／<strong>合計</strong></td><td>撮影できなかった区間の数と、その時間の合計</td></tr>
+    <tr><td><strong>（一覧）</strong></td><td>長いものから最大 10 件。1 行ごとに、<strong>時刻</strong>、撮れなかった<strong>時間</strong>（最後まで戻らなかったときは「戻らず」）、<strong>RSSI</strong>、<strong>理由</strong>が並びます。<br><strong>RSSI</strong> はスマホの Wi-Fi の電波の強さ [dBm] で、途切れる直前の値と、途切れた間のいちばん低い値です。× は Wi-Fi につながっていなかったことを示します。<br><strong>理由</strong>は、スマホの Wi-Fi が切り替わった、その間に表示されたお知らせ（カメラを見失ったなど）、失敗したフレームの理由のどれかです。どれもなければ「失敗の記録なし（処理が長引いた）」になります。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>失敗の理由</h3>
+<p>失敗があったときだけ表示されます。<strong>撮影</strong>、<strong>測光</strong>、<strong>露出の設定</strong>の種類ごとに、理由（カメラが応答しなかった、カードの問題、カメラが処理中だった、HTTP エラー、PTP エラー、カメラに画像が記録されなかった、その他）と回数が並びます。</p>
+
+<h3>同期撮影</h3>
+<p>同期撮影のときだけ表示されます。追加カメラごとに、撮れたフレーム（<strong>成功</strong>）と撮れなかったフレーム（<strong>失敗</strong>）の数とシリアル番号が出ます。カメラがつながっていなかったためにシャッターを押しにいかなかったフレームがあれば、その数も表示されます。撮れなかったフレームがあると赤で表示されます。</p>
+
+<h3>露出（詳細）</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>測光成功</strong></td><td>明るさを測れたフレームの数。やり直して測れたものも含みます。夜間撮影の固定露出のあいだは測光しないので含みません。</td></tr>
+    <tr><td><strong>測光失敗</strong></td><td>明るさを測れなかったフレームの数と割合。そのフレームでは露出を変えずに据え置きます。</td></tr>
+    <tr><td><strong>露出設定できず</strong></td><td>やり直しても露出をカメラに設定できなかったフレームの数と割合。0% でないと、カメラの露出がアプリの意図とずれています。</td></tr>
+    <tr><td><strong>測光リトライ</strong></td><td>測光のために画像を取り直したフレームの数</td></tr>
+    <tr><td><strong>露出設定リトライ</strong></td><td>露出の設定をやり直したフレームの数</td></tr>
+  </tbody>
+</table>
+</div>
+<p>露出設定できず・測光リトライ・露出設定リトライは、デジタルカメラで撮ったときだけの項目です。</p>
+
+<h3>撮影周期</h3>
+<p>撮影計画で設定した<strong>撮影周期</strong>と、前に撮れたフレームからの実際の間隔を、遅れの大きさで分けて数えたものです。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>撮影周期</strong></td><td>撮影計画で設定した撮影周期（秒）</td></tr>
+    <tr><td><strong>時間どおり(+0.15 秒以内)</strong></td><td>撮影周期からの遅れが 0.15 秒以内だったフレームの数と割合。全部が時間どおりでないと赤で表示されます。</td></tr>
+    <tr><td><strong>+0.15〜… 秒</strong></td><td>遅れが 0.15 秒より大きかったフレームを、0.15 秒から撮影周期の 30 分の 1 の幅ごとに数えたもの（撮影周期 9 秒なら 0.3 秒ごと）。フレームがあった幅だけ表示されます。</td></tr>
+    <tr><td><strong>遅れの大きいフレーム</strong>（詳細）</td><td>撮影周期より 0.15 秒を超えて遅れた間隔を、大きい順に最大 10 件。<strong>フレーム</strong>番号、<strong>時刻</strong>、<strong>間隔</strong>に加え、遅れの元になったその前のフレームの <strong>SS</strong>（シャッター速度）と<strong>処理時間</strong>（露光後の処理時間）が並びます。</td></tr>
+  </tbody>
+</table>
+</div>
+<p>0.15 秒以内の遅れは次のフレームで取り返します。それより大きい遅れは、そのフレームから撮影周期を数え直します。どちらの場合も遅れは次のフレームに持ち越さないので、たまっていきません。</p>
+
+<h3>露光後の処理時間（詳細）</h3>
+<p>露光が終わってから、測光・露出の設定・撮った画像の引き取りが済むまでの時間です（露光後の待ち 0.3 秒を含みます）。撮影できなかった区間の直前のフレームは含めません。撮影周期に対してこの時間が長いと、次のシャッターが遅れます。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>0.0〜2.0 秒</strong></td><td>2 秒未満で済んだフレームの数と割合</td></tr>
+    <tr><td><strong>2.0〜2.5 秒</strong> など</td><td>2 秒以上かかったフレームを 0.5 秒ごとに数えたもの。最後の行（<strong>… 秒超</strong>）はそれより長くかかったフレームで、1 つでもあると赤で表示されます。</td></tr>
+    <tr><td><strong>時間のかかったフレーム</strong></td><td>2 秒以上かかったフレームを、長い順に最大 10 件。<strong>フレーム</strong>番号、<strong>時刻</strong>、<strong>時間</strong>と、そのフレームの <strong>SS</strong>（シャッター速度）が並びます。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>撮影前の露出合わせ</h3>
+<p>撮影開始の少し前から、最初のフレームの露出を合わせた結果です。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>結果</strong></td><td><strong>合わせられた</strong>：目標の範囲に入ったか、露出の限界まで合わせられました。<br><strong>合わせきれず開始</strong>：合わせ終わる前に撮影開始の時刻になり、その時点の一番よい値で撮り始めました。<br><strong>測光できず開始</strong>：一度も測光できず、撮影制御方法の基準値のまま撮り始めました。<br><strong>収束不要</strong>：固定露出（星景や夜間）から始まったか、直前の撮影の露出を引き継いだので、合わせる必要がありませんでした。</td></tr>
+    <tr><td><strong>調整用の撮影</strong></td><td>暗くてライブビューでは測れないときに、露出を合わせるために撮った試し撮りの枚数。フレーム数には含みませんが、カメラのカードには残ります（<a href="manual-camera.jp.html#testshots">撮影前の試し撮り</a>）。0 のときは表示されません。</td></tr>
+    <tr><td><strong>やり直した回数</strong></td><td>露出の設定と測光をやり直した回数。失敗した回の値は使わずにやり直しています。やり直しがなければ表示されません。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>カメラの状態（詳細）</h3>
+<p>カメラが知らせてきた状態です。カメラが知らせない項目は表示されません。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>電池残量</strong></td><td>撮影を始めた頃の残量（<strong>最初</strong>）と、撮影中にいちばん低かった値（<strong>最低</strong>）。5 分ごとに読んだ値です。機種によって、% か、満・多い・半分・1/4・わずかの段階で表示されます。</td></tr>
+    <tr><td><strong>発熱</strong></td><td>撮影中にカメラが知らせてきた中で、いちばん悪かった状態（<strong>なし</strong>、<strong>警告が出ました</strong>、<strong>熱で停止しました</strong>）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>カメラ特性と画質（詳細）</h3>
+<p>スマホのカメラで撮ったときに表示されます。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ピント調整</strong></td><td><strong>設定可能</strong>：毎フレーム、ピントを無限遠にしています。<br><strong>AFのみ</strong>／<strong>固定</strong>：このカメラはピントを指定できません。<br><strong>不明</strong>：暗くて確かめられませんでした。</td></tr>
+    <tr><td><strong>ピント位置</strong></td><td>スマホが申告しているピントの位置（無限遠、または dpt と距離）</td></tr>
+    <tr><td><strong>1フレームの最長露光</strong></td><td>このカメラで1フレームに露光できる一番長い時間（秒）。これより長いシャッター速度は、何枚かを重ねて作ります。</td></tr>
+    <tr><td><strong>SN比(一番悪いところ)</strong></td><td>撮影中に数フレームおきに測った画質のうち、一番悪かったときの SN 比。大きいほどきれいです。測ったときの明るさ、ISO感度、シャッター速度、重ねた枚数も表示します。</td></tr>
+    <tr><td><strong>時間ノイズ</strong></td><td>フレームごとに変わるざらつきの大きさ。小さいほどきれいです。</td></tr>
+    <tr><td><strong>固定パターンノイズ</strong></td><td>毎フレーム同じ場所に出るむらの大きさ。小さいほどきれいです。</td></tr>
+    <tr><td><strong>画質の測定</strong></td><td>フレーム数が少なくて画質を測れなかったとき、「計測なし」と表示されます。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>環境（詳細）</h3>
+<p>撮影したときの環境です。お問い合わせのときの手がかりになります。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>アプリの版</strong>／<strong>ファームウェア</strong></td><td>スマホで撮ったときは TwyLapse の版、外部端末で撮ったときは外部端末のファームウェアの版</td></tr>
+    <tr><td><strong>OS</strong>／<strong>機種</strong></td><td>撮影したスマホ（または外部端末）の OS と機種</td></tr>
+    <tr><td><strong>電池の最適化</strong></td><td>TwyLapse がスマホの電池の最適化の<strong>対象外(制限なし)</strong>か、<strong>対象(止められることがある)</strong>か。対象のときは赤で表示されます（<a href="manual-permissions.jp.html">3章</a>）。</td></tr>
+    <tr><td><strong>テザリング</strong></td><td>撮影中にスマホのテザリングを使っていたか</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="after-activity-history-logs">操作履歴とログ</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-history.ja.png" width="806" height="1791" loading="lazy" alt="操作履歴の画面。日付ごとに、時刻、出来事、撮影計画、端末、カメラが並んでいる"></figure>
+  <div>
+    <p><strong>操作履歴</strong>には撮影の開始・停止と終わり方が並びます。<strong>ダウンロードフォルダに保存</strong>で、操作履歴を文字のファイル（Download/TwyLapse/history_日時.txt）に保存できます。不具合をお問い合わせいただくときは<strong>デバッグログ</strong>が役立ちます。<strong>ログ取得</strong>で Download フォルダに保存できます。</p>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-edge.jp.html"><small>前の章</small>9. 外部端末を使う</a>
+  <a class="next" rel="next" href="manual-trouble.jp.html"><small>次の章</small>11. メッセージと困ったとき</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.jp.html">TwyLapse</a>
+    <a href="../privacy.jp.html">プライバシーポリシー</a>
+    <a href="../terms.jp.html">利用規約</a>
+    <a href="../legal.jp.html">特定商取引法に基づく表記</a>
+    <a href="../support.jp.html">サポート</a>
+  </div>
+</footer>
+
+</body>
+</html>

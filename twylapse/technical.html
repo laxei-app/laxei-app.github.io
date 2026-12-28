@@ -66,7 +66,7 @@
 </table>
 </div>
 <p>The earlier values are kept in a file. If the power fails during a shoot, they are still restored when the shoot resumes and ends.</p>
-<p>The settings you prepare on the camera are in <a href="manual.html#camera">chapter 7</a> of the manual. Two of them matter for how the app works:</p>
+<p>The settings you prepare on the camera are in <a href="manual-camera.html">chapter 8</a> of the manual. Two of them matter for how the app works:</p>
 <ul>
   <li><strong>Use a fixed Picture Style (not Auto).</strong> With Auto, the camera’s tone curve changes from frame to frame. Metering works back from the picture to the original brightness, so a changing curve shifts the reading for the same scene and makes the exposure go back and forth.</li>
   <li><strong>Turn the picture display after shooting off, or keep it short.</strong> The camera cannot take the next frame while it shows the picture.</li>
@@ -118,7 +118,7 @@
   <li>A model with an 8.3 s limit, shutter speed 19 s: 3 exposures of 7.9 s. k ≈ 1.013, 19 × 1.013 + 5 ≈ 24.2 → 25 s. That is under 30 s, so the interval is 30 s.</li>
   <li>A model with a 0.69 s limit, shutter speed 40 s: 62 exposures of 0.66 s. k ≈ 1.153, 40 × 1.153 + 5 ≈ 51.1 → the interval is 52 s.</li>
 </ul>
-<p><strong>Why the interval is longer than on a digital camera.</strong> On a digital camera the interval is just the shutter speed plus the <a href="manual.html#wait">Wait time</a> (2 to 3 seconds). A phone adds up and develops every shot and keeps making the video as well, so without a break it heats up. A warmer sensor gives more noise, and if the phone gets too hot it may stop the camera. To avoid this, the interval is at least 30 seconds.</p>
+<p><strong>Why the interval is longer than on a digital camera.</strong> On a digital camera the interval is just the shutter speed plus the <a href="manual-plan.html#wait">Wait time</a> (2 to 3 seconds). A phone adds up and develops every shot and keeps making the video as well, so without a break it heats up. A warmer sensor gives more noise, and if the phone gets too hot it may stop the camera. To avoid this, the interval is at least 30 seconds.</p>
 
 <h3>The rest of the day</h3>
 <p>The night exposure decides the other periods too.</p>
@@ -154,7 +154,7 @@
   </tbody>
 </table>
 </div>
-<p>The elevation is 25° in all of them. The interval is the shutter speed plus the <a href="manual.html#wait">Wait time</a>. Phone cameras use <a href="#phone">the formula above</a>, with 30 seconds or more. The video frame rate is 15 fps for intervals up to 40 seconds, and 7.5 fps for longer ones.</p>
+<p>The elevation is 25° in all of them. The interval is the shutter speed plus the <a href="manual-plan.html#wait">Wait time</a>. Phone cameras use <a href="#phone">the formula above</a>, with 30 seconds or more. The video frame rate is 15 fps for intervals up to 40 seconds, and 7.5 fps for longer ones.</p>
 <p>The capture controls inside a template are also added to <strong>Control templates</strong>, so you can combine them, for example a starscape night with a nightscape morning.</p>
 
 <!-- ============================================================ -->
@@ -169,7 +169,7 @@
   <li><strong>Once it has a reading, it calculates the exposure in one go.</strong> A reading gives the brightness of the scene independent of the exposure (<a href="#metering">chapter 4</a>), so the exposure that reaches the target can be calculated.</li>
   <li><strong>No confirmation shot.</strong> When we measured the same scene twice, the two results differed by less than 0.001 stop. A confirmation shot added nothing, so we dropped it. The app does measure again if the picture was saturated, or if an exposure limit kept it from moving as far as calculated.</li>
 </ol>
-<p>Shooting starts when the brightness is within ⅓ stop of the target or an exposure limit is reached. The time limit is 25 seconds; after that the app starts with the exposure closest to the target. You can check the result in the <a href="manual.html#report">capture report</a>. Test shots from phone cameras are not saved.</p>
+<p>Shooting starts when the brightness is within ⅓ stop of the target or an exposure limit is reached. The time limit is 25 seconds; after that the app starts with the exposure closest to the target. You can check the result in the <a href="manual-after.html#report">capture report</a>. Test shots from phone cameras are not saved.</p>
 
 <h3>Why not live view?</h3>
 <ul>
@@ -276,7 +276,7 @@
   <li>It lines up the boundaries to make the schedule.</li>
 </ol>
 <p>Boundaries are saved as altitudes, not times. If you change the date or the place, the change still comes at the same brightness of sky. The same goes for boundaries you move in the schedule.</p>
-<p>Sunrise and sunset times include atmospheric refraction. Elevation is not used (see <a href="manual.html#plan">chapter 4</a> of the manual).</p>
+<p>Sunrise and sunset times include atmospheric refraction. Elevation is not used (see <a href="manual-plan.html">chapter 5</a> of the manual).</p>
 
 <h3>The standard boundaries</h3>
 <figure class="diagram"><img src="images/sun-altitude.en.svg" width="740" height="400" loading="lazy" alt="Schematic of the sun altitude and the capture controls, which change at +3, -3 and -12 degrees"><figcaption>Sun altitude and capture controls. The standard templates change at +3°, -3° and -12°. On the side where the sun is not shot, Daytime and the transition change at -3°.</figcaption></figure>
@@ -326,7 +326,7 @@
   <li>Color temperature is interpolated in mireds (1,000,000 ÷ K), not in K, because the change then looks even.</li>
   <li>The change follows an S curve (t<sup>2</sup>(3 - 2t)), so it does not start or stop abruptly.</li>
 </ul>
-<p>The values in the standard templates are under <a href="manual.html#wb">White balance</a> in the manual.</p>
+<p>The values in the standard templates are under <a href="manual-plan.html#wb">White balance</a> in the manual.</p>
 
 <!-- ============================================================ -->
 <h2 id="stack">9. Long exposures on a phone</h2>

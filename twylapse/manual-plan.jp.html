@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>撮影計画を作る - TwyLapse 取扱説明書</title>
+<meta name="description" content="TwyLapse 取扱説明書: 時刻、撮影場所、カメラ、撮影周期、ホワイトバランス、構図、出力設定">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="manual-plan.html">
+<link rel="alternate" hreflang="ja" href="manual-plan.jp.html">
+</head>
+<body class="has-toc">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">laxei</a>
+    <nav class="site-nav">
+      <a href="index.jp.html">TwyLapse</a>
+      <a href="manual.jp.html">取扱説明書</a>
+      <a href="technical.jp.html">技術資料</a>
+      <a href="../privacy.jp.html">プライバシー</a>
+    </nav>
+    <a class="lang" href="manual-plan.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<div class="manual">
+
+<nav class="toc" id="toc" aria-label="目次">
+  <div class="toc-body" id="toc-body">
+  <p class="toc-title"><a href="manual.jp.html">目次</a></p>
+  <ul>
+    <li><details><summary><a href="manual-start.jp.html">1. はじめに</a></summary><ul><li><a href="manual-start.jp.html#start-what-you-need">必要なもの</a></li><li><a href="manual-start.jp.html#start-which-way-shoot">どの撮り方にするか</a></li><li><a href="manual-start.jp.html#menu">メニュー</a></li></ul></details></li>
+    <li><details><summary><a href="manual-quick.jp.html">2. 簡単な始め方</a></summary><ul><li><a href="manual-quick.jp.html#quick-scene">この章で撮る場面</a></li><li><a href="manual-quick.jp.html#quick-phone">スマホのカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-camera">スマホからデジタルカメラで撮る</a></li><li><a href="manual-quick.jp.html#quick-edge">外部端末からデジタルカメラで撮る</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-permissions.jp.html">3. 初回起動と権限</a></li>
+    <li><details><summary><a href="manual-concepts.jp.html">4. 一晩の計画の考え方</a></summary><ul><li><a href="manual-concepts.jp.html#concepts-shoot-plan">撮影計画</a></li><li><a href="manual-concepts.jp.html#concepts-capture-control">撮影制御方法</a></li><li><a href="manual-concepts.jp.html#concepts-templates">ひな形</a></li></ul></details></li>
+    <li><details open><summary><a href="manual-plan.jp.html" aria-current="page">5. 撮影計画を作る</a></summary><ul><li><a href="#plan-start-end">撮影開始・撮影終了</a></li><li><a href="#plan-location">撮影場所</a></li><li><a href="#plan-camera-lens">カメラ・レンズ</a></li><li><a href="#plan-controller">制御端末</a></li><li><a href="#plan-interval">撮影周期</a></li><li><a href="#plan-shoot-in-landscape">横向きで撮る(ランドスケープ)</a></li><li><a href="#plan-schedule-overview-capture-controls">概要スケジュール・撮影制御方法</a></li><li><a href="#plan-direction-elevation">撮影方向と仰角</a></li><li><a href="#schedule">スケジュール（夕方の薄明・朝の薄明）</a></li><li><a href="#wb">ホワイトバランス</a></li><li><a href="#simulation">構図</a></li><li><a href="#plan-output">出力設定（スマホのカメラ）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-exposure.jp.html">6. 露出を調整する</a></summary><ul><li><a href="manual-exposure.jp.html#exposure-night">夜間撮影</a></li><li><a href="manual-exposure.jp.html#exposure-sunset-sunrise">夕日撮影・朝日撮影</a></li><li><a href="manual-exposure.jp.html#exposure-daytime">日中撮影</a></li><li><a href="manual-exposure.jp.html#exposure-limits-range">露出限界、範囲</a></li><li><a href="manual-exposure.jp.html#exposure-smoothing">露出平滑化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-phone.jp.html">7. スマホのカメラで撮る</a></li>
+    <li><details><summary><a href="manual-camera.jp.html">8. デジタルカメラで撮る（Canon・Sony）</a></summary><ul><li><a href="manual-camera.jp.html#models">対応機種</a></li><li><a href="manual-camera.jp.html#camera-prep">カメラの準備（共通）</a></li><li><a href="manual-camera.jp.html#camera-prepare-canon-camera">Canon のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-prepare-sony-camera">Sony のカメラの準備</a></li><li><a href="manual-camera.jp.html#camera-connect">接続</a></li><li><a href="manual-camera.jp.html#credentials">カメラの認証情報を守るために</a></li><li><a href="manual-camera.jp.html#unsupported">対応していないカメラの設定</a></li><li><a href="manual-camera.jp.html#camera-shoot">撮影</a></li><li><a href="manual-camera.jp.html#camera-several-cameras">複数台のカメラ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-edge.jp.html">9. 外部端末を使う</a></summary><ul><li><a href="manual-edge.jp.html#connections">つなぎ方の図</a></li><li><a href="manual-edge.jp.html#edge-models">CoreS3 と StickS3 の違い</a></li><li><a href="manual-edge.jp.html#sdcard">SD カード（CoreS3）</a></li><li><a href="manual-edge.jp.html#edge-write-software">ソフトを書き込む（初回）</a></li><li><a href="manual-edge.jp.html#edge-register-device">端末を登録する</a></li><li><a href="manual-edge.jp.html#edge-network">ネットワーク</a></li><li><a href="manual-edge.jp.html#ap-only">スマホが外部端末の Wi-Fi につながったとき（AP専用）</a></li><li><a href="manual-edge.jp.html#edge-shoot">撮影</a></li><li><a href="manual-edge.jp.html#edge-power">外部端末の電源が切れたとき</a></li><li><a href="manual-edge.jp.html#edge-backlight">画面が点かなくなったとき（CoreS3）</a></li></ul></details></li>
+    <li><details><summary><a href="manual-after.jp.html">10. 撮影のあとで</a></summary><ul><li><a href="manual-after.jp.html#report">撮影レポート</a></li><li><a href="manual-after.jp.html#after-activity-history-logs">操作履歴とログ</a></li></ul></details></li>
+    <li><details><summary><a href="manual-trouble.jp.html">11. メッセージと困ったとき</a></summary><ul><li><a href="manual-trouble.jp.html#trouble-when-shoot-starts">撮影を始めるとき</a></li><li><a href="manual-trouble.jp.html#trouble-during-shoot-camera">撮影中：カメラ</a></li><li><a href="manual-trouble.jp.html#trouble-phone">スマホ</a></li><li><a href="manual-trouble.jp.html#trouble-external-device">外部端末</a></li></ul></details></li>
+    <li><details><summary><a href="manual-addons.jp.html">12. 機能拡張（先行無料期間）</a></summary><ul><li><a href="manual-addons.jp.html#paid">2027年5月1日からの有料化</a></li></ul></details></li>
+    <li class="leaf"><a href="manual-other.jp.html">13. その他の設定</a></li>
+    <li class="leaf"><a href="manual.jp.html#support">サポート</a></li>
+  </ul>
+  </div>
+  <button class="toc-bar" id="toc-bar" type="button" aria-controls="toc-body" aria-expanded="true" title="目次を表示する・隠す。上下に動かすと高さが変わります"><span class="toc-grip"></span><span class="toc-label"><b>目次</b> 5. 撮影計画を作る</span></button>
+</nav>
+<script src="../assets/manual.js"></script>
+
+<main>
+
+<h1 id="plan">5. 撮影計画を作る</h1>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-overview.ja.png" width="806" height="1795" loading="lazy" alt="撮影計画の概要のページ。撮影開始・終了、撮影場所、カメラ、撮影周期、概要スケジュール、撮影制御方法が並んでいる"></figure>
+  <div>
+    <p><strong>メニュー → 撮影計画</strong>を開き、<strong>＋ 新規撮影計画</strong>をタップします。<strong>撮影計画ひな形</strong>の<strong>このひな形で撮影計画を作る</strong>から始めることもできます。</p>
+    <p>撮影計画の画面は、<strong>概要</strong>・<strong>夕方の薄明</strong>・<strong>朝の薄明</strong>・<strong>ホワイトバランス</strong>・<strong>出力設定</strong>・<strong>構図</strong>のページに分かれています。上のタブをタップするか、左右にスワイプして切り替えます。</p>
+    <ul>
+      <li><strong>夕方の薄明</strong>・<strong>朝の薄明</strong>は、撮影の時間に入る薄明ごとに1ページずつあります（<a href="#schedule">スケジュール</a>）。</li>
+      <li><strong>出力設定</strong>は、スマホのカメラで撮る計画にだけあります。</li>
+    </ul>
+    <p>一覧の行の <strong>⋮</strong> から、<strong>撮影開始</strong>（撮影中は<strong>撮影中止</strong>）、<strong>コピーを追加</strong>、<strong>ひな形に保存</strong>、<strong>ひな形で更新</strong>、<strong>削除</strong>、<strong>過去の計画削除</strong>（終わった計画をまとめて削除）、<strong>ダウンロードフォルダに保存</strong>ができます。外部端末に送った計画には<strong>外部端末から削除</strong>が出ます。<strong>ダウンロードフォルダに保存</strong>は、計画のファイルを Download/TwyLapse に保存します。カメラの接続のパスワードなどは外して保存します。</p>
+  </div>
+</div>
+
+<h2 id="plan-start-end">撮影開始・撮影終了</h2>
+<p>日付や時刻をタップして変更します。<strong>今日</strong>で撮影開始の日付を今日にします。撮影終了の日付は選べません。撮影終了の時刻が撮影開始の時刻より前（または同じ）なら翌日、後なら同じ日に自動で決まります。一晩撮るなら、日の入り前から日の出後までにするのが一般的です。</p>
+
+<h2 id="plan-location">撮影場所</h2>
+<p>日の出入りや月の出入りの時刻は場所によって変わります。初めは、位置情報の権限を許可していれば現在地、許可していなければスマホのタイムゾーンの首都（日本なら東京）になっています。撮影する場所に合わせて、次のいずれかの方法で設定します。</p>
+<ul>
+  <li><strong>＋ 現在地</strong>：スマホの現在地を使います。</li>
+  <li><strong>📍 地図から取得</strong>：地図上で場所をタップします。</li>
+  <li><strong>貼り付け</strong>：「緯度, 経度」を貼り付けます。Google マップでコピーした座標がそのまま使えます。</li>
+  <li><strong>都市から</strong>：都市の一覧から選びます。</li>
+  <li><strong>登録した場所から取り込む</strong>：<strong>メニュー → 撮影場所</strong>に登録した場所から選びます。</li>
+</ul>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-location.ja.png" width="806" height="1791" loading="lazy" alt="撮影場所の画面。名前、緯度経度の決め方、時刻、メモ、撮影場所リストへ登録"></figure>
+  <div>
+    <p><strong>時刻</strong>は、撮影場所の時刻を決めるタイムゾーンです。<strong>都市から選ぶ</strong>で同じ時刻を使う都市を選ぶと、夏時間も自動で切り替わります。<strong>手で決める</strong>では時差と夏時間を自分で入れます。</p>
+    <p><strong>名前</strong>と<strong>メモ</strong>は自由に書けます。<strong>撮影場所リストへ登録</strong>で、この場所をメニューの撮影場所に保存し、ほかの撮影計画でも使えるようにします。</p>
+  </div>
+</div>
+
+<p>本アプリは標高を使いません。日の出・日の入りの時刻は、地平線が撮影場所と同じ高さにあるものとして計算します。海や平野を見下ろす場所でどのくらい時刻がずれるか、どう合わせるかは、撮影場所の画面の<strong>地平線の高さについて</strong>で説明しています。</p>
+<p><strong>📍 地図から取得</strong>にはインターネット接続が必要です。地図は OpenStreetMap から読み込むため、表示している範囲が OpenStreetMap に伝わります。撮影場所が当方に送られることはありません。詳しくは<a href="../privacy.jp.html">プライバシーポリシー</a>をご覧ください。</p>
+
+<h2 id="plan-camera-lens">カメラ・レンズ</h2>
+<p><strong>所持機材</strong>から選びます。スマホのカメラでは、スマホに付いている各カメラがレンズとして並びます。ズームレンズの場合は、実際に撮影で使う焦点距離を設定してください。画角と NPF の計算に使います。</p>
+
+<h2 id="plan-controller">制御端末</h2>
+<p>カメラを制御するのはスマホか外部端末かを選びます。外部端末を選ぶと、撮影計画が端末に送られ、端末が単独で撮影します（<a href="manual-edge.jp.html">9章</a>）。</p>
+
+<h2 id="plan-interval">撮影周期</h2>
+<p>1枚撮ってから次を撮るまでの時間です。下に <strong>NPF</strong>（星が流れ始めない最長のシャッター速度）と<strong>最小周期</strong>が表示されます。NPF は目安として表示しているだけで、露出には影響しません。</p>
+<ul>
+  <li>撮影周期は、計画の中で最長のシャッター速度に、カメラの<strong>待ち時間</strong>を足した長さより短くできません。撮影周期の初期値も、この長さになります。短くしようとすると理由が表示されます。先にシャッター速度を短くしてください。</li>
+  <li id="wait"><strong>待ち時間</strong>は、露光が終わってから次のシャッターを切るまでの目安の時間です。カメラが画像を処理して記録する時間で、<strong>カメラの機種によって違います</strong>。初期値は機種ごとに決めてあり、<strong>所持機材</strong>のカメラの設定で、カメラごとに変えられます。足りていたかどうかは、<a href="manual-after.jp.html#report">撮影レポート</a>の<strong>撮影周期</strong>（時間どおりに撮れた割合）と、<strong>詳細</strong>の<strong>露光後の処理時間</strong>で分かります。</li>
+  <li id="review"><strong>撮影した直後に画像を表示する設定（Sony の「オートレビュー」、Canon の「撮影画像の確認時間」）を使っていると、表示している間、カメラは次を撮れません。</strong>1フレームにかかる時間は「シャッター速度＋待ち時間＋表示の時間」になり、撮影周期に影響します。表示は切にするか短くしてください。使う場合は、表示の時間を考えて撮影周期を長くしてください。カメラの<strong>待ち時間</strong>に表示の時間を足しておくと、撮影周期の下限と初期値にも含まれます。</li>
+</ul>
+
+<h2 id="plan-shoot-in-landscape">横向きで撮る(ランドスケープ)</h2>
+<p>カメラを横位置で使うときはオンにします。<a href="#simulation">構図</a>のページの同じ項目と連動しています。</p>
+
+<h2 id="plan-schedule-overview-capture-controls">概要スケジュール・撮影制御方法</h2>
+<p><strong>概要スケジュール</strong>は、撮影開始・撮影終了、日の出・日の入り、月の出・月の入りの時刻を日付ごとに並べた表示です。薄明が2つ以上あるときは、日付で2列に分けます。<strong>夕方の薄明</strong>・<strong>朝の薄明</strong>の札をタップすると、そのページへ移ります。</p>
+<p><strong>撮影制御方法（タップで編集）</strong>には、この計画で使う撮影制御方法が並びます。タップすると、この計画用に編集できます（<a href="manual-exposure.jp.html">6章</a>）。一番下の<strong>ひな形で更新</strong>で撮影計画ひな形の内容に置き換え（撮影開始・撮影終了の日時は変わりません。計画の名前は、作ったときのまま「新規撮影計画」なら、ひな形の名前になります）、<strong>ひな形に保存</strong>でいまの計画を撮影計画ひな形に保存します。右上の<strong>変更の取り消し</strong>で、画面を開いたときの内容に戻ります。</p>
+
+<h2 id="plan-direction-elevation">撮影方向と仰角</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-framing.ja.png" width="806" height="1795" loading="lazy" alt="構図のページ。天の川の撮影シミュレーションの画像と、撮影方向の方位磁石、仰角のカメラの絵"></figure>
+  <div>
+    <p><a href="#simulation">構図</a>のページで、撮影シミュレーションの画像を上下左右にスライドして設定します。画像を右へ動かすと撮影方向は左へ、下へ動かすと仰角は上へ動きます。方位磁石とカメラの絵は、いまの角度を表示します。カメラを横位置で使うなら<strong>横向きで撮る(ランドスケープ)</strong>をオンにします。</p>
+    <p>撮影方向と仰角は、<a href="#simulation">撮影シミュレーション</a>の表示に使います。露出の決め方（撮影制御方法）には影響しません。</p>
+  </div>
+</div>
+
+<h2 id="schedule">スケジュール（夕方の薄明・朝の薄明）</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-morning-twilight.ja.png" width="806" height="1795" loading="lazy" alt="朝の薄明のスケジュール。左に太陽高度と薄明の帯、右に夜間撮影・夜間後移行・朝日撮影・日中撮影が時間順に並んでいる"></figure>
+  <div>
+    <p>薄明ごとに1ページあり、ページの上にその日付が出ます。夕方の薄明は太陽が沈んでいく向き、朝の薄明は昇っていく向きに並びます。</p>
+    <p>左の帯は太陽高度と薄明（市民・航海・天文）を表します。右の帯には撮影制御方法が時間順に並び、境目の時刻と太陽高度、月の出・月の入りが表示されます。</p>
+    <p>境目は上下にドラッグして動かせます。撮影制御方法をタップすると、この撮影計画用に編集できます（<a href="manual-exposure.jp.html">6章</a>）。夕日撮影・朝日撮影の右の<strong>使用する</strong>／<strong>使用しない</strong>で、その時間帯を使うかどうかを切り替えます。</p>
+  </div>
+</div>
+
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-evening-twilight.ja.png" width="806" height="1791" loading="lazy" alt="夕方の薄明のスケジュール。夕日撮影を使用しない側に移し、日中撮影から夜間前移行、夜間撮影へ進む例"></figure>
+  <div>
+    <p>夕方の薄明の例です。夕日撮影を<strong>使用しない</strong>にすると、右の列に移り、日中撮影から夜間前移行を経て夜間撮影に入ります。</p>
+  </div>
+</div>
+
+<h2 id="wb">ホワイトバランス</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-wb.ja.png" width="806" height="1795" loading="lazy" alt="ホワイトバランスのページ。色温度と色被りの長方形に6つの撮影制御方法の印があり、下に一覧が並んでいる"></figure>
+  <div>
+    <p>撮影制御方法ごとに、色温度と色被りを指定します。<strong>ホワイトバランスのページ</strong>で<strong>ホワイトバランスを設定する</strong>にチェックを入れます。チェックは撮影計画全体で1つです。切のときは、カメラのホワイトバランスには触れません。</p>
+    <p>長方形の中に、6つの撮影制御方法が印で並びます。下の一覧で撮影制御方法を選び、長方形の上で指を動かすと、その印が動きます。一覧のドロップダウンからプリセットを選ぶこともできます。</p>
+  </div>
+</div>
+<ul>
+  <li><strong>色温度</strong>（横軸）：2500〜10000K を 100K 刻みで指定します。左ほど青く、右ほど暖かい色になります。Sony のカメラで確認できた上限は 9900K です。</li>
+  <li><strong>色被り</strong>（縦軸）：M+9〜G+9 で指定します。上が緑、下がマゼンタです。</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>プリセット</th><th>色温度</th><th>色被り</th></tr></thead>
+  <tbody>
+    <tr><td><strong>太陽</strong></td><td>5200K</td><td>0</td></tr>
+    <tr><td><strong>日陰</strong></td><td>7000K</td><td>0</td></tr>
+    <tr><td><strong>曇り</strong></td><td>6000K</td><td>0</td></tr>
+    <tr><td><strong>蛍光灯</strong></td><td>4000K</td><td>M+2</td></tr>
+    <tr><td><strong>白熱電球</strong></td><td>3200K</td><td>0</td></tr>
+    <tr><td><strong>ストロボ</strong></td><td>5500K</td><td>0</td></tr>
+    <tr><td><strong>色温度</strong></td><td>指定した値</td><td>指定した値</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>プリセットは TwyLapse 独自の値です。</strong>デジタルカメラが持っている同じ名前の設定とは別のものです。</p>
+
+<h3>ひな形の値</h3>
+<p>標準のひな形には、最初から次の値が入っています。星景は星空を青く見せ、夜景は街明かりの暖かさを残し、朝日と夕日は赤みを残す値です。光条のひな形も同じ値です。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>撮影制御方法</th><th>星景</th><th>夜景</th></tr></thead>
+  <tbody>
+    <tr><td><strong>夜間撮影</strong></td><td>3900K、M+1</td><td>4500K、0</td></tr>
+    <tr><td><strong>夜間前移行・夜間後移行</strong></td><td>4500K、0</td><td>5000K、0</td></tr>
+    <tr><td><strong>朝日撮影・夕日撮影</strong></td><td colspan="2">6000K、0（曇り）</td></tr>
+    <tr><td><strong>日中撮影</strong></td><td colspan="2">5200K、0（太陽）</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>スマホのカメラのひな形はチェックが入っています。デジタルカメラのひな形はチェックが切れています。</strong>値は入っているので、チェックを入れるだけで上の値で撮れます。</p>
+
+<h3>撮影中の変化</h3>
+<ul>
+  <li>撮影制御方法が切り替わると、次の時間帯の始まりから、そのときの値から次の値へ少しずつ変わります。</li>
+  <li><strong>境界の変化時間</strong>は 1・2・3・5・10・20 分から選びます。初期値は 5 分で、撮影計画全体で1つです。時間帯より長いときは、時間帯の長さに収めます。</li>
+  <li>撮影の最初の時間帯では変化しません。その時間帯の値から始まります。</li>
+  <li>途中で止めて再開しても、色は飛びません。</li>
+</ul>
+
+<h3>カメラごとの注意</h3>
+<ul>
+  <li><strong>デジタルカメラ</strong>：ホワイトバランスを設定する場合は、カメラの<a href="#wait">待ち時間</a>を 0.5 秒ほど増やしてください。変化の間は、フレームごとにカメラの設定を変えるので、その分の時間がかかります。撮影が終わると、カメラのホワイトバランスは元に戻します（<a href="manual-camera.jp.html#restore">撮影のあとのカメラの設定</a>）。</li>
+  <li><strong>スマホのカメラ</strong>：スマホの現像で掛けます。RAW を出せないスマホでは、昼光の色のままです。</li>
+</ul>
+
+<h2 id="simulation">構図</h2>
+<p><strong>撮影シミュレーション</strong>は、レンズの焦点距離、センサーサイズ、撮影方向、仰角、時刻から、その時に写る星と天の川の様子をシミュレーションします。惑星・月・太陽も、画角に入ればその位置に表示されます。撮影方向・仰角・時刻を変えると表示も変わるので、出かける前に構図を確認できます。</p>
+<p>スマホのカメラで撮る計画では、<strong>撮影シミュレーション</strong>と<strong>実画像</strong>を選べます。初期値は撮影シミュレーションです。<strong>実画像</strong>を選ぶと、撮影シミュレーションの画像があった場所に、スマホのカメラの映像がリアルタイムで表示されます。撮影と同じ画角なので、その場で実際の構図を確かめられます。</p>
+<ul>
+  <li>明るさはスマホの自動露出です。撮影の露出とは違います。</li>
+  <li>実画像の間は、時刻のスライダー、日時、撮影方向と仰角の図は使えません（灰色になります）。</li>
+  <li>映すのは構図のページを開いている間だけです。ほかのページや画面に移るか、アプリを裏に回すと止まります。</li>
+  <li>撮影中はカメラを撮影に使うので、実画像は表示できません。実画像を表示している間に撮影が始まるときは、撮影が優先されます。</li>
+  <li>初めて実画像を選んだときに、カメラの使用の許可を求められます。</li>
+</ul>
+<p>デジタルカメラで撮る計画では、撮影シミュレーションだけを表示します。</p>
+<p>アプリは、撮影方向や月の位置を見て撮影を変えることはしません。スケジュールの月の出・月の入りの時刻と、撮影シミュレーションに表示される太陽・月の位置を見て、撮影方向・仰角・撮影する時間帯や露出を決めてください。</p>
+
+<h2 id="plan-output">出力設定（スマホのカメラ）</h2>
+<div class="step">
+  <figure class="shot"><img src="images/shot-plan-output.ja.png" width="806" height="1795" loading="lazy" alt="出力設定のページ。動画設定の画像サイズ、縦横比、フレームレート、品質、軌跡表示"></figure>
+  <div>
+    <p><strong>出力設定</strong>には<strong>動画設定</strong>と<strong>静止画設定</strong>があります。動画はスマホの中で撮影しながら作り、Movies/TwyLapse に保存します。</p>
+  </div>
+</div>
+<ul>
+  <li><strong>動画自動生成</strong>：動画を作るかどうか。初期値はオンです。オフにすると、下の動画の項目は触れなくなります。</li>
+  <li><strong>画像サイズ</strong>：動画の大きさ。一番上は撮ったフレームの大きさのままで、スマホによって違います。ほかに 1920 × 1440、1920 × 1080 を選べます。</li>
+  <li><strong>縦横比が合わないとき</strong>：フレームと動画の縦横比が違うときの入れ方です。<strong>切り取る</strong>（中央を切り出す。初期値）、<strong>全体を入れる</strong>（余りは黒）、<strong>圧縮する</strong>（全面に引き伸ばす。形が変わります）。</li>
+  <li><strong>フレームレート(fps)</strong>：7.5、15、30、60 から選びます。初期値は 15 です。</li>
+  <li><strong>品質</strong>：<strong>低</strong>・<strong>標準</strong>・<strong>高</strong>。低いほどファイルが小さく、高いほど夜のノイズの多いフレームもきれいに残ります。初期値は高です。下に、動画の大きさとビットレート、1000 フレームでのファイルの大きさの目安が出ます。</li>
+  <li><strong>静止画設定</strong>：<strong>DNG出力</strong>と<strong>jpg出力</strong>で、1フレームずつの画像を Pictures/TwyLapse の撮影ごとのフォルダに残します。初期値はどちらもオフです。DNG は1フレームが大きい（20〜30MB 程度）ので、容量が足りないときは DNG を外してください。動画を作らないときは、どちらか1つは必ず残します。</li>
+</ul>
+<h3 id="trails">軌跡表示</h3>
+<p>星や車の光の軌跡を動画に入れます。<strong>出力設定</strong>の<strong>軌跡表示</strong>をチェックします。初期値はオフです。軌跡が入るのは動画だけで、保存する JPEG と DNG、露出には影響しません。</p>
+<ul>
+  <li><strong>夜間のみ</strong>：夜間撮影の間だけ軌跡を入れます。初期値はオンです。軌跡は夜間撮影の終わりに消えていきます。</li>
+  <li><strong>長さ</strong>：軌跡が消えるまでの長さを撮影時間で指定します。10、12、15、20、25、35、50、60、80、100、120、150、200、250、350、500、600、800、1000 分と<strong>無限</strong>から選びます。初期値は 20 分です。見える軌跡は、指定した長さの2〜6割ほどです。明るい星ほど長く見えます。</li>
+  <li><strong>無限</strong>：軌跡が消えません。月の光や車のライトも最後まで残ります。無限で<strong>夜間のみ</strong>を外すと、昼の空の明るさが残って画面が白くなります。</li>
+</ul>
+<p>計算のしかたは<a href="technical.jp.html#video">技術資料</a>で説明しています。</p>
+
+<nav class="pager">
+  <a class="prev" rel="prev" href="manual-concepts.jp.html"><small>前の章</small>4. 一晩の計画の考え方</a>
+  <a class="next" rel="next" href="manual-exposure.jp.html"><small>次の章</small>6. 露出を調整する</a>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; laxei</span>
+    <a href="index.jp.html">TwyLapse</a>
+    <a href="../privacy.jp.html">プライバシーポリシー</a>
+    <a href="../terms.jp.html">利用規約</a>
+    <a href="../legal.jp.html">特定商取引法に基づく表記</a>
+    <a href="../support.jp.html">サポート</a>
+  </div>
+</footer>
+
+</body>
+</html>
