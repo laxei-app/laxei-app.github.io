@@ -72,14 +72,31 @@ li { margin: .3rem 0; }
 .lead { font-size: 1.1rem; color: var(--muted); }
 
 /* ---------- hero (product page) ---------- */
+/* Background: the Play feature graphic (stars, ridge, rising sun), shown at full height and
+   never cropped vertically. The image file is the graphic widened to 3200 px: night blue on the
+   left, and on the right night above and dawn orange below, blended into its edges. Past the
+   file's edges on very wide screens, the two gradients below carry the same colours on.
+   A light veil on the left keeps the white text readable. */
 .hero {
-  background: linear-gradient(180deg, #0d1330 0%, #2d3a8c 45%, #c2560f 85%, #f2b36b 100%);
+  background:
+    linear-gradient(90deg, rgba(8,12,40,.55) 0%, rgba(8,12,40,.3) 55%, rgba(8,12,40,0) 100%),
+    url("../twylapse/images/hero-bg.webp") center / auto 100% no-repeat,
+    linear-gradient(90deg, #0e0d54 50%, transparent 50%),
+    linear-gradient(180deg, #0c094e 0%, #0c094e 25%, #140951 30%, #3f0a5b 35%, #77153b 40%,
+                    #966935 45%, #a3752f 50%, #b27f25 60%, #b38025 100%);
   color: #fff;
 }
+.hero h1, .hero p { text-shadow: 0 1px 3px rgba(0,0,0,.55); }
 .hero .inner { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1rem 3rem; }
 .hero h1 { font-size: 2.4rem; margin: 0; }
 .hero .tagline { font-size: 1.25rem; margin: .5rem 0 1.25rem; line-height: 1.5; }
 .hero p { margin: .5rem 0; opacity: .92; }
+/* Phones: the band is taller than it is wide. The graphic still fills the full height behind
+   the text (never cropped vertically); the screen shows a slice of it, moved a little right
+   of centre so the stars and the rising sun are both in view. */
+@media (max-width: 640px) {
+  .hero { background-position: 0 0, 48.5% 50%, 0 0, 0 0; }
+}
 .btn {
   display: inline-block; padding: .55rem 1.1rem; border-radius: 999px;
   background: #fff; color: #1a1a1a; text-decoration: none; font-weight: 600;
@@ -123,6 +140,11 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
   padding: 1rem; color: var(--muted); font-size: .88rem; background: var(--bg-soft);
 }
 .shot .ph.wide { max-width: 100%; aspect-ratio: 16 / 9; }
+/* Three ways to shoot: one picture per way, side by side on PC, stacked on phones.
+   The pictures are small originals, so they are never stretched past their own width. */
+.modes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 1rem 0; align-items: end; }
+.modes figure { margin: 0; text-align: center; }
+.modes img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 
 /* Text beside a screenshot on wide screens, below it on phones */
 .step { display: grid; gap: 1rem 1.5rem; margin: 1.25rem 0; }
